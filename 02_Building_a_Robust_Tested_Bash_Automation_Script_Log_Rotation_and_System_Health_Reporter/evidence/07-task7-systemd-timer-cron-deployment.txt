@@ -1,0 +1,33 @@
+TASK 7 - Deploy and Schedule with systemd Timers and cron
+
+Deployment files:
+- deploy/healthrep.conf
+- deploy/healthrep.service
+- deploy/healthrep.timer
+
+Installation:
+- Installed healthrep under /opt/healthrep
+- Created /usr/local/bin/healthrep symlink
+- Installed configuration at /etc/healthrep/healthrep.conf
+- Version verified: healthrep 1.0.0
+
+systemd:
+- systemd-analyze verify completed without errors
+- Timer calendar: every 5 minutes
+- healthrep.service initial run: Result=success, ExecMainStatus=0
+- healthrep.timer enabled and active
+- Generated JSON report under /var/lib/healthrep/reports
+
+Threshold breach test:
+- DISK_MAX temporarily changed to 1
+- Disk threshold breach detected at 28%
+- Service returned ExecMainStatus=10
+- systemd Result remained success due to SuccessExitStatus=10
+- DISK_MAX restored to 90
+
+cron:
+- User crontab configured to run every 2 minutes
+- cron.service verified active
+- Cron invocation observed in /var/log/syslog at 2026-12-06 08:20:01 UTC
+- cron.log recorded healthrep completion
+- Exit code 10 was caused by 2 failed systemd units, not cron execution failure

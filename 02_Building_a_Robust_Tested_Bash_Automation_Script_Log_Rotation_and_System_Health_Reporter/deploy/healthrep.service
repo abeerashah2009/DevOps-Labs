@@ -1,0 +1,16 @@
+[Unit]
+Description=healthrep log rotation and health report
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=HEALTHREP_LOCK=/run/healthrep.lock
+ExecStart=/usr/local/bin/healthrep -q -c /etc/healthrep/healthrep.conf
+SyslogIdentifier=healthrep
+SuccessExitStatus=10
+Nice=10
+IOSchedulingClass=idle
+ProtectSystem=full
+PrivateTmp=true
+NoNewPrivileges=true
