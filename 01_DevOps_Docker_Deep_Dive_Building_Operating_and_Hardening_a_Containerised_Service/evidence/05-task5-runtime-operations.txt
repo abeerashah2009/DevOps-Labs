@@ -1,0 +1,69 @@
+TASK 5 - Runtime Operations: Limits, Restart Policies, Health and Logs
+Host: ip-172-31-10-166
+OS: Ubuntu 24.04.5 LTS
+
+1. Runtime Limits and Restart Policy
+- Recreated web on hitnet with Redis service discovery.
+- Memory limit: 256 MB (268435456 bytes).
+- Memory swap: 256 MB.
+- Initial CPU limit: 0.5 core.
+- PID limit: 100.
+- Restart policy: unless-stopped.
+- Application readiness returned: {"status":"ready"}.
+- Final health status: healthy.
+
+2. Resource Usage and Logging
+- Observed web and Redis using docker stats.
+- Web memory usage: 62.25 MiB / 256 MiB.
+- Web process count: 3.
+- Logging driver: json-file.
+- Log rotation: max-size 10m, max-file 3.
+
+3. Live CPU Update
+- Updated web CPU limit without recreating container.
+- Final NanoCpus: 1000000000 (1 CPU).
+
+4. Restart Policy Test
+- Sent SIGTERM to Gunicorn PID 1.
+- Docker restarted web automatically.
+- RestartCount: 1.
+- Container status: running.
+- Docker events showed die and start events.
+
+5. Liveness vs Readiness
+- Stopped Redis temporarily.
+- GET / returned HTTP 500.
+- GET /ready returned HTTP 503.
+- Web health remained healthy because /healthz checks liveness.
+- Restarted Redis.
+- Readiness returned: {"status":"ready"}.
+
+6. Logs
+- Read Gunicorn access logs using docker logs.
+- GET request count in the observation window: 49.
+
+7. OOM Diagnosis
+- Ran Python allocation test in a container limited to 64 MB.
+- Attempted allocation: approximately 200 MB.
+- Exit code: 137.
+- OOMKilled: true.
+- Container retained for validation.
+
+8. Crash Loop Diagnosis
+- Started Alpine container with restart policy on-failure:3.
+- Container exited with code 1.
+- RestartCount: 3.
+- Final status: exited.
+- Container retained for validation.
+
+9. Final Verification
+- web: Restart=unless-stopped.
+- web memory: 268435456 bytes.
+- web health: healthy.
+- web restart count: 1.
+- memhog: OOM=true, Exit=137, Restarts=0.
+- flaky: OOM=false, Exit=1, Restarts=3.
+
+Result:
+Runtime limits, restart policies, health monitoring, logs,
+OOM diagnosis and bounded crash-loop recovery verified.

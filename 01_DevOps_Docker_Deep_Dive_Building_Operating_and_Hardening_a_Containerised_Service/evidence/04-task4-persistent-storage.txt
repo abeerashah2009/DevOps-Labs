@@ -1,0 +1,56 @@
+TASK 4 - Persistent Data with Volumes, Bind Mounts and tmpfs
+Host: ip-172-31-10-166
+OS: Ubuntu 24.04.5 LTS
+
+1. Container Writable Layer
+- Removed Redis without a volume and recreated it.
+- Hit counter reset to 1, demonstrating data loss.
+
+2. Named Volume and Redis AOF
+- Created named volume redis-data.
+- Mounted redis-data at /data.
+- Enabled Redis append-only persistence.
+- Readiness returned: {"status":"ready"}.
+- Counter reached 3.
+
+3. Container Replacement
+- Stopped Redis gracefully and removed its container.
+- Recreated Redis with the same named volume.
+- Counter continued at 4.
+- Volume driver: local.
+- Mountpoint: /var/lib/docker/volumes/redis-data/_data.
+
+4. Consistent Backup
+- Stopped Redis before archiving the volume.
+- Created backup/redis-data.tgz.
+- Restarted Redis after backup.
+- Archive contains Redis AOF persistence files.
+
+5. Restore Verification
+- Created redis-data-restore volume.
+- Extracted backup into the new volume.
+- Started temporary Redis using restored data.
+- Redis PING returned PONG.
+- Restored hits value: 4.
+- Removed temporary restore container.
+
+6. Bind-Mount Permission Drill
+- UID 10001 write attempt failed with Permission denied.
+- Re-ran using host UID and GID.
+- bindtest/report.txt created successfully.
+- No chmod 777 used.
+
+7. tmpfs
+- Mounted /scratch as 16 MB tmpfs.
+- Confirmed memory-backed filesystem and mount options.
+- Test container removed automatically.
+
+8. Final Verification
+- Redis volume mounted at /data.
+- Volumes present: redis-data and redis-data-restore.
+- Backup archive check: backup OK.
+- Application counter after all tests: 5.
+
+Result:
+- Named-volume persistence, backup, restore, bind-mount
+  permissions and tmpfs verified successfully.

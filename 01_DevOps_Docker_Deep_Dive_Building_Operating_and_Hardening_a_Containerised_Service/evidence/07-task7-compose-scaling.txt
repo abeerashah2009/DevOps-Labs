@@ -1,0 +1,21 @@
+TASK 7 - Multi-Tier Compose Stack with Scaling
+
+- Retired standalone web and Redis containers.
+- Kept the local registry running.
+- Preserved and reused external redis-data volume.
+- Created Nginx reverse proxy with read-only configuration mount.
+- Created Compose stack named hitstack.
+- Created frontend network and internal backend network.
+- Redis attached only to backend.
+- Web service attached to frontend and backend.
+- Redis healthcheck and 128M memory limit configured.
+- Web service configured for 3 replicas, 0.5 CPU and 256M memory each.
+- Proxy attached only to frontend and published on 127.0.0.1:8080.
+- All five containers reached healthy state.
+- Load balancing verified across 3 distinct web replicas.
+- App version 1.1.0 and persistent counter verified.
+- Proxy could not resolve Redis; web successfully connected to Redis.
+- Scaling to 2 replicas reproduced stale Nginx upstream IP errors.
+- Restoring 3 replicas and restarting proxy restored successful routing.
+- Rollback to 1.0.0 and roll forward to 1.1.0 both verified.
+- Final backend network isolation and Redis volume checked.

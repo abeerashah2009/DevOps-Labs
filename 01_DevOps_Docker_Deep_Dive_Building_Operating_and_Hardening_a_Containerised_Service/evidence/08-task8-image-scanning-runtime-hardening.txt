@@ -1,0 +1,79 @@
+TASK 8 - Image Scanning and Runtime Hardening
+Date: 2026-12-06
+Tool: Trivy 0.56.2
+
+1. IMAGE SCANNING
+- Naive image: hitcounter:naive
+- Optimised image: localhost:5000/hitcounter:1.1.0
+- Scanner: vulnerability
+- Severity filter: HIGH,CRITICAL
+- Naive image findings: 402
+- Optimised image findings: 54
+- Optimised image with --ignore-unfixed: 7 HIGH, 0 CRITICAL
+- Fixable CRITICAL CI gate: PASS (exit code 0)
+- JSON reports:
+  reports/naive.json
+  reports/hitcounter-1.1.0.json
+
+2. RUNTIME HARDENING
+- Web root filesystem: read-only
+- Web /tmp: writable tmpfs (16 MB)
+- Web capabilities: ALL dropped
+- Web no-new-privileges: enabled
+- Existing Compose PID limit retained; conflicting duplicate override removed.
+- Web process UID/GID: 10001
+- Web CapEff: 0000000000000000
+- Web NoNewPrivs: 1
+- Write test to /app: denied as expected
+- Write test to /tmp: passed
+
+3. PROXY CAPABILITY TEST
+- Initial proxy startup failed as expected.
+- Log identified chown() operation not permitted on /var/cache/nginx/client_temp.
+- Added only CHOWN, SETUID and SETGID to proxy.
+- Proxy retains cap_drop ALL and no-new-privileges.
+- Proxy became healthy after restart.
+
+4. FINAL STACK
+- Redis: healthy
+- Proxy: healthy
+- Web replicas: 3 healthy
+- Proxy health endpoint: ok
+
+=== Final Compose Validation ===
+CONFIG=OK
+=== Final Service Status ===
+NAME               IMAGE                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+hitstack-proxy-1   nginx:1.27-alpine                 "/docker-entrypoint.…"   proxy     21 minutes ago   Up 20 minutes (healthy)   127.0.0.1:8080->80/tcp
+hitstack-redis-1   redis:7.2-alpine                  "docker-entrypoint.s…"   redis     21 minutes ago   Up 21 minutes (healthy)
+hitstack-web-1     localhost:5000/hitcounter:1.1.0   "gunicorn --bind 0.0…"   web       21 minutes ago   Up 20 minutes (healthy)   5000/tcp
+hitstack-web-2     localhost:5000/hitcounter:1.1.0   "gunicorn --bind 0.0…"   web       21 minutes ago   Up 20 minutes (healthy)   5000/tcp
+hitstack-web-3     localhost:5000/hitcounter:1.1.0   "gunicorn --bind 0.0…"   web       21 minutes ago   Up 20 minutes (healthy)   5000/tcp
+=== Final Runtime Security ===
+/hitstack-proxy-1 ReadOnly=true CapDrop=[ALL] CapAdd=[CAP_CHOWN CAP_SETGID CAP_SETUID] SecOpt=[no-new-privileges:true]
+/hitstack-web-1 ReadOnly=true CapDrop=[ALL] CapAdd=[] SecOpt=[no-new-privileges:true]
+/hitstack-web-2 ReadOnly=true CapDrop=[ALL] CapAdd=[] SecOpt=[no-new-privileges:true]
+/hitstack-web-3 ReadOnly=true CapDrop=[ALL] CapAdd=[] SecOpt=[no-new-privileges:true]
+=== Reports ===
+total 1.8M
+-rw-rw-r-- 1 ubuntu docker 236K Dec  6 07:26 hitcounter-1.1.0.json
+-rw-rw-r-- 1 ubuntu docker 1.6M Dec  6 07:26 naive.json
+
+=== Final Compose Validation ===
+CONFIG=OK
+=== Final Service Status ===
+NAME               IMAGE                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+hitstack-proxy-1   nginx:1.27-alpine                 "/docker-entrypoint.…"   proxy     21 minutes ago   Up 21 minutes (healthy)   127.0.0.1:8080->80/tcp
+hitstack-redis-1   redis:7.2-alpine                  "docker-entrypoint.s…"   redis     21 minutes ago   Up 21 minutes (healthy)
+hitstack-web-1     localhost:5000/hitcounter:1.1.0   "gunicorn --bind 0.0…"   web       21 minutes ago   Up 21 minutes (healthy)   5000/tcp
+hitstack-web-2     localhost:5000/hitcounter:1.1.0   "gunicorn --bind 0.0…"   web       21 minutes ago   Up 21 minutes (healthy)   5000/tcp
+hitstack-web-3     localhost:5000/hitcounter:1.1.0   "gunicorn --bind 0.0…"   web       21 minutes ago   Up 21 minutes (healthy)   5000/tcp
+=== Final Runtime Security ===
+/hitstack-proxy-1 ReadOnly=true CapDrop=[ALL] CapAdd=[CAP_CHOWN CAP_SETGID CAP_SETUID] SecOpt=[no-new-privileges:true]
+/hitstack-web-1 ReadOnly=true CapDrop=[ALL] CapAdd=[] SecOpt=[no-new-privileges:true]
+/hitstack-web-2 ReadOnly=true CapDrop=[ALL] CapAdd=[] SecOpt=[no-new-privileges:true]
+/hitstack-web-3 ReadOnly=true CapDrop=[ALL] CapAdd=[] SecOpt=[no-new-privileges:true]
+=== Reports ===
+total 1.8M
+-rw-rw-r-- 1 ubuntu docker 236K Dec  6 07:26 hitcounter-1.1.0.json
+-rw-rw-r-- 1 ubuntu docker 1.6M Dec  6 07:26 naive.json

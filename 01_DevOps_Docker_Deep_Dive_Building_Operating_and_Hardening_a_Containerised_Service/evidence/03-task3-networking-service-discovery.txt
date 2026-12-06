@@ -1,0 +1,46 @@
+TASK 3 - Networking and Service Discovery
+Host: ip-172-31-10-166
+OS: Ubuntu 24.04.5 LTS
+
+1. Default Bridge
+- Started containers a1 and a2 on default bridge.
+- Container-name ping failed: bad address 'a2'.
+- Confirmed default bridge does not provide automatic container-name DNS.
+
+2. User-Defined Network
+- Created bridge network hitnet.
+- Subnet: 10.123.0.0/24
+- Gateway: 10.123.0.1
+- Attached a1 and a2.
+- Ping by container name succeeded.
+- Docker embedded DNS: 127.0.0.11.
+- Removed test containers a1 and a2.
+
+3. Redis and Application
+- Pulled redis:7.2-alpine successfully.
+- Started Redis and web on hitnet.
+- Redis readiness returned: {"status":"ready"}.
+- Hit counter returned 1, then 2.
+- Redis resolved to 10.123.0.2.
+- Redis IP: 10.123.0.2/24.
+- Web IP: 10.123.0.3/24.
+- Published port: 127.0.0.1:8080 -> 5000/tcp.
+
+4. Troubleshooting Drill
+- Started web-broken on default bridge only.
+- Liveness returned alive.
+- Readiness returned HTTP 503 due to Redis name-resolution failure.
+- Diagnosed network attachment: bridge only.
+- Connected web-broken to hitnet without restarting.
+- Readiness then returned: {"status":"ready"}.
+- Removed web-broken.
+
+5. Final Verification
+- Network subnet: 10.123.0.0/24.
+- Network driver: bridge.
+- Hit counter reached 3.
+- Port 8080 listening on 127.0.0.1 only.
+
+Result:
+- Networking, embedded DNS, Redis service discovery,
+  loopback-only publishing and network troubleshooting verified.

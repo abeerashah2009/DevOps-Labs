@@ -1,0 +1,14 @@
+# Secrets and environment files
+app/secrets.env
+
+# Generated files
+app/logs/
+app/__pycache__/
+*.py[cod]
+
+# Local backup archives
+backup/*.tar.gz
+
+# Bind-mount test output
+bindtest/
+backup/*.tgz

@@ -1,0 +1,41 @@
+TASK 2 - Production-Grade Docker Image
+Host: ip-172-31-10-166
+OS: Ubuntu 24.04.5 LTS
+
+1. Application
+- Created Flask hit-counter application.
+- Pinned dependencies in requirements.txt:
+  flask==3.0.3
+  gunicorn==23.0.0
+  redis==5.0.8
+- Python syntax validation passed.
+- Implemented /healthz liveness endpoint.
+- Implemented /ready Redis readiness endpoint.
+
+2. Naive Image
+- Dockerfile.naive built successfully as hitcounter:naive.
+- Build context: 52.44 MB.
+- Image size: 1.2 GB.
+- Inspection found secrets.env and logs inside the image.
+- Container ran as root (UID 0).
+
+3. Optimized Image
+- Added .dockerignore to exclude environment files, logs and unnecessary files.
+- Optimized build context: 102 bytes.
+- Created multi-stage Dockerfile.
+- Built image: hitcounter:1.0.0.
+- Image size: 140 MB.
+- Runtime user: app (UID 10001).
+- OCI title and version labels configured.
+- /app contains app.py only.
+- Dependency installation layer remained cached during rebuild.
+
+4. Smoke Tests
+- /healthz returned: {"status":"alive"}.
+- /ready returned HTTP 503 while Redis was unavailable (expected).
+- Docker health check reached: healthy.
+- Test container web-test was removed after testing.
+
+5. Result
+- Optimized image build and smoke tests completed successfully.
+- Redis-backed readiness was tested with Redis unavailable.

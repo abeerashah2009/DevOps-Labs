@@ -1,0 +1,36 @@
+TASK 6 - Private Registry, Tags and Digests
+
+Registry:
+- Started registry:2.8.3.
+- Container name: registry.
+- Persistent volume: registry-data.
+- Registry bound to 127.0.0.1:5000.
+- Registry API responded successfully.
+
+Image pushes:
+- Pushed localhost:5000/hitcounter:1.0.0.
+- Digest: sha256:69b274ebfe010b829dfaa649e3bb382813f16160d5120a3dd781380482c52964
+- Built and pushed localhost:5000/hitcounter:1.1.0.
+- Build reused four existing layers.
+- APP_VERSION output: 1.1.0.
+- Digest: sha256:9e2afe4d7374b768d9d6720f7b9fbad89979108c0a4f61b1cb954376bc5662f4
+
+Registry API:
+- Repository: hitcounter.
+- Tags: 1.0.0, 1.1.0.
+- Manifest digest for 1.1.0 verified through Registry API.
+
+Immutable digest test:
+- Removed local 1.0.0 tag.
+- Pulled image successfully using its immutable digest.
+- Restored local 1.0.0 tag.
+
+Export:
+- Archive: backup/hitcounter-1.1.0.tar.gz
+- Size: 48M.
+- Non-empty archive check passed.
+
+Final verification:
+- Registry tags confirmed.
+- OCI version label: 1.1.0.
+- Docker image disk usage checked successfully.

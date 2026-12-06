@@ -1,0 +1,36 @@
+Task 1 - Docker Engine Installation and Daemon Configuration
+
+Host: ip-172-31-10-166
+OS: Ubuntu 24.04.5 LTS
+
+Docker Engine:
+- Client version: 27.5.1
+- Server version: 27.5.1
+- Docker Compose: v5.8.1
+- docker-ce and docker-ce-cli packages held.
+
+Installation validation:
+- hello-world container executed successfully.
+- Output confirmed: Hello from Docker!
+
+Daemon configuration:
+- Logging driver: json-file
+- Log max-size: 10m
+- Log max-file: 3
+- Live restore: true
+- Configuration validation: configuration OK
+- Cgroup version: 2
+
+Live-restore test:
+- Test container lr-test was started.
+- Container name appeared in docker ps after daemon restart.
+- Subsequent inspect reported that the container was no longer present.
+- Continuous container operation after restart is therefore not confirmed.
+
+Verified using:
+- docker version
+- docker compose version
+- docker info
+- dockerd --validate
+- jq /etc/docker/daemon.json
+- apt-mark showhold
