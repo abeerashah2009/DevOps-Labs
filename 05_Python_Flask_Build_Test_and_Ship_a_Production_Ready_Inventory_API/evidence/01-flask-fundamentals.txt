@@ -1,0 +1,43 @@
+LAB 05 - TASK 1: Flask Fundamentals
+Sun Dec  6 13:14:55 UTC 2026
+
+=== GET ROUTES ===
+Hello from Flask
+[{"id":1,"name":"widget","quantity":120},{"id":2,"name":"gadget","quantity":35},{"id":3,"name":"sprocket","quantity":7}]
+[{"id":1,"name":"widget","quantity":120}]
+{"id":2,"name":"gadget","quantity":35}
+
+=== 404 TESTS ===
+Missing item: HTTP 404
+Invalid ID: HTTP 404
+
+=== POST TESTS ===
+{
+  "id": 4,
+  "name": "sprocket",
+  "quantity": 7
+}
+
+HTTP 201
+{
+  "error": "name is required"
+}
+
+HTTP 400
+{
+  "error": "name is required"
+}
+
+HTTP 400
+
+=== URL MAP ===
+Endpoint     Methods  Rule
+-----------  -------  -----------------------
+create_item  POST     /items
+get_item     GET      /items/<int:item_id>
+index        GET      /
+list_items   GET      /items
+static       GET      /static/<path:filename>
+
+=== PYTHON SYNTAX ===
+PASS

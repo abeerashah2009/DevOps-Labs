@@ -1,0 +1,27 @@
+Task 3: Persistence, CLI Commands and CRUD API
+
+Implemented:
+- SQLAlchemy Item model with timestamps and unique SKU
+- init-db and idempotent seed-db CLI commands
+- JSON HTTP error handlers
+- Item list, search, quantity filter and GET by ID
+- POST create with duplicate SKU protection
+- PATCH update with validation and conflict handling
+- DELETE with HTTP 204 response
+- Updated application factory
+
+Verification:
+- Database initialized successfully
+- Four sample records present
+- Repeated seed command added zero records
+- List and filters passed
+- POST returned 201 and Location header
+- Duplicate SKU returned 409
+- PATCH quantity update passed
+- Empty PATCH returned 400
+- Duplicate PATCH returned 409
+- Missing item PATCH returned 404
+- DELETE returned 204
+- GET after deletion returned 404
+
+Result: PASS

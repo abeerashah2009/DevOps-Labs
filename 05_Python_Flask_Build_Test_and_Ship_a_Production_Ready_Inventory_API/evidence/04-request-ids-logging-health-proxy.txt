@@ -1,0 +1,20 @@
+Task 4: Request IDs, Logging, Health Probes and Proxy Awareness
+
+Implemented:
+- Safe request ID validation using regex fullmatch
+- UUID generation for invalid request IDs
+- X-Request-ID and X-Content-Type-Options response headers
+- Structured request logging with duration and client IP
+- Configurable LOG_LEVEL
+- Optional ProxyFix controlled by TRUST_PROXY
+
+Verified:
+- Valid request ID echoed unchanged
+- Invalid request ID replaced with 32-character UUID
+- WARNING level suppressed INFO request logs (0)
+- Broken database: liveness 200, readiness 503, API 500
+- Database failure details visible in server logs
+- Proxy disabled reports 127.0.0.1
+- Proxy enabled reports forwarded IP 203.0.113.7
+
+Result: PASS

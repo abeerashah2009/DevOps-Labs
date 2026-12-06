@@ -1,0 +1,41 @@
+Task 8: Docker Compose, Nginx Reverse Proxy, Persistence and Scaling
+
+Validation:
+- validate.sh completed successfully.
+- Total checks: 15 passed, 0 failed.
+- Docker Compose API container: healthy.
+- Nginx readiness endpoint: HTTP 200.
+- Nginx Server header: version hidden.
+- Request ID response header: verified.
+- Unknown endpoint: JSON HTTP 404.
+- POST, PATCH and DELETE operations: passed.
+- Runtime container UID: 10001.
+- Named Docker volume inventory_inventory-data: exists.
+
+Reverse proxy:
+- API accessed through http://localhost:8080.
+- API returned HTTP 200 through Nginx.
+- Request ID was found in application and Gunicorn logs.
+- Spoofed X-Forwarded-For did not override the resolved client IP.
+
+Persistence:
+- Created test item PER-001.
+- Stopped the Compose stack with docker compose down.
+- Started it again.
+- Verified PER-001 remained available with quantity 9.
+
+Broken proxy and recovery:
+- Temporarily changed the Nginx upstream to an invalid service name.
+- Observed Nginx upstream resolution error and HTTP 502.
+- Restored upstream to api:8000.
+- Nginx configuration test passed and HTTP 200 was restored.
+
+Scaling:
+- Scaled API to two replicas.
+- Observed traffic distributed across both replicas (11 and 9 responses in 20 requests).
+- Scaled API back to one replica.
+- Six readiness requests returned HTTP 200.
+
+Final validation:
+- 15 checks passed.
+- 0 checks failed.

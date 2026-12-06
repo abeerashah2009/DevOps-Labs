@@ -1,0 +1,27 @@
+Task 7: Containerising with a Hardened Dockerfile
+
+Dockerfile and .dockerignore created.
+Image: inventory-api:1.0.0
+Base image: python:3.12-slim
+Image runtime user: app (UID/GID 10001)
+Application directory: /app (root-owned)
+Writable data directory: /data (app-owned)
+Health check: /health/ready
+Gunicorn starts using exec as container PID 1.
+
+Missing SECRET_KEY test:
+Container exited with code 1.
+RuntimeError: SECRET_KEY must be set in production.
+
+Container verification:
+Container reached healthy status.
+Runtime identity: uid=10001(app), gid=10001(app).
+Write to /app denied (exit code 1).
+Health status: healthy, last exit code 0.
+API environment: production.
+Python version: 3.12.16.
+Item CTR-001 created successfully.
+SQLite item count: 1.
+Container removed after verification.
+
+Result: Task 7 verification completed successfully.

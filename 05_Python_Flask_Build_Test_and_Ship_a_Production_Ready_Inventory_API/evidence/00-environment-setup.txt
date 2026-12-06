@@ -1,0 +1,32 @@
+LAB 05: Python Flask Inventory API
+Environment Setup Evidence
+Date: Sun Dec  6 13:12:48 UTC 2026
+
+=== SYSTEM ===
+Distributor ID:	Ubuntu
+Description:	Ubuntu 24.04.5 LTS
+Release:	24.04
+Codename:	noble
+
+=== PYTHON ===
+Python 3.12.3
+
+=== JQ ===
+jq-1.7
+
+=== SQLITE ===
+3.45.1 2024-01-30 16:01:20 e876e51a0ed5c5b3126f52e532044363a014bc594cfefa87ffb5b82257ccalt1 (64-bit)
+
+=== DOCKER ===
+29.9.0
+Docker Compose version v5.6.0
+
+=== PYTHON DEPENDENCIES ===
+click==8.1.7
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+gunicorn==22.0.0
+pytest==8.2.2
+pytest-cov==5.0.0
+SQLAlchemy==2.0.31
+Werkzeug==3.0.3
