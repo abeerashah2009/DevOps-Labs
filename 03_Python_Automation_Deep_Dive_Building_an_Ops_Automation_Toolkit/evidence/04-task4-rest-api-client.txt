@@ -1,0 +1,31 @@
+TASK 4 - REST API Client
+2026-12-06T08:42:57+00:00
+Proxy bypass: NO_PROXY includes localhost
+
+PASS: Python compilation
+{
+  "by_env": {
+    "prod": 6,
+    "staging": 6
+  },
+  "by_role": {
+    "app": 4,
+    "cache": 2,
+    "db": 2,
+    "web": 4
+  },
+  "in_maintenance": [],
+  "total": 12
+}
+
+Host count: 12 Last hosts: ['cache01', 'cache02']
+
+Retry evidence:
+2026-12-06 08:42:47,910 DEBUG    urllib3.connectionpool: http://127.0.0.1:5000 "GET /api/hosts?page=1 HTTP/11" 503 36
+2026-12-06 08:42:47,910 DEBUG    urllib3.util.retry: Incremented Retry for (url='/api/hosts?page=1'): Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2026-12-06 08:42:47,910 DEBUG    urllib3.connectionpool: Retry: /api/hosts?page=1
+2026-12-06 08:42:47,918 DEBUG    urllib3.connectionpool: http://127.0.0.1:5000 "GET /api/hosts?page=3 HTTP/11" 503 36
+2026-12-06 08:42:47,918 DEBUG    urllib3.util.retry: Incremented Retry for (url='/api/hosts?page=3'): Retry(total=2, connect=None, read=None, redirect=None, status=None)
+2026-12-06 08:42:47,918 DEBUG    urllib3.connectionpool: Retry: /api/hosts?page=3
+
+PASS: final verification

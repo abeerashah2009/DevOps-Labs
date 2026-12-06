@@ -1,0 +1,26 @@
+TASK 7 - Paramiko SSH Fleet Automation
+2026-12-06T08:52:07+00:00
+
+=== Rebuild node1 ===
+b44f87f0db3a4d40f01cc248043873eec76c5c62c2375d61377b5e2cfbdc7350
+
+=== Stale host key detection (expected failure) ===
+2026-12-06 08:52:10,545 ERROR    opskit.remote: node1: BadHostKeyException: Host key for server '127.0.0.1' does not match: got 'AAAAC3NzaC1lZDI1NTE5AAAAIIlIoZGj5ZgxsFtMgpzbFCdi3gD6X1rvuMK5BDT+a5vs', expected 'AAAAC3NzaC1lZDI1NTE5AAAAIDxl6nGAFC0mVTytpBKKryF5o1wGhiNLNJgH2bVIozyu'
+
+=== Replace verified node1 host key ===
+Fleet check after key update exit=0
+
+=== Test failed remote check ===
+2026-12-06 08:52:12,273 ERROR    opskit.remote: node1: failed checks: ['nginx_installed']
+2026-12-06 08:52:12,273 ERROR    opskit.remote: node2: failed checks: ['nginx_installed']
+
+=== Final fleet verification ===
+[{"node":"node1","ok":true,"host":"node1"},{"node":"node2","ok":true,"host":"node2"}]
+
+=== Final SFTP checksum verification ===
+[{"node":"node1","bytes":708,"sha256_match":true},{"node":"node2","bytes":708,"sha256_match":true}]
+
+=== Python compilation ===
+PASS
+
+TASK 7 VERIFICATION PASSED

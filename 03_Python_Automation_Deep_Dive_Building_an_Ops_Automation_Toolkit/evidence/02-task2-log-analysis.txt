@@ -1,0 +1,47 @@
+TASK 2 - Log Analysis with Regex, Generators and Exit Codes
+Sun Dec  6 08:36:55 UTC 2026
+
+=== Generated log line counts ===
+505 data/logs/access.log
+505
+
+=== Parser test ===
+{'ip': '10.0.0.4', 'ts': '01/May/2024:10:00:03 +0000', 'method': 'GET', 'path': '/health', 'status': 200, 'size': 450}
+None
+
+=== Combined log summary ===
+{
+  "files": [
+    "access.log",
+    "access.log.1.gz"
+  ],
+  "total_requests": 1000,
+  "malformed_lines": 10,
+  "status_counts": {
+    "200": 840,
+    "404": 100,
+    "500": 20,
+    "503": 40
+  },
+  "error_rate_5xx_pct": 6.0,
+  "top_ips": [
+    [
+      "198.51.100.7",
+      200
+    ],
+    [
+      "203.0.113.50",
+      100
+    ],
+    [
+      "10.0.0.4",
+      20
+    ]
+  ]
+}
+
+=== Exit code checks ===
+2026-12-06 08:36:55,333 INFO     opskit.logparse: report written to /tmp/opskit-summary.json
+threshold_10_exit=0
+threshold_5_exit=2
+missing_file_exit=1

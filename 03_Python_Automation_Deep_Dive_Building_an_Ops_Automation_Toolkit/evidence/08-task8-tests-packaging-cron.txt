@@ -1,0 +1,30 @@
+TASK 8: TESTS, PACKAGING AND SCHEDULED REPORTING
+
+CLI:
+opskit --version
+Result: opskit 1.0.0
+
+Unit tests:
+python -m pytest
+Result: 13 passed
+
+Cron:
+Cron job installed and verified.
+Lock file: /tmp/opskit-report.lock
+Schedule: every minute (lab setting)
+
+Manual report:
+Command completed successfully.
+Report: reports/access-summary.json
+Total requests: 1000
+
+Cron execution:
+reports/cron.log confirms scheduled report generation.
+
+API:
+OPSKIT_API_URL=http://127.0.0.1:8080 opskit api summary
+Result: total = 12
+
+SSH fleet:
+opskit fleet check
+Result: fleet ok

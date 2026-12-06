@@ -1,0 +1,53 @@
+TASK 6 - YAML, Jinja2, Validation and Tested Deployment
+2026-12-06T08:47:15+00:00
+
+=== Bad config validation ===
+2026-12-06 08:47:16,005 ERROR    opskit.render: qa: host_port must be int, got str
+2026-12-06 08:47:16,005 ERROR    opskit.render: qa: missing key: server_name
+2026-12-06 08:47:16,005 ERROR    opskit.render: qa: rate_limit_rps must be > 0
+Bad config exit=1
+
+=== Unknown environment ===
+2026-12-06 08:47:16,406 ERROR    opskit.render: unknown environment 'dev'
+Unknown environment exit=1
+
+=== Render idempotency ===
+2026-12-06 08:47:16,768 INFO     opskit.render: staging: unchanged /home/ubuntu/DevOps-Labs/03_Python_Automation_Deep_Dive_Building_an_Ops_Automation_Toolkit/build/staging/default.conf
+2026-12-06 08:47:16,770 INFO     opskit.render: prod: unchanged /home/ubuntu/DevOps-Labs/03_Python_Automation_Deep_Dive_Building_an_Ops_Automation_Toolkit/build/prod/default.conf
+
+=== Container status ===
+[
+  {
+    "health": "healthy",
+    "image": "opskit/mockapi:1.0",
+    "name": "opskit-mockapi",
+    "ports": "8081->5000/tcp",
+    "status": "running"
+  },
+  {
+    "health": "n/a",
+    "image": "nginx:1.25.5-alpine",
+    "name": "opskit-proxy-prod",
+    "ports": "8090->80/tcp",
+    "status": "running"
+  },
+  {
+    "health": "n/a",
+    "image": "nginx:1.25.5-alpine",
+    "name": "opskit-proxy-staging",
+    "ports": "8080->80/tcp",
+    "status": "running"
+  }
+]
+
+=== Staging header ===
+X-OpsKit-Env: staging
+
+=== Production headers ===
+Strict-Transport-Security: max-age=31536000
+X-OpsKit-Env: prod
+
+=== Compilation ===
+PASS
+
+TASK 6 VERIFICATION PASSED

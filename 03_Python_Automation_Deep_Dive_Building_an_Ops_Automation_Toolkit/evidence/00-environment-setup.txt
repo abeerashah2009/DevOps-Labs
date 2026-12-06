@@ -1,0 +1,18 @@
+LAB 03 - PYTHON AUTOMATION ENVIRONMENT SETUP
+Date: 2026-12-06T08:33:50+00:00
+Host: ip-172-31-10-7
+OS: Ubuntu 24.04.5 LTS
+Python: Python 3.12.3
+Architecture: x86_64
+Docker: Docker version 29.9.0, build f415da8
+Docker service: active
+Cron service: active
+Docker group: docker adm cdrom sudo dip lxd ubuntu
+
+Docker images:
+python:3.12-slim
+ubuntu:24.04
+hello-world:latest
+nginx:1.25.5-alpine
+
+Virtual environment: .venv

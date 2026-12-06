@@ -1,0 +1,63 @@
+TASK 3 - Safe Subprocess, System Checks and Idempotent Archiving
+2026-12-06T08:40:15+00:00
+
+=== Compile check ===
+PASS: compilation
+
+=== Safe subprocess checks ===
+PASS: shell metacharacters are not executed
+PASS: command not found: opskit-command-that-does-not-exist
+PASS: exit 1: false:
+PASS: timeout after 0.1s: sleep 2
+
+=== Active services ===
+{
+  "cron": "active",
+  "docker": "active"
+}
+
+=== Disk report ===
+[
+  {
+    "path": "/",
+    "status": "OK",
+    "total_gb": 30.1,
+    "used_pct": 30.6
+  },
+  {
+    "path": "/tmp",
+    "status": "OK",
+    "total_gb": 30.1,
+    "used_pct": 30.6
+  },
+  {
+    "path": "/home/ubuntu",
+    "status": "OK",
+    "total_gb": 30.1,
+    "used_pct": 30.6
+  }
+]
+
+=== Top processes ===
+[
+  {
+    "pid": 3052,
+    "name": "gnome-shell",
+    "rss_mb": 344.4
+  },
+  {
+    "pid": 17255,
+    "name": "dcvagent",
+    "rss_mb": 138.3
+  }
+]
+
+=== Archive idempotency ===
+{
+  "archived": [],
+  "dry_run": false
+}
+app-10d.log
+PASS: 3 archives exist, only 2 recent source logs remain, no .part files
+
+TASK 3 VALIDATION PASSED
