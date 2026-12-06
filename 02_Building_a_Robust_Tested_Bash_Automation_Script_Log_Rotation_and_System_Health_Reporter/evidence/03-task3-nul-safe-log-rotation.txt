@@ -1,0 +1,19 @@
+TASK 3 - Robust Log Rotation
+
+Implemented in lib/rotate.sh:
+- NUL-safe discovery and processing of old non-empty log files.
+- Compression to date-suffixed gzip archives.
+- Original archive mtime preserved.
+- Per-log retention based on archive mtime.
+- Empty stale log purge using find -print0 and xargs -0.
+- Dry-run mode reports actions without changing files.
+- Summary reports compressed and retention-deleted counts.
+
+Retention uses awk to group archives by base log name and retain
+the newest KEEP archives. The retention pipeline uses newline-delimited
+records and therefore does not support filenames containing newlines.
+Spaces in filenames are supported.
+
+Validation results:
+- bash syntax, ShellCheck and shfmt checked.
+- Dry-run, real rotation, idempotence and gzip integrity tested.

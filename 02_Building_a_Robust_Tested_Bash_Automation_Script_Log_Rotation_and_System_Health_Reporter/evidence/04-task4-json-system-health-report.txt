@@ -1,0 +1,19 @@
+TASK 4 - System Health Report
+
+Implemented in lib/health.sh:
+- POSIX df disk usage percentage.
+- Memory usage calculated from MemAvailable in /proc/meminfo.
+- One-minute load average from /proc/loadavg.
+- Failed systemd unit count.
+- HTTP status check using curl with connection failures tolerated.
+- Top memory-consuming processes using ps, awk and jq.
+- Structured JSON report generated with jq.
+- Threshold evaluation for disk, memory, failed units and HTTP status.
+
+Threshold breaches log WARN messages and return exit code 10.
+A report with no breaches logs INFO and returns 0.
+
+Validation:
+- Local HTTP endpoint tested for 200, 404 and unreachable response.
+- JSON structure and threshold breach tests performed.
+- ShellCheck, bash syntax and shfmt checked.

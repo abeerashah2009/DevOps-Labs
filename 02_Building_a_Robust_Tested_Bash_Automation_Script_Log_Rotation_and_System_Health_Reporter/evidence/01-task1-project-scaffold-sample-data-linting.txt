@@ -1,0 +1,55 @@
+TASK 1 - Project Scaffold, Strict Mode, Sample Data and Linting Basics
+
+Project structure:
+- bin/
+- lib/
+- scripts/
+- test/
+- deploy/
+- githooks/
+- sandbox/
+- evidence/
+
+Git ignore:
+- sandbox/
+- reports/
+
+Sample log generator:
+- Created scripts/make-sample-logs.sh
+- Generated 12 sample files in sandbox/logs
+- app.log contains 2,000 lines
+- HTTP 200 responses: 1,883
+- HTTP 500 responses: 117
+- Included compressed archives, an empty log, an old text file,
+  and filenames containing spaces.
+
+Shared library:
+- Created lib/common.sh
+- Implemented log, die, require_cmd, and is_uint helpers.
+- Verified INFO and DEBUG logging.
+- Verified required command checks.
+- Verified is_uint accepts 42 and rejects -1.
+- Confirmed messages were written to syslog with tag healthrep.
+
+ShellCheck:
+- Deliberately bad script sandbox/bad.sh produced expected warnings,
+  including SC2164, SC2086, SC2045, SC2035, and SC2006.
+- Corrected script sandbox/good.sh passed ShellCheck.
+- Corrected script identified app.log as the large log file.
+- Maintained scripts passed:
+  shellcheck -x lib/common.sh scripts/make-sample-logs.sh sandbox/good.sh
+
+Formatting:
+- Applied shfmt -i 2 -ci to lib/common.sh and
+  scripts/make-sample-logs.sh.
+
+Verification results:
+- LINT OK
+- uint-ok
+- not-uint
+- INFO and DEBUG syslog entries confirmed.
+- Sample file count: 12
+
+Note:
+- sandbox/ is ignored by Git as required; sample data and test scripts
+  remain local. This evidence records the observed results.

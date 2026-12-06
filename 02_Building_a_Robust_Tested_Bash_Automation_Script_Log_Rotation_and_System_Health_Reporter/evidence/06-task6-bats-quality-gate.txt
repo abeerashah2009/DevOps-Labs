@@ -1,0 +1,12 @@
+TASK 6 - Automated Tests and Git Quality Gate
+
+- Bats rotation tests: 7 passed.
+- Bats health tests: 6 passed.
+- Bats CLI tests: 9 passed.
+- Total: 22 tests, 0 failures.
+- Retention regression introduced intentionally; tests detected failures.
+- Original rotation implementation restored; rotation tests passed again.
+- scripts/check.sh runs ShellCheck, shfmt and Bats.
+- Version-controlled pre-commit hook configured through core.hooksPath.
+- Intentionally bad unquoted variable was rejected by the quality gate.
+- Original common.sh restored after hook test.

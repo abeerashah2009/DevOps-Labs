@@ -1,0 +1,38 @@
+TASK 5 - Error Handling, Traps, Locking and Syslog
+
+1. Strict-mode pitfalls:
+- Arithmetic ((i++)) under set -e exited with status 1.
+- Assignment i=$((i + 1)) succeeded.
+- local out=$(false) reported status 0.
+- Separate declaration and assignment correctly reported status 1.
+- seq piped to head under pipefail returned 141.
+- seq piped to awk NR<=1 returned 0.
+- errexit was ignored inside a function invoked through ||.
+
+2. ERR trap:
+- Missing log directory /nonexistent returned exit 1.
+- ERR trap logged the failing command and line context.
+
+3. Locking:
+- A second instance while the lock was held returned exit 4.
+- After releasing the lock, the normal run returned exit 0.
+
+4. Signal handling and cleanup:
+- Temporary directory count before run: 0.
+- Temporary directory count during run: 1.
+- SIGTERM was logged and process exited 143.
+- Temporary directory count after termination: 0.
+
+5. Syslog:
+- healthrep entries appeared in journalctl.
+- rsyslog service was active.
+- healthrep entries appeared in /var/log/syslog.
+- Threshold test returned exit 10 as expected:
+  disk usage 28% exceeded the test threshold of 0%;
+  2 failed systemd units were also reported.
+
+6. Final validation:
+- bash -n passed.
+- ShellCheck passed.
+- shfmt reported no formatting differences.
+- git diff --check passed.

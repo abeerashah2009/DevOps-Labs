@@ -1,0 +1,31 @@
+TASK 2 - Professional CLI, Safe Config Parser and Exit Codes
+
+Files created:
+- bin/healthrep
+- lib/rotate.sh (Task 3 stub)
+- lib/health.sh (Task 4 stubs)
+
+CLI:
+- Version output: healthrep 1.0.0
+- -h and --help returned exit code 0.
+- Unknown option returned exit code 2.
+- Missing option argument returned exit code 2.
+- Invalid DAYS returned exit code 2.
+- Unexpected positional argument returned exit code 2.
+- Invalid disk threshold returned exit code 2.
+- KEEP=0 returned exit code 2.
+
+Configuration:
+- Config file parsed without sourcing or executing it.
+- LOG_DIR value loaded from config.
+- Config KEEP=3 was overridden by command-line -k 4.
+- Unknown EVIL key was ignored.
+- Command-injection test passed: /tmp/pwned was not created.
+
+Stub behavior:
+- rotate_logs stub executed in dry-run test.
+- build_report returned JSON stub output.
+- evaluate_report stub executed.
+
+Validation:
+- ShellCheck and shfmt results recorded after final verification.
