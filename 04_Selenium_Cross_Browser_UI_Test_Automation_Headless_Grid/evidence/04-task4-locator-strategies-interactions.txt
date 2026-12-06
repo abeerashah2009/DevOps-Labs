@@ -1,0 +1,35 @@
+Task 4: Locator Strategies and Element Interactions
+
+DOM Inspection:
+- Username: ID username, NAME username
+- Password: ID password, NAME password
+- Submit button: ID login-btn
+
+Locator Strategies:
+- By.ID: username and current-user
+- By.NAME: password
+- By.CSS_SELECTOR: login submit button and task cells
+- By.TAG_NAME: h1
+- By.XPATH: task table rows
+- Relative row element searches used for task title and priority
+
+Positive Login:
+- Login page title: TaskBoard - Login
+- Redirect URL: http://webapp:5000/tasks
+- Heading: My Tasks
+- Logged-in user: admin
+- Task rows found: 2
+- First task: Patch web servers (high)
+
+Negative Login:
+- Username: admin
+- Password: wrong-password
+- Error: Invalid username or password
+
+Verification:
+- Output lines: 7
+- Expected negative login message: passed
+- None count: 0
+- Driver cleanup: driver.quit() in finally block
+
+Task 4 verification completed successfully.

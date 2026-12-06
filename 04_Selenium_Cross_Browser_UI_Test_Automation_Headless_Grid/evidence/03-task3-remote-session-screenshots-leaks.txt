@@ -1,0 +1,28 @@
+Task 3: First Remote WebDriver Session, Screenshots and Session Leaks
+
+Remote WebDriver:
+- Browser: Chrome
+- Browser version: 122.0.6261.69
+- Platform: linux
+- Application title: TaskBoard - Home
+- Application URL: http://webapp:5000/
+- Driver cleanup: driver.quit() in finally block
+
+Screenshot:
+- File: artifacts/home.png
+- Format: PNG
+- Dimensions: 1272 x 771
+- Screenshot verification: passed
+
+Localhost Troubleshooting:
+- APP_URL=http://localhost:5000
+- Result: net::ERR_CONNECTION_REFUSED
+- Cause: localhost inside the browser container refers to that container, not the webapp service.
+
+Session Leak Exercise:
+- Leaked session created successfully
+- Session count before cleanup: 1
+- Leaked session deleted through Grid API
+- Final session count: 0
+
+Task 3 verification completed successfully.

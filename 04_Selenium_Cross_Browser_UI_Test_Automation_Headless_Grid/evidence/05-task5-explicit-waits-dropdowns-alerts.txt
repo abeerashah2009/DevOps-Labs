@@ -1,0 +1,39 @@
+Task 5: Synchronisation, Explicit Waits, Dropdowns and Alerts
+
+Dropdown:
+- Added task with High priority
+- Dropdown value: high
+- New task row located successfully
+
+Naive Synchronisation:
+- Immediate stats lookup failed as expected
+- Exception: NoSuchElementException
+- Loading status: Loading...
+
+Explicit Wait:
+- Wait condition: visibility of stats-total
+- Stats loaded successfully in approximately 3.0 seconds
+- Result: Total tasks: 3, high priority: 2
+
+JavaScript Alerts:
+- Confirm text: Delete all tasks?
+- Dismiss action: successful
+- Rows after dismiss: 3
+- Accept action: successful
+- Empty state: No tasks
+
+Short Timeout Exercise:
+- STATS_TIMEOUT=1
+- TimeoutException reproduced as expected
+
+Custom Wait:
+- Custom lambda condition checked stats text
+- Result: custom wait ok: Total tasks: 2, high priority: 1
+
+Final Verification:
+- Naive lookup failure reproduced
+- Alert acceptance and empty state verified
+- Custom wait verified
+- Driver cleanup performed using driver.quit()
+
+Task 5 verification completed successfully.

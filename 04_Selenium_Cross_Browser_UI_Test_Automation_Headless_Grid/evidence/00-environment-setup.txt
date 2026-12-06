@@ -1,0 +1,40 @@
+TASK 00: Environment Setup and Verification
+
+Host:
+- OS: Ubuntu 24.04.5 LTS
+- Architecture: x86_64
+- Hostname: ip-172-31-10-116
+- Docker group: active for ubuntu user
+
+System Resources:
+- Root disk: 29 GB total
+- Disk available before Selenium image pulls: 20 GB
+- RAM: 3.7 GiB total
+- Available RAM at verification: 2.4 GiB
+
+Installed Versions:
+- Docker: 29.9.0
+- Docker Compose: v5.6.0
+- Python: 3.12.3
+- Selenium: 4.18.1
+- pytest: 8.0.2
+- pytest-html: 4.1.1
+- pytest-xdist: 3.5.0
+
+Docker Verification:
+- Ran: docker run --rm hello-world
+- Result: Successful; Docker installation and daemon verified.
+
+Selenium Grid Images Pulled:
+- selenium/hub:4.18.1-20240224
+- selenium/node-chrome:4.18.1-20240224
+- selenium/node-firefox:4.18.1-20240224
+
+Image Pull Status:
+- All three images downloaded successfully.
+
+Python Virtual Environment:
+- Location: .venv
+- Dependencies installed from framework/requirements.txt
+
+Environment setup completed successfully.

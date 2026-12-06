@@ -1,0 +1,37 @@
+Task 7: Failure Artifacts, HTML/JUnit Reports and Parallel Execution
+
+Failure hook:
+- pytest_runtest_makereport implemented
+- Screenshot captured on test call failure
+- Page source saved as HTML
+- Screenshot and page URL attached to pytest-html report
+
+Controlled failure:
+- FAIL_DEMO=1
+- 1 failed, 11 passed
+- Expected intentional assertion failure
+
+Failure artifacts:
+- FAILED_chrome_test_intentional_failure.png
+- FAILED_chrome_test_intentional_failure.html
+- Screenshot verified as PNG, 1272 x 771
+- Page heading captured: My Tasks
+
+Reports:
+- artifacts/report.html created and verified
+- artifacts/junit.xml created
+- JUnit: 12 tests, 1 failure, 0 errors, 0 skipped
+
+Chrome serial:
+11 passed, 1 skipped
+29.08 seconds
+
+Chrome parallel (-n 2):
+11 passed, 1 skipped
+23.07 seconds
+
+Firefox parallel (-n 2):
+11 passed, 1 skipped
+59.05 seconds
+
+Task 7 verification completed successfully.

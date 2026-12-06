@@ -1,0 +1,7 @@
+username,password,expected
+admin,s3cret,ok
+admin,wrong,error
+nobody,s3cret,error
+,,error
+Admin,s3cret,error
+" admin ",s3cret,error

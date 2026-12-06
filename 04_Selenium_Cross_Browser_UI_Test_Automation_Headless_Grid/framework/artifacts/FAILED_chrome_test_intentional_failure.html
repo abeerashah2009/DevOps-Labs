@@ -1,0 +1,57 @@
+<html lang="en"><head><meta charset="utf-8"><title>TaskBoard - Tasks</title></head>
+<body>
+<nav id="nav">
+  <a id="home-link" href="/">Home</a>
+
+  <a id="tasks-link" href="/tasks">Tasks</a>
+  <a id="logout" href="/logout">Logout</a>
+  <span id="current-user">admin</span>
+
+</nav>
+<main>
+<h1>My Tasks</h1>
+
+<form id="add-form" method="post" action="/tasks">
+  <input id="task-title" name="title" type="text" placeholder="Task title">
+  <select id="priority" name="priority">
+    <option value="low">Low</option>
+    <option value="medium" selected="">Medium</option>
+    <option value="high">High</option>
+  </select>
+  <button id="add-task" type="submit">Add task</button>
+</form>
+<table id="task-table">
+  <thead><tr><th>Title</th><th>Priority</th></tr></thead>
+  <tbody>
+
+    <tr class="task-row"><td class="task-title">Patch web servers</td><td class="task-priority">high</td></tr>
+
+    <tr class="task-row"><td class="task-title">Rotate log files</td><td class="task-priority">low</td></tr>
+
+  </tbody>
+</table>
+<button id="load-stats" type="button">Load statistics</button>
+<div id="stats"></div>
+<form id="clear-form" method="post" action="/tasks/clear">
+  <button id="clear-all" type="button">Delete all tasks</button>
+</form>
+<script>
+document.getElementById("load-stats").addEventListener("click", function () {
+  var box = document.getElementById("stats");
+  box.textContent = "Loading...";
+  setTimeout(function () {
+    fetch("/api/stats").then(function (r) { return r.json(); }).then(function (d) {
+      box.innerHTML = 'Total tasks: <span id="stats-total">' + d.total +
+        '</span>, high priority: <span id="stats-high">' + d.high + '</span>';
+    });
+  }, 2500);
+});
+document.getElementById("clear-all").addEventListener("click", function () {
+  if (confirm("Delete all tasks?")) {
+    document.getElementById("clear-form").submit();
+  }
+});
+</script>
+</main>
+
+</body></html>

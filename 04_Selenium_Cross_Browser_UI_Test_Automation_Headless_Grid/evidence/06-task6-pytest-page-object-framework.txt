@@ -1,0 +1,28 @@
+Task 6: pytest Framework with Page Object Model
+
+Framework:
+- pytest.ini configured
+- conftest.py configured
+- Chrome and Firefox browser options supported
+- Remote WebDriver fixture manages driver lifecycle
+- BasePage, LoginPage and TasksPage implemented
+- Page objects contain locators and interactions
+- Tests use assertions and fixtures
+- Smoke marker configured
+
+Chrome full suite:
+11 passed, 1 skipped
+
+Firefox full suite:
+11 passed, 1 skipped
+
+Chrome smoke suite:
+2 passed, 10 deselected
+
+TODO verification:
+0 TODO comments remaining in pages/tasks_page.py
+
+Skipped test:
+Intentional failure demonstration skipped unless FAIL_DEMO=1.
+
+Task 6 verification completed successfully.

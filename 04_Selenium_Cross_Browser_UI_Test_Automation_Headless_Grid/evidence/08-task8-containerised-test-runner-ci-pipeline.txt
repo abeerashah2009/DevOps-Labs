@@ -1,0 +1,40 @@
+Task 8: Containerised Test Runner and CI Pipeline
+
+Test runner:
+- Python 3.10 slim Docker image
+- Pytest entrypoint
+- Docker Compose tests profile
+- Selenium Grid internal URL: http://selenium-hub:4444
+- TaskBoard internal URL: http://webapp:5000
+- CI artifacts mounted at /tests/artifacts
+
+Additional tests:
+- CSV-driven login tests: 6 passed
+- Custom row-count expected condition: 1 passed
+
+CI pipeline:
+- Selenium Grid readiness check: passed
+- Chrome smoke gate: 2 passed
+- Chrome full suite: 19 tests, 18 passed, 0 failures, 1 skipped
+- Firefox full suite: 19 tests, 18 passed, 0 failures, 1 skipped
+- CI summary exit code: 0
+
+Failure artifact demonstration:
+- Intentional Firefox test failure reproduced successfully
+- Failure screenshot and HTML page-source artifact generated
+- Expected exit code: 1
+
+Browser selection:
+- BROWSERS=firefox ./run_ci.sh completed successfully
+- Firefox-only smoke gate and full suite passed
+
+Reports:
+- artifacts/ci/report-chrome.html
+- artifacts/ci/report-firefox.html
+- artifacts/ci/junit-chrome.xml
+- artifacts/ci/junit-firefox.xml
+- artifacts/ci/junit-smoke.xml
+
+Configuration checks:
+- docker compose config -q: passed
+- bash -n run_ci.sh: passed

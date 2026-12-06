@@ -1,0 +1,31 @@
+Task 1: Build and Containerise the System Under Test
+
+Application:
+- Flask application: app/app.py
+- Application name: TaskBoard
+- User login configured
+- Default tasks stored in signed session cookie
+- Routes: /, /login, /logout, /tasks, /tasks/clear, /api/stats, /healthz
+
+Docker:
+- Dockerfile: app/Dockerfile
+- Base image: python:3.10-slim
+- Flask: 3.0.2
+- Werkzeug: 3.0.1
+- Gunicorn: 21.2.0
+- Compose file: docker-compose.yml
+- Image: taskboard:lab
+- Container: selenium-lab-webapp-1
+- Port: 5000
+- Health status: healthy
+
+Verification Results:
+- Python syntax check: passed
+- Home page title: TaskBoard - Home
+- Home heading: Welcome to TaskBoard
+- Login form fields: username and password
+- Health endpoint: ok
+- Login test: HTTP 302 redirect to /tasks
+- Authenticated API stats: {"high":1,"total":2}
+
+Task 1 verification completed successfully.

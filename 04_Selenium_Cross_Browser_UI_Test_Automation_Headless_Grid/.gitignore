@@ -1,0 +1,19 @@
+# Python virtual environments
+.venv/
+**/.venv/
+
+# Python generated files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Test caches
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store

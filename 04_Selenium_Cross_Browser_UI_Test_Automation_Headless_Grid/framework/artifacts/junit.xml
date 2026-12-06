@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="28.436" timestamp="2026-12-06T10:34:16.713672" hostname="ip-172-31-10-116"><testcase classname="tests.test_login" name="test_home_title" time="1.010" /><testcase classname="tests.test_login" name="test_valid_login" time="1.888" /><testcase classname="tests.test_login" name="test_invalid_login[admin-wrong]" time="1.668" /><testcase classname="tests.test_login" name="test_invalid_login[nobody-s3cret]" time="1.750" /><testcase classname="tests.test_login" name="test_invalid_login[-]" time="1.659" /><testcase classname="tests.test_tasks" name="test_default_tasks" time="1.900" /><testcase classname="tests.test_tasks" name="test_add_task" time="3.271" /><testcase classname="tests.test_tasks" name="test_empty_title_rejected" time="2.322" /><testcase classname="tests.test_tasks" name="test_stats_after_adding_high_task" time="5.919" /><testcase classname="tests.test_tasks" name="test_cancel_delete_keeps_tasks" time="2.607" /><testcase classname="tests.test_tasks" name="test_delete_all" time="2.342" /><testcase classname="tests.test_tasks" name="test_intentional_failure" time="1.804"><failure message="AssertionError: assert 'My Tasks' == 'My Projects'&#10;  &#10;  - My Projects&#10;  + My Tasks">tasks_page = &lt;pages.tasks_page.TasksPage object at 0x7f220c2ee8d0&gt;
+
+    def test_intentional_failure(tasks_page):
+        if os.getenv("FAIL_DEMO") != "1":
+            pytest.skip("set FAIL_DEMO=1 to demonstrate failure artifacts")
+&gt;       assert tasks_page.heading() == "My Projects"
+E       AssertionError: assert 'My Tasks' == 'My Projects'
+E
+E         - My Projects
+E         + My Tasks
+
+tests/test_tasks.py:36: AssertionError</failure></testcase></testsuite></testsuites>

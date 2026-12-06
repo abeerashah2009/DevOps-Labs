@@ -1,0 +1,34 @@
+Task 2: Deploy Selenium Grid 4 and Speak Raw WebDriver
+
+Docker Compose:
+- Selenium Hub: selenium/hub:4.18.1-20240224
+- Chrome Node: selenium/node-chrome:4.18.1-20240224
+- Firefox Node: selenium/node-firefox:4.18.1-20240224
+- Web application: taskboard:lab
+
+Grid Verification:
+- Grid ready: true
+- Grid message: Selenium Grid ready.
+- Node count: 2
+- Chrome node: UP, 2 slots
+- Firefox node: UP, 2 slots
+
+GraphQL Verification:
+- Total slots: 4
+- Node count: 2
+- Maximum sessions: 4
+- Initial session count: 0
+
+Raw WebDriver Verification:
+- Chrome session created successfully
+- Navigation to http://webapp:5000/ successful
+- Page title: TaskBoard - Home
+- CSS selector h1 located successfully
+- WebDriver session deleted successfully
+
+Final Verification:
+- Running services: chrome, firefox, selenium-hub, webapp
+- Total slots: 4
+- Active sessions: 0
+
+Task 2 verification completed successfully.
