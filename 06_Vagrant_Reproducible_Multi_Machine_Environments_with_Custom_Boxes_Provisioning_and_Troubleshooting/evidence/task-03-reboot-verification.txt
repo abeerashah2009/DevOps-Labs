@@ -1,0 +1,19 @@
+===== REBOOT TEST =====
+==> default: Stopping container...
+==> default: Machine already provisioned. Run `vagrant provision` or use the `--provision`
+==> default: Running provisioner: start-nginx (shell)...
+    default: nginx master running: pid 136
+===== HEALTH AFTER REBOOT =====
+ok
+===== SELECTED PROVISIONERS =====
+==> default: Running provisioner: nginx-conf (file)...
+    default: provision/nginx-site.conf => /tmp/nginx-site.conf
+==> default: Running provisioner: bootstrap (shell)...
+    default: nginx already installed - skipping package step
+    default: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+    default: nginx: configuration file /etc/nginx/nginx.conf test is successful
+===== FINAL VERIFICATION =====
+running
+200
+owner=Ops Team
+/dev/root on /srv/site

@@ -1,0 +1,412 @@
+===== LAB 06 ENVIRONMENT SETUP =====
+2026-12-07T04:46:40+00:00
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+===== BASE PACKAGES =====
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1542 kB]
+Hit:6 https://packages.buildkite.com/helm-linux/helm-debian/any any InRelease
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [181 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [389 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2073 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5744 B]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:18 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+Get:19 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+Get:20 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:21 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+Get:22 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+Get:23 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+Get:25 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+Fetched 13.1 MB in 2s (5488 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+wget is already the newest version (1.21.4-1ubuntu4.5).
+wget set to manually installed.
+gpg is already the newest version (2.4.4-2ubuntu17.6).
+gpg set to manually installed.
+lsb-release is already the newest version (12.0-2).
+lsb-release set to manually installed.
+The following packages were automatically installed and are no longer required:
+  libfwupd2 libwoff1 linux-aws-6.14-headers-6.14.0-1015
+  linux-aws-6.14-headers-6.14.0-1017 linux-aws-6.14-tools-6.14.0-1015
+  linux-aws-6.14-tools-6.14.0-1017 linux-headers-6.14.0-1015-aws
+  linux-headers-6.14.0-1017-aws linux-image-6.14.0-1015-aws
+  linux-image-6.14.0-1017-aws linux-modules-6.14.0-1015-aws
+  linux-modules-6.14.0-1017-aws linux-tools-6.14.0-1015-aws
+  linux-tools-6.14.0-1017-aws
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  libcurl3t64-gnutls libcurl4t64 libexpat1 libjq1 libpython3.12-minimal
+  libpython3.12-stdlib libpython3.12t64 python3-pip-whl python3-setuptools-whl
+  python3.12 python3.12-minimal python3.12-venv
+Suggested packages:
+  python3.12-doc binutils binfmt-support
+The following NEW packages will be installed:
+  libarchive-tools python3-pip-whl python3-setuptools-whl python3-venv
+  python3.12-venv
+The following packages will be upgraded:
+  ca-certificates curl jq libcurl3t64-gnutls libcurl4t64 libexpat1 libjq1
+  libpython3.12-minimal libpython3.12-stdlib libpython3.12t64 python3.12
+  python3.12-minimal
+12 upgraded, 5 newly installed, 0 to remove and 250 not upgraded.
+Need to get 12.1 MB of archives.
+After this operation, 3046 kB of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libexpat1 amd64 2.6.1-2ubuntu0.8 [103 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12t64 amd64 3.12.3-1ubuntu0.18 [2346 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12 amd64 3.12.3-1ubuntu0.18 [651 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-stdlib amd64 3.12.3-1ubuntu0.18 [2071 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-minimal amd64 3.12.3-1ubuntu0.18 [2338 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-minimal amd64 3.12.3-1ubuntu0.18 [840 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 curl amd64 8.5.0-2ubuntu10.16 [226 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl4t64 amd64 8.5.0-2ubuntu10.16 [344 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.3 [65.8 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.3 [143 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 libarchive-tools amd64 3.7.2-2ubuntu0.9 [72.5 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl3t64-gnutls amd64 8.5.0-2ubuntu10.16 [337 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip-whl all 24.0+dfsg-1ubuntu1.3 [1707 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-setuptools-whl all 68.1.2-2ubuntu1.2 [716 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3.12-venv amd64 3.12.3-1ubuntu0.18 [5682 B]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-venv amd64 3.12.3-0ubuntu2.1 [1032 B]
+Preconfiguring packages ...
+Fetched 12.1 MB in 0s (81.0 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258939 files and directories currently installed.)
+Preparing to unpack .../00-libexpat1_2.6.1-2ubuntu0.8_amd64.deb ...
+Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.8) over (2.6.1-2ubuntu0.6) ...
+Preparing to unpack .../01-libpython3.12t64_3.12.3-1ubuntu0.18_amd64.deb ...
+Unpacking libpython3.12t64:amd64 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...
+Preparing to unpack .../02-python3.12_3.12.3-1ubuntu0.18_amd64.deb ...
+Unpacking python3.12 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...
+Preparing to unpack .../03-libpython3.12-stdlib_3.12.3-1ubuntu0.18_amd64.deb ...
+Unpacking libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...
+Preparing to unpack .../04-python3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb ...
+Unpacking python3.12-minimal (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...
+Preparing to unpack .../05-libpython3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb ...
+Unpacking libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.18) over (3.12.3-1ubuntu0.17) ...
+Preparing to unpack .../06-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260601~24.04.1) ...
+Preparing to unpack .../07-curl_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking curl (8.5.0-2ubuntu10.16) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../08-libcurl4t64_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.5.0-2ubuntu10.16) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../09-jq_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking jq (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Preparing to unpack .../10-libjq1_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Selecting previously unselected package libarchive-tools.
+Preparing to unpack .../11-libarchive-tools_3.7.2-2ubuntu0.9_amd64.deb ...
+Unpacking libarchive-tools (3.7.2-2ubuntu0.9) ...
+Preparing to unpack .../12-libcurl3t64-gnutls_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.16) over (8.5.0-2ubuntu10.15) ...
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack .../13-python3-pip-whl_24.0+dfsg-1ubuntu1.3_all.deb ...
+Unpacking python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../14-python3-setuptools-whl_68.1.2-2ubuntu1.2_all.deb ...
+Unpacking python3-setuptools-whl (68.1.2-2ubuntu1.2) ...
+Selecting previously unselected package python3.12-venv.
+Preparing to unpack .../15-python3.12-venv_3.12.3-1ubuntu0.18_amd64.deb ...
+Unpacking python3.12-venv (3.12.3-1ubuntu0.18) ...
+Selecting previously unselected package python3-venv.
+Preparing to unpack .../16-python3-venv_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3-venv (3.12.3-0ubuntu2.1) ...
+Setting up libexpat1:amd64 (2.6.1-2ubuntu0.8) ...
+Setting up libarchive-tools (3.7.2-2ubuntu0.9) ...
+Setting up python3-setuptools-whl (68.1.2-2ubuntu1.2) ...
+Setting up libcurl4t64:amd64 (8.5.0-2ubuntu10.16) ...
+Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) ...
+Setting up libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.18) ...
+Setting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.16) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+4 added, 13 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up jq (1.7.1-3ubuntu0.24.04.3) ...
+Setting up curl (8.5.0-2ubuntu10.16) ...
+Setting up python3.12-minimal (3.12.3-1ubuntu0.18) ...
+Setting up libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.18) ...
+Setting up python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Setting up python3.12 (3.12.3-1ubuntu0.18) ...
+Setting up libpython3.12t64:amd64 (3.12.3-1ubuntu0.18) ...
+Setting up python3.12-venv (3.12.3-1ubuntu0.18) ...
+Setting up python3-venv (3.12.3-0ubuntu2.1) ...
+Processing triggers for gnome-menus (3.36.0-1.1ubuntu3) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+Processing triggers for systemd (255.4-1ubuntu8.17) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for desktop-file-utils (0.27-2build1) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart avahi-daemon.service dcvserver.service omni-browser-api.service omni-proxy.service packagekit.service polkit.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ session #1: gdm-x-session[2814]
+ ubuntu @ user manager service: at-spi-bus-laun[2952], dcvagentlaunche[3291], gnome-session-b[3022], gnome-shell[3066], ibus-daemon[3265], systemd[2755]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+===== DOCKER REPOSITORY =====
+deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:5 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:6 https://packages.buildkite.com/helm-linux/helm-debian/any any InRelease
+Reading package lists...
+W: Target Packages (stable/binary-amd64/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-all/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Translations (stable/i18n/Translation-en) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-amd64.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-all.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-small (stable/dep11/icons-48x48.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons (stable/dep11/icons-64x64.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-hidpi (stable/dep11/icons-64x64@2.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-amd64) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-all) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-amd64/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-all/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Translations (stable/i18n/Translation-en) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-amd64.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-all.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-small (stable/dep11/icons-48x48.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons (stable/dep11/icons-64x64.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-hidpi (stable/dep11/icons-64x64@2.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-amd64) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-all) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  libfwupd2 libwoff1 linux-aws-6.14-headers-6.14.0-1015
+  linux-aws-6.14-headers-6.14.0-1017 linux-aws-6.14-tools-6.14.0-1015
+  linux-aws-6.14-tools-6.14.0-1017 linux-headers-6.14.0-1015-aws
+  linux-headers-6.14.0-1017-aws linux-image-6.14.0-1015-aws
+  linux-image-6.14.0-1017-aws linux-modules-6.14.0-1015-aws
+  linux-modules-6.14.0-1017-aws linux-tools-6.14.0-1015-aws
+  linux-tools-6.14.0-1017-aws
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  docker-ce-rootless-extras
+Suggested packages:
+  cgroupfs-mount | cgroup-lite docker-model-plugin
+The following packages will be upgraded:
+  containerd.io docker-ce docker-ce-cli docker-ce-rootless-extras
+  docker-compose-plugin
+5 upgraded, 0 newly installed, 0 to remove and 245 not upgraded.
+Need to get 76.0 MB of archives.
+After this operation, 8730 kB disk space will be freed.
+Get:1 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.10.1-1~ubuntu.24.04~noble [8619 kB]
+Get:2 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.4.2-4~ubuntu.24.04~noble [23.3 MB]
+Get:3 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.10.1-1~ubuntu.24.04~noble [25.0 MB]
+Get:4 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.10.1-1~ubuntu.24.04~noble [10.7 MB]
+Get:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.8.1-1~ubuntu.24.04~noble [8497 kB]
+Fetched 76.0 MB in 1s (76.4 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258959 files and directories currently installed.)
+Preparing to unpack .../docker-ce-cli_5%3a29.10.1-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-ce-cli (5:29.10.1-1~ubuntu.24.04~noble) over (5:29.9.0-1~ubuntu.24.04~noble) ...
+Preparing to unpack .../containerd.io_2.4.2-4~ubuntu.24.04~noble_amd64.deb ...
+Unpacking containerd.io (2.4.2-4~ubuntu.24.04~noble) over (2.4.1-2~ubuntu.24.04~noble) ...
+Preparing to unpack .../docker-ce_5%3a29.10.1-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-ce (5:29.10.1-1~ubuntu.24.04~noble) over (5:29.9.0-1~ubuntu.24.04~noble) ...
+Preparing to unpack .../docker-ce-rootless-extras_5%3a29.10.1-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-ce-rootless-extras (5:29.10.1-1~ubuntu.24.04~noble) over (5:29.9.0-1~ubuntu.24.04~noble) ...
+Preparing to unpack .../docker-compose-plugin_5.8.1-1~ubuntu.24.04~noble_amd64.deb ...
+Unpacking docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble) over (5.6.0-1~ubuntu.24.04~noble) ...
+Setting up containerd.io (2.4.2-4~ubuntu.24.04~noble) ...
+Setting up docker-compose-plugin (5.8.1-1~ubuntu.24.04~noble) ...
+Setting up docker-ce-cli (5:29.10.1-1~ubuntu.24.04~noble) ...
+Setting up docker-ce-rootless-extras (5:29.10.1-1~ubuntu.24.04~noble) ...
+Setting up docker-ce (5:29.10.1-1~ubuntu.24.04~noble) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ session #1: gdm-x-session[2814]
+ ubuntu @ user manager service: at-spi-bus-laun[2952], gnome-session-b[3022], gnome-shell[3066], ibus-daemon[3265], systemd[2755]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Synchronizing state of docker.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable docker
+===== HASHICORP REPOSITORY =====
+deb [arch=amd64 signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease
+Get:4 https://apt.releases.hashicorp.com noble InRelease [12.8 kB]
+Hit:5 https://download.docker.com/linux/ubuntu noble InRelease
+Hit:6 https://packages.buildkite.com/helm-linux/helm-debian/any any InRelease
+Hit:7 http://security.ubuntu.com/ubuntu noble-security InRelease
+Get:8 https://apt.releases.hashicorp.com noble/main amd64 Packages [339 kB]
+Fetched 352 kB in 1s (565 kB/s)
+Reading package lists...
+W: Target Packages (stable/binary-amd64/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-all/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Translations (stable/i18n/Translation-en) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-amd64.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-all.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-small (stable/dep11/icons-48x48.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons (stable/dep11/icons-64x64.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-hidpi (stable/dep11/icons-64x64@2.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-amd64) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-all) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-amd64/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Packages (stable/binary-all/Packages) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target Translations (stable/i18n/Translation-en) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-amd64.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11 (stable/dep11/Components-all.yml) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-small (stable/dep11/icons-48x48.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons (stable/dep11/icons-64x64.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target DEP-11-icons-hidpi (stable/dep11/icons-64x64@2.tar) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-amd64) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+W: Target CNF (stable/cnf/Commands-all) is configured multiple times in /etc/apt/sources.list.d/docker.list:1 and /etc/apt/sources.list.d/docker.sources:1
+Installing Vagrant version: 2.4.9-1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  libfwupd2 libwoff1 linux-aws-6.14-headers-6.14.0-1015
+  linux-aws-6.14-headers-6.14.0-1017 linux-aws-6.14-tools-6.14.0-1015
+  linux-aws-6.14-tools-6.14.0-1017 linux-headers-6.14.0-1015-aws
+  linux-headers-6.14.0-1017-aws linux-image-6.14.0-1015-aws
+  linux-image-6.14.0-1017-aws linux-modules-6.14.0-1015-aws
+  linux-modules-6.14.0-1017-aws linux-tools-6.14.0-1015-aws
+  linux-tools-6.14.0-1017-aws
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  vagrant
+0 upgraded, 1 newly installed, 0 to remove and 245 not upgraded.
+Need to get 90.6 MB of archives.
+After this operation, 274 MB of additional disk space will be used.
+Get:1 https://apt.releases.hashicorp.com noble/main amd64 vagrant amd64 2.4.9-1 [90.6 MB]
+Fetched 90.6 MB in 1s (93.4 MB/s)
+Selecting previously unselected package vagrant.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258960 files and directories currently installed.)
+Preparing to unpack .../vagrant_2.4.9-1_amd64.deb ...
+Unpacking vagrant (2.4.9-1) ...
+Setting up vagrant (2.4.9-1) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ session #1: gdm-x-session[2814]
+ ubuntu @ user manager service: at-spi-bus-laun[2952], gnome-session-b[3022], gnome-shell[3066], ibus-daemon[3265], systemd[2755]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+vagrant set on hold.
+===== VAGRANT ENVIRONMENT VARIABLES =====
+===== PYTHON AND ANSIBLE =====
+Requirement already satisfied: pip in /home/ubuntu/vagrant-lab/.venv/lib/python3.12/site-packages (24.0)
+Collecting pip
+  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 20.0 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3
+Collecting ansible-core==2.17.7
+  Downloading ansible_core-2.17.7-py3-none-any.whl.metadata (6.9 kB)
+Collecting jinja2>=3.0.0 (from ansible-core==2.17.7)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting PyYAML>=5.1 (from ansible-core==2.17.7)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting cryptography (from ansible-core==2.17.7)
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting packaging (from ansible-core==2.17.7)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting resolvelib<1.1.0,>=0.5.3 (from ansible-core==2.17.7)
+  Downloading resolvelib-1.0.1-py2.py3-none-any.whl.metadata (4.0 kB)
+Collecting MarkupSafe>=2.0 (from jinja2>=3.0.0->ansible-core==2.17.7)
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting cffi>=2.0.0 (from cryptography->ansible-core==2.17.7)
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography->ansible-core==2.17.7)
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading ansible_core-2.17.7-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 9.7 MB/s  0:00:00
+Downloading resolvelib-1.0.1-py2.py3-none-any.whl (17 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 30.8 MB/s  0:00:00
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 47.0 MB/s  0:00:00
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: resolvelib, PyYAML, pycparser, packaging, MarkupSafe, jinja2, cffi, cryptography, ansible-core
+
+Successfully installed MarkupSafe-3.0.4 PyYAML-6.0.4 ansible-core-2.17.7 cffi-2.1.1 cryptography-51.0.1 jinja2-3.1.6 packaging-26.4 pycparser-3.12 resolvelib-1.0.1
+===== FINAL VERIFICATION =====
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Download complete
+d5e71e642bf5: Download complete
+4f55086f7dd0: Pull complete
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Downloaded newer image for hello-world:latest
+Hello from Docker!
+Vagrant 2.4.9
+gdm3
+nice-dcv-server
+nice-dcv-web-viewer
+nice-xdcv
+vagrant
+ansible [core 2.17.7]
+/usr/bin/bsdtar
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+ubuntu adm cdrom sudo dip lxd
+docker
+===== SETUP COMPLETE =====

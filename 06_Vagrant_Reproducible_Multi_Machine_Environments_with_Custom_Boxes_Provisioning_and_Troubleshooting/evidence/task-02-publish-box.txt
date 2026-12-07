@@ -1,0 +1,13 @@
+>> Building image devops-lab/vagrant-ubuntu:1.0.0 (extra packages: none)
+sha256:407cbe562c3d53a06a378205c6a8b763247f7d2ddb3a3f2e0d5ce8b5341e2fbd
+>> Assembling box contents in /home/ubuntu/vagrant-lab/boxes/build-1.0.0
+>> Box written: /home/ubuntu/vagrant-lab/boxes/devops-ubuntu2404-docker-1.0.0.box
+>> Regenerating catalog.json
+catalog.json lists versions: 1.0.0
+-rw-rw-r-- ubuntu/docker    23 2026-12-07 04:55 metadata.json
+-rw-rw-r-- ubuntu/docker   276 2026-12-07 04:55 Vagrantfile
+-rw------- ubuntu/docker   399 2026-12-07 04:55 vagrant_private_key
+{
+  "version": "1.0.0",
+  "url": "file:///home/ubuntu/vagrant-lab/boxes/devops-ubuntu2404-docker-1.0.0.box"
+}

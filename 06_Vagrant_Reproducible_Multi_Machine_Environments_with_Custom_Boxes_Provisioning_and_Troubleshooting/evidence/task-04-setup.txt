@@ -1,0 +1,7 @@
+===== TASK 4 FILE CHECK =====
+-rw-rw-r-- 1 ubuntu docker 1302 Dec  7 04:59 Vagrantfile
+-rw-rw-r-- 1 ubuntu docker 1049 Dec  7 04:59 app/app.py
+-rwxrwxr-x 1 ubuntu docker  345 Dec  7 04:59 provision/app.sh
+-rwxrwxr-x 1 ubuntu docker  849 Dec  7 04:59 provision/lb.sh
+===== VAGRANT VALIDATE =====
+Vagrantfile validated successfully.

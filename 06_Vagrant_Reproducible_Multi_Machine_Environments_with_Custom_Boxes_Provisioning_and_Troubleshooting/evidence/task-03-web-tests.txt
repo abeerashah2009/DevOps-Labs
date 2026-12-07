@@ -1,0 +1,11 @@
+===== HEALTH CHECK =====
+ok
+===== WEBSITE =====
+<body><h1>Vagrant Lab Web</h1><p>Served from a synced folder.</p><script data-omni='1'>(function(){
+===== METADATA =====
+host=web01
+owner=Ops Team
+box=devops/ubuntu2404 1.0.0
+provisioned=2026-12-07T04:57:57Z
+===== LIVE SYNC TEST =====
+Edited on the host

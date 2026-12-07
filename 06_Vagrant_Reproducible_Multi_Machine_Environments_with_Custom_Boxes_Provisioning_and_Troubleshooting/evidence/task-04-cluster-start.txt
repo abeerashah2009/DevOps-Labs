@@ -1,0 +1,84 @@
+===== VAGRANT UP =====
+Bringing machine 'app1' up with 'docker' provider...
+Bringing machine 'app2' up with 'docker' provider...
+Bringing machine 'lb' up with 'docker' provider...
+==> app2: Creating and configuring docker networks...
+==> app1: Creating and configuring docker networks...
+==> app2: Fixed port collision for 22 => 2222. Now on port 2200.
+==> app2: Creating the container...
+    app2:   Name: lab-app2
+    app2:  Image: devops-lab/vagrant-ubuntu:1.0.0
+    app2: Volume: /home/ubuntu/vagrant-lab/cluster:/vagrant
+    app2:   Port: 127.0.0.1:2200:22
+==> lb: Creating and configuring docker networks...
+    app2:  
+    app2: Container created: a67618a095a0fe5f
+==> app2: Enabling network interfaces...
+==> app1: Fixed port collision for 22 => 2222. Now on port 2201.
+==> app1: Creating the container...
+    app1:   Name: lab-app1
+    app1:  Image: devops-lab/vagrant-ubuntu:1.0.0
+    app1: Volume: /home/ubuntu/vagrant-lab/cluster:/vagrant
+    app1:   Port: 127.0.0.1:2201:22
+==> app2: Starting container...
+    app1:  
+    app1: Container created: a749a274ebe63053
+==> app2: Waiting for machine to boot. This may take a few minutes...
+==> app1: Enabling network interfaces...
+==> lb: Fixed port collision for 22 => 2222. Now on port 2202.
+==> lb: Creating the container...
+    lb:   Name: lab-lb
+    lb:  Image: devops-lab/vagrant-ubuntu:1.0.0
+    lb: Volume: /home/ubuntu/vagrant-lab/cluster:/vagrant
+    lb:   Port: 127.0.0.1:8090:80
+    lb:   Port: 127.0.0.1:2202:22
+==> app1: Starting container...
+    app2: SSH address: 127.0.0.1:2200
+    app2: SSH username: vagrant
+    app2: SSH auth method: private key
+==> app1: Waiting for machine to boot. This may take a few minutes...
+    lb:  
+    lb: Container created: 910e3cfd884b670d
+==> lb: Enabling network interfaces...
+    app1: SSH address: 127.0.0.1:2201
+    app1: SSH username: vagrant
+    app1: SSH auth method: private key
+==> lb: Starting container...
+==> lb: Waiting for machine to boot. This may take a few minutes...
+==> app2: Machine booted and ready!
+    lb: SSH address: 127.0.0.1:2202
+    lb: SSH username: vagrant
+    lb: SSH auth method: private key
+==> lb: Machine booted and ready!
+==> app1: Machine booted and ready!
+==> app2: Running provisioner: hosts (shell)...
+    app2: Running: inline script
+==> app2: Running provisioner: app (shell)...
+==> lb: Running provisioner: hosts (shell)...
+==> app1: Running provisioner: hosts (shell)...
+    app2: Running: /tmp/vagrant-shell20261207-48749-tws3se.sh
+    lb: Running: inline script
+==> lb: Running provisioner: lb (shell)...
+    app1: Running: inline script
+==> app1: Running provisioner: app (shell)...
+    lb: Running: /tmp/vagrant-shell20261207-48749-1e8195.sh
+    app1: Running: /tmp/vagrant-shell20261207-48749-9vrxv4.sh
+    app2: {"node": "app2", "version": "1.0", "color": "none", "path": "/"}
+    app1: {"node": "app1", "version": "1.0", "color": "none", "path": "/"}
+    lb: debconf: delaying package configuration, since apt-utils is not installed
+    lb: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+    lb: nginx: configuration file /etc/nginx/nginx.conf test is successful
+    lb: lb backends: 192.168.60.11 192.168.60.12
+===== STATUS =====
+Current machine states:
+
+app1                      running (docker)
+app2                      running (docker)
+lb                        running (docker)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.
+===== DOCKER NETWORKS =====
+NETWORK ID     NAME                              DRIVER    SCOPE
+dca636478fa4   vagrant_network_192.168.60.0/24   bridge    local

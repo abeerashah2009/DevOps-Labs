@@ -1,0 +1,18 @@
+===== BOX COUNT =====
+1
+===== BOX RELEASE =====
+devops/ubuntu2404 1.0.0
+===== BOX CHECKSUM =====
+0c4857e6cb6d81feac460721635b477c74e1f2479f37a8a5e356d54c0ec140a8  /home/ubuntu/vagrant-lab/boxes/devops-ubuntu2404-docker-1.0.0.box
+===== DESTROY SMOKE TEST =====
+==> default: Stopping container...
+==> default: Deleting the container...
+===== FINAL VAGRANT STATUS =====
+Current machine states:
+
+default                   not created (docker)
+
+The environment has not yet been created. Run `vagrant up` to
+create the environment. If a machine is not created, only the
+default provider will be shown. So if a provider is not listed,
+then the machine is not created for that environment.

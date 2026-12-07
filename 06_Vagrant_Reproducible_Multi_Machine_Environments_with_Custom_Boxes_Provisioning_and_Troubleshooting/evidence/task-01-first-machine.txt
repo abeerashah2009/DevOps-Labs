@@ -1,0 +1,15 @@
+lab-first | Up About a minute | 127.0.0.1:2222->22/tcp
+7.0.0-1014-aws
+ 04:53:02 up 9 min,  0 user,  load average: 1.16, 0.90, 0.50
+
+===== TASK 1 FINAL VERIFICATION =====
+Current machine states:
+
+default                   not created (docker)
+
+The environment has not yet been created. Run `vagrant up` to
+create the environment. If a machine is not created, only the
+default provider will be shown. So if a provider is not listed,
+then the machine is not created for that environment.
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+[/usr/sbin/sshd -D -e]

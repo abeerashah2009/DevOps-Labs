@@ -1,0 +1,11 @@
+===== APP2 RECOVERY AFTER NGINX COOLDOWN =====
+{"node": "app2", "version": "1.0", "color": "none", "path": "/"}
+{"node": "app1", "version": "1.0", "color": "none", "path": "/"}
+{"node": "app2", "version": "1.0", "color": "none", "path": "/"}
+{"node": "app1", "version": "1.0", "color": "none", "path": "/"}
+===== BACKEND DISTRIBUTION =====
+      2 app1
+      2 app2
+===== BOTH BACKENDS HEALTHY =====
+ok
+ok
