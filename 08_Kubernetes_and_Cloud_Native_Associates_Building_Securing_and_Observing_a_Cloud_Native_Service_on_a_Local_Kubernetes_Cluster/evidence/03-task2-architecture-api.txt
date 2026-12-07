@@ -1,0 +1,121 @@
+===== TASK 2: KUBERNETES ARCHITECTURE AND API =====
+Mon Dec  7 11:26:01 UTC 2026
+
+===== 2.1 CONTROL PLANE COMPONENTS =====
+etcd-kcna-control-plane                      1/1     Running   0          19m    172.18.0.2     kcna-control-plane   <none>           <none>
+kube-apiserver-kcna-control-plane            1/1     Running   0          19m    172.18.0.2     kcna-control-plane   <none>           <none>
+kube-controller-manager-kcna-control-plane   1/1     Running   0          19m    172.18.0.2     kcna-control-plane   <none>           <none>
+kube-proxy-4knk6                             1/1     Running   0          19m    172.18.0.2     kcna-control-plane   <none>           <none>
+kube-proxy-4tqhd                             1/1     Running   0          19m    172.18.0.4     kcna-worker          <none>           <none>
+kube-proxy-cwz6h                             1/1     Running   0          19m    172.18.0.3     kcna-worker2         <none>           <none>
+kube-scheduler-kcna-control-plane            1/1     Running   0          19m    172.18.0.2     kcna-control-plane   <none>           <none>
+
+===== STATIC POD MANIFESTS =====
+etcd.yaml
+kube-apiserver.yaml
+kube-controller-manager.yaml
+kube-scheduler.yaml
+
+===== 2.2 CONTAINER RUNTIME =====
+RuntimeReady=true
+NetworkReady=true
+ContainerdHasNoDeprecationWarnings=true
+CONTAINER           IMAGE               CREATED              STATE               NAME                ATTEMPT             POD ID              POD
+d59b143485fac       4e42b6f329bc1       About a minute ago   Running             calico-node         0                   0ed13aba69e94       calico-node-ggjdb
+dba1c949695f3       c4e12eee82f28       19 minutes ago       Running             kube-proxy          0                   687eee1ec9a50       kube-proxy-4tqhd
+
+===== 2.3 LEADER ELECTION AND API HEALTH =====
+NAME                      HOLDER                                                    AGE
+kube-scheduler            kcna-control-plane_15ad34c5-2489-49a9-a960-d38131ef4693   19m
+kube-controller-manager   kcna-control-plane_85802d72-9c31-4696-951a-638d82a8041a   19m
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+[+]shutdown ok
+readyz check passed
+
+===== 2.4 DIRECT API ACCESS =====
+I1207 11:26:02.351558   68521 round_trippers.go:553] GET https://127.0.0.1:35319/api/v1/namespaces/default 200 OK in 12 milliseconds
+{
+  "kind": "Namespace",
+  "name": "default",
+  "phase": "Active"
+}
+
+===== API RESOURCE TYPES =====
+NAME                                SHORTNAMES   APIVERSION                        NAMESPACED   KIND
+componentstatuses                   cs           v1                                false        ComponentStatus
+namespaces                          ns           v1                                false        Namespace
+nodes                               no           v1                                false        Node
+persistentvolumes                   pv           v1                                false        PersistentVolume
+mutatingwebhookconfigurations                    admissionregistration.k8s.io/v1   false        MutatingWebhookConfiguration
+validatingadmissionpolicies                      admissionregistration.k8s.io/v1   false        ValidatingAdmissionPolicy
+validatingadmissionpolicybindings                admissionregistration.k8s.io/v1   false        ValidatingAdmissionPolicyBinding
+NAME                  SHORTNAMES   APIVERSION   NAMESPACED   KIND
+controllerrevisions                apps/v1      true         ControllerRevision
+daemonsets            ds           apps/v1      true         DaemonSet
+deployments           deploy       apps/v1      true         Deployment
+replicasets           rs           apps/v1      true         ReplicaSet
+statefulsets          sts          apps/v1      true         StatefulSet
+GROUP:      apps
+KIND:       Deployment
+VERSION:    v1
+
+FIELD: rollingUpdate <RollingUpdateDeployment>
+
+
+DESCRIPTION:
+    Rolling update config params. Present only if DeploymentStrategyType =
+    RollingUpdate.
+    Spec to control the desired behavior of rolling update.
+
+FIELDS:
+  maxSurge	<IntOrString>
+    The maximum number of pods that can be scheduled above the desired number of
+    pods. Value can be an absolute number (ex: 5) or a percentage of desired
+    pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is
+    calculated from percentage by rounding up. Defaults to 25%. Example: when
+    this is set to 30%, the new ReplicaSet can be scaled up immediately when the
+    rolling update starts, such that the total number of old and new pods do not
+    exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet
+    can be scaled up further, ensuring that total number of pods running at any
+    time during the update is at most 130% of desired pods.
+
+  maxUnavailable	<IntOrString>
+    The maximum number of pods that can be unavailable during the update. Value
+    can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%).
+    Absolute number is calculated from percentage by rounding down. This can not
+    be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%,
+    the old ReplicaSet can be scaled down to 70% of desired pods immediately
+    when the rolling update starts. Once new pods are ready, old ReplicaSet can
+    be scaled down further, followed by scaling up the new ReplicaSet, ensuring
+    that the total number of pods available at all times during the update is at
+    least 70% of desired pods.
+
+
+
+===== 2.5 ETCD STORED KEYS =====
+E1207 11:26:02.879020   68577 websocket.go:296] Unknown stream id 1, discarding message
+/registry/namespaces/default
+
+/registry/namespaces/kube-node-lease
+
+/registry/namespaces/kube-public
+
+/registry/namespaces/kube-system
+
+/registry/namespaces/local-path-storage
+
+
+===== 2.6 TASK ANSWERS =====
+k8s_version=v1.30.0
+runtime=containerd://1.7.15
+static_pods=4
+scheduler_leader=kcna-control-plane
+api_groups=23
+
+===== VERIFICATION =====
+5
+controller-manager Healthy
+scheduler Healthy
+etcd-0 Healthy

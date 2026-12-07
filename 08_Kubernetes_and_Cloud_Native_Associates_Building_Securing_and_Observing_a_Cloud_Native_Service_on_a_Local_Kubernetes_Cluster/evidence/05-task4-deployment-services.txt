@@ -1,0 +1,109 @@
+===== TASK 4: DEPLOYMENT, CONFIGURATION, PROBES AND SERVICES =====
+Mon Dec  7 11:29:54 UTC 2026
+===== 4.1 NAMESPACES =====
+namespace/shop created
+namespace/tools created
+namespace/data created
+namespace/shop labeled
+===== CONFIGMAP AND SECRET =====
+configmap/demo-config created
+secret/demo-secret created
+Secret decode verification: PASS (value redacted)
+===== 4.2 DEPLOYMENT MANIFEST =====
+===== SERVER DRY RUN =====
+deployment.apps/demo created (server dry run)
+===== APPLY DEPLOYMENT =====
+deployment.apps/demo created
+deployment.apps/demo annotated
+Waiting for deployment "demo" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "demo" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "demo" rollout to finish: 2 of 3 updated replicas are available...
+deployment "demo" successfully rolled out
+NAME                    READY   STATUS    RESTARTS   AGE   IP                NODE           NOMINATED NODE   READINESS GATES
+demo-57f49b8c54-bhf9s   1/1     Running   0          10s   192.168.44.2      kcna-worker2   <none>           <none>
+demo-57f49b8c54-cvh8z   1/1     Running   0          10s   192.168.230.130   kcna-worker    <none>           <none>
+demo-57f49b8c54-hncgk   1/1     Running   0          10s   192.168.230.129   kcna-worker    <none>           <none>
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/demo   3/3     3            3           10s
+
+NAME                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/demo-57f49b8c54   3         3         3       10s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/demo-57f49b8c54-bhf9s   1/1     Running   0          10s
+pod/demo-57f49b8c54-cvh8z   1/1     Running   0          10s
+pod/demo-57f49b8c54-hncgk   1/1     Running   0          10s
+ReplicaSet
+===== 4.3 SERVICES =====
+service/demo created
+service/demo-nodeport created
+NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+demo            ClusterIP   10.96.189.72   <none>        80/TCP         0s
+demo-nodeport   NodePort    10.96.29.135   <none>        80:30080/TCP   0s
+NAME         ADDRESSTYPE   PORTS   ENDPOINTS                                      AGE
+demo-fdpkv   IPv4          8080    192.168.230.130,192.168.44.2,192.168.230.129   0s
+===== 4.4(a) NODEPORT TEST =====
+demo-57f49b8c54-bhf9s
+demo-57f49b8c54-hncgk
+demo-57f49b8c54-bhf9s
+demo-57f49b8c54-cvh8z
+demo-57f49b8c54-hncgk
+demo-57f49b8c54-hncgk
+===== 4.4(b) PORT FORWARD TEST =====
+app_requests_total{endpoint="/"} 3.0
+===== 4.4(c) DNS CLIENT =====
+8.8.0: Pulling from curlimages/curl
+4ca545ee6d5d: Pulling fs layer
+4abcf2066143: Pulling fs layer
+e52d86b3391d: Pulling fs layer
+4ca545ee6d5d: Download complete
+4abcf2066143: Download complete
+e52d86b3391d: Download complete
+4abcf2066143: Pull complete
+4ca545ee6d5d: Pull complete
+e52d86b3391d: Pull complete
+Digest: sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+Status: Downloaded newer image for curlimages/curl:8.8.0
+docker.io/curlimages/curl:8.8.0
+Image: "curlimages/curl:8.8.0" with ID "sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd" not yet present on node "kcna-control-plane", loading...
+Image: "curlimages/curl:8.8.0" with ID "sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd" not yet present on node "kcna-worker", loading...
+Image: "curlimages/curl:8.8.0" with ID "sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd" not yet present on node "kcna-worker2", loading...
+ERROR: failed to load image: command "docker exec --privileged -i kcna-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:c3fc89c3e5958256eeade006bb52f862f70b4d69daaf0ca5bf9b99c4a23261ad: not found
+pod/client created
+pod/client condition met
+search tools.svc.cluster.local svc.cluster.local cluster.local ec2.internal
+nameserver 10.96.0.10
+options ndots:5
+{"app":"cloudnative-demo","message":"Welcome to the NimbusRetail shop","pod":"demo-57f49b8c54-bhf9s","token_configured":true,"version":"1.0"}
+===== DNS LOOKUP =====
+1.36: Pulling from library/busybox
+034d6572bf28: Pulling fs layer
+034d6572bf28: Download complete
+5108bc06b83a: Download complete
+034d6572bf28: Pull complete
+Digest: sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+Status: Downloaded newer image for busybox:1.36
+docker.io/library/busybox:1.36
+Image: "busybox:1.36" with ID "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662" not yet present on node "kcna-control-plane", loading...
+Image: "busybox:1.36" with ID "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662" not yet present on node "kcna-worker", loading...
+Image: "busybox:1.36" with ID "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662" not yet present on node "kcna-worker2", loading...
+ERROR: failed to load image: command "docker exec --privileged -i kcna-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:71b0cbca78cef3413c843ed16136b822b6deefc6dea540f0f77b0e39eb991dc5: not found
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	demo.shop.svc.cluster.local
+Address: 10.96.189.72
+
+
+pod "dnscheck" deleted
+===== TASK 4 VERIFICATION =====
+3/3 ready
+3
+Welcome to the NimbusRetail shop
+demo-57f49b8c54-bhf9s Running
+demo-57f49b8c54-cvh8z Running
+demo-57f49b8c54-hncgk Running

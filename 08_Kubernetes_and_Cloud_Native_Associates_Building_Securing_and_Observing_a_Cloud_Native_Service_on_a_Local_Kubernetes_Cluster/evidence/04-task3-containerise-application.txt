@@ -1,0 +1,156 @@
+===== TASK 3: CONTAINERISE THE APPLICATION =====
+Mon Dec  7 11:27:26 UTC 2026
+===== 3.1 APPLICATION SOURCE =====
+===== 3.2 DOCKERFILE =====
+===== 3.3 BUILD IMAGE =====
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 439B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.4-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.54kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85
+#5 resolve docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85 0.0s done
+#5 DONE 0.2s
+
+#5 [1/5] FROM docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85
+#5 sha256:067dca495e7c95f1760cd6f1dfd09507f08d62418c9bdc96f63cc5f55c54d11a 239B / 239B 0.1s done
+#5 sha256:3f5faab3df7809e6204d76de2ac979d120d0b82e1625e8f5b47fb80e7d670a37 1.05MB / 4.24MB 0.2s
+#5 sha256:16661da94c6b59ad94d3beb260dc1a6510d6e92d524ab4894e25bb64596895a5 0B / 12.01MB 0.2s
+#5 sha256:a21a42cb9734eb8bf959604f0175a3fb0ea93caea931d758b8b86b1acf2c6421 1.05MB / 3.51MB 0.2s
+#5 sha256:3f5faab3df7809e6204d76de2ac979d120d0b82e1625e8f5b47fb80e7d670a37 4.19MB / 4.24MB 0.3s
+#5 sha256:efc2b5ad9eec05befa54239d53feeae3569ccbef689aa5e5dbfc25da6c4df559 2.10MB / 29.13MB 0.2s
+#5 sha256:3f5faab3df7809e6204d76de2ac979d120d0b82e1625e8f5b47fb80e7d670a37 4.24MB / 4.24MB 0.3s done
+#5 sha256:16661da94c6b59ad94d3beb260dc1a6510d6e92d524ab4894e25bb64596895a5 5.24MB / 12.01MB 0.3s
+#5 sha256:a21a42cb9734eb8bf959604f0175a3fb0ea93caea931d758b8b86b1acf2c6421 3.51MB / 3.51MB 0.3s done
+#5 sha256:efc2b5ad9eec05befa54239d53feeae3569ccbef689aa5e5dbfc25da6c4df559 9.44MB / 29.13MB 0.3s
+#5 sha256:16661da94c6b59ad94d3beb260dc1a6510d6e92d524ab4894e25bb64596895a5 12.01MB / 12.01MB 0.4s done
+#5 sha256:efc2b5ad9eec05befa54239d53feeae3569ccbef689aa5e5dbfc25da6c4df559 20.97MB / 29.13MB 0.5s
+#5 sha256:efc2b5ad9eec05befa54239d53feeae3569ccbef689aa5e5dbfc25da6c4df559 29.13MB / 29.13MB 0.6s done
+#5 extracting sha256:efc2b5ad9eec05befa54239d53feeae3569ccbef689aa5e5dbfc25da6c4df559
+#5 extracting sha256:efc2b5ad9eec05befa54239d53feeae3569ccbef689aa5e5dbfc25da6c4df559 1.5s done
+#5 DONE 2.4s
+
+#5 [1/5] FROM docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85
+#5 extracting sha256:a21a42cb9734eb8bf959604f0175a3fb0ea93caea931d758b8b86b1acf2c6421
+#5 extracting sha256:a21a42cb9734eb8bf959604f0175a3fb0ea93caea931d758b8b86b1acf2c6421 0.2s done
+#5 DONE 2.6s
+
+#5 [1/5] FROM docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85
+#5 extracting sha256:16661da94c6b59ad94d3beb260dc1a6510d6e92d524ab4894e25bb64596895a5
+#5 extracting sha256:16661da94c6b59ad94d3beb260dc1a6510d6e92d524ab4894e25bb64596895a5 0.7s done
+#5 DONE 3.2s
+
+#5 [1/5] FROM docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85
+#5 extracting sha256:067dca495e7c95f1760cd6f1dfd09507f08d62418c9bdc96f63cc5f55c54d11a 0.0s done
+#5 extracting sha256:3f5faab3df7809e6204d76de2ac979d120d0b82e1625e8f5b47fb80e7d670a37
+#5 extracting sha256:3f5faab3df7809e6204d76de2ac979d120d0b82e1625e8f5b47fb80e7d670a37 0.6s done
+#5 DONE 3.9s
+
+#6 [2/5] WORKDIR /app
+#6 DONE 0.4s
+
+#7 [3/5] COPY requirements.txt .
+#7 DONE 0.1s
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 4.259 Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+#8 4.321   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#8 4.385 Collecting gunicorn==22.0.0 (from -r requirements.txt (line 2))
+#8 4.391   Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+#8 4.442 Collecting prometheus-client==0.20.0 (from -r requirements.txt (line 3))
+#8 4.446   Downloading prometheus_client-0.20.0-py3-none-any.whl.metadata (1.8 kB)
+#8 4.567 Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 4.573   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#8 4.649 Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 4.654   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 4.699 Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 4.705   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 4.815 Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 4.819   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 4.843 Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 4.848   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 4.914 Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 2))
+#8 4.918   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#8 5.064 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+#8 5.068   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 5.091 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#8 5.103    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.7/101.7 kB 15.2 MB/s eta 0:00:00
+#8 5.109 Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+#8 5.113    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.4/84.4 kB 142.1 MB/s eta 0:00:00
+#8 5.117 Downloading prometheus_client-0.20.0-py3-none-any.whl (54 kB)
+#8 5.120    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.5/54.5 kB 182.8 MB/s eta 0:00:00
+#8 5.125 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 5.129 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 5.133    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 251.7 MB/s eta 0:00:00
+#8 5.138 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 5.143 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 5.148    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 252.2 MB/s eta 0:00:00
+#8 5.156 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#8 5.161    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 191.5 MB/s eta 0:00:00
+#8 5.166 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#8 5.170    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 166.9 MB/s eta 0:00:00
+#8 5.175 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 5.318 Installing collected packages: prometheus-client, packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, flask
+#8 6.347 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 gunicorn-22.0.0 itsdangerous-2.2.0 packaging-26.4 prometheus-client-0.20.0
+#8 6.348 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 6.519
+#8 6.519 [notice] A new release of pip is available: 24.0 -> 26.3
+#8 6.519 [notice] To update, run: pip install --upgrade pip
+#8 DONE 6.9s
+
+#9 [5/5] COPY app.py .
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.7s done
+#10 exporting manifest sha256:daa2793b5e4a1907eafb88e811f3b1220bd9065bd5e91e84f2badfd5ec7df7ba 0.0s done
+#10 exporting config sha256:84b6be66661e8775414a0b664adc10371dfcda62ae56366e2c756bdd020db2e2 0.0s done
+#10 exporting attestation manifest sha256:de31f52126c1b5a838d5e0377c7082811fdb061137bdef01fd48037d0966ce22 0.0s done
+#10 exporting manifest list sha256:3d6aa05f130add4101ea660449aefafd30bd979672c9bfa4b20edfe2d9656e8f 0.0s done
+#10 naming to docker.io/library/cloudnative-demo:1.0
+#10 naming to docker.io/library/cloudnative-demo:1.0 done
+#10 unpacking to docker.io/library/cloudnative-demo:1.0
+#10 unpacking to docker.io/library/cloudnative-demo:1.0 2.9s done
+#10 DONE 3.7s
+User=10001 Env=[PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305 PYTHON_VERSION=3.12.4 PYTHON_PIP_VERSION=24.0 PYTHON_GET_PIP_URL=https://github.com/pypa/get-pip/raw/66d8a0f637083e2c3ddffc0cb1e65ce126afb856/public/get-pip.py PYTHON_GET_PIP_SHA256=6fb7b781206356f45ad79efbb19322caa6c2a5ad39092d0d44d0fec94117e118 APP_VERSION=1.0 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1]
+===== TEST WITHOUT API TOKEN =====
+2cfd2c7145201a00c88f921070a9e1a9209f87e9ca045ade5385c9aab368531d
+readyz without token: 503
+healthz: 200
+demo-test
+===== TEST WITH API TOKEN =====
+09d9dfc996a1e17fcf54a7eebd350fe41434348e9472231ca4cd99f5ad5681b5
+readyz with token: 200
+{"app":"cloudnative-demo","message":"local test","pod":"09d9dfc996a1","token_configured":true,"version":"1.0"}
+
+app_requests_total{endpoint="/"} 1.0
+demo-test
+===== 3.4 LOAD IMAGE INTO KIND =====
+Image: "cloudnative-demo:1.0" with ID "sha256:3d6aa05f130add4101ea660449aefafd30bd979672c9bfa4b20edfe2d9656e8f" not yet present on node "kcna-control-plane", loading...
+Image: "cloudnative-demo:1.0" with ID "sha256:3d6aa05f130add4101ea660449aefafd30bd979672c9bfa4b20edfe2d9656e8f" not yet present on node "kcna-worker", loading...
+Image: "cloudnative-demo:1.0" with ID "sha256:3d6aa05f130add4101ea660449aefafd30bd979672c9bfa4b20edfe2d9656e8f" not yet present on node "kcna-worker2", loading...
+===== VERIFY IMAGE ON ALL NODES =====
+--- kcna-control-plane ---
+docker.io/library/cloudnative-demo              1.0                  84b6be66661e8       51.2MB
+--- kcna-worker ---
+docker.io/library/cloudnative-demo              1.0                  84b6be66661e8       51.2MB
+--- kcna-worker2 ---
+docker.io/library/cloudnative-demo              1.0                  84b6be66661e8       51.2MB
+===== TASK 3 FILES =====
+total 12
+-rw-rw-r-- 1 ubuntu docker  400 Dec  7 11:27 Dockerfile
+-rw-rw-r-- 1 ubuntu docker 1405 Dec  7 11:27 app.py
+-rw-rw-r-- 1 ubuntu docker   56 Dec  7 11:27 requirements.txt

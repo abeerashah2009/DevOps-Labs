@@ -1,0 +1,78 @@
+===== TASK 6: SCHEDULING AND PERSISTENT STORAGE =====
+Mon Dec  7 11:35:47 UTC 2026
+===== 6.1 NODE LABELS AND TAINT =====
+node/kcna-worker labeled
+node/kcna-worker2 labeled
+node/kcna-worker2 modified
+NAME                 STATUS   ROLES           AGE   VERSION   DISKTYPE
+kcna-control-plane   Ready    control-plane   29m   v1.30.0
+kcna-worker          Ready    <none>          29m   v1.30.0   ssd
+kcna-worker2         Ready    <none>          29m   v1.30.0   hdd
+Taints:             dedicated=batch:NoSchedule
+===== 6.2 RESOURCE SCHEDULING DIAGNOSTIC =====
+pod/hog created
+NAME   READY   STATUS    RESTARTS   AGE
+hog    0/1     Pending   0          5s
+  Warning  FailedScheduling  5s    default-scheduler  0/3 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint {dedicated: batch}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling.
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                350m (17%)  500m (25%)
+  memory             64Mi (1%)   128Mi (3%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+pod "hog" deleted
+===== 6.3 BATCH JOB WITHOUT TOLERATION =====
+job.batch/batch-report created
+NAME                 READY   STATUS    RESTARTS   AGE
+batch-report-b4x55   0/1     Pending   0          6s
+  Warning  FailedScheduling  6s    default-scheduler  0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint {dedicated: batch}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+===== ADD TOLERATION AND RECREATE JOB =====
+The Job "batch-report" is invalid: spec.template: Invalid value: core.PodTemplateSpec{ObjectMeta:v1.ObjectMeta{Name:"", GenerateName:"", Namespace:"", SelfLink:"", UID:"", ResourceVersion:"", Generation:0, CreationTimestamp:time.Date(1, time.January, 1, 0, 0, 0, 0, time.UTC), DeletionTimestamp:<nil>, DeletionGracePeriodSeconds:(*int64)(nil), Labels:map[string]string{"batch.kubernetes.io/controller-uid":"8db9efa7-2c4e-4064-9680-ab1ad91c6786", "batch.kubernetes.io/job-name":"batch-report", "controller-uid":"8db9efa7-2c4e-4064-9680-ab1ad91c6786", "job-name":"batch-report"}, Annotations:map[string]string(nil), OwnerReferences:[]v1.OwnerReference(nil), Finalizers:[]string(nil), ManagedFields:[]v1.ManagedFieldsEntry(nil)}, Spec:core.PodSpec{Volumes:[]core.Volume(nil), InitContainers:[]core.Container(nil), Containers:[]core.Container{core.Container{Name:"report", Image:"busybox:1.36", Command:[]string{"sh", "-c", "echo report generated on $NODE_NAME at $(date -u); sleep 5"}, Args:[]string(nil), WorkingDir:"", Ports:[]core.ContainerPort(nil), EnvFrom:[]core.EnvFromSource(nil), Env:[]core.EnvVar{core.EnvVar{Name:"NODE_NAME", Value:"", ValueFrom:(*core.EnvVarSource)(0xc004944d80)}}, Resources:core.ResourceRequirements{Limits:core.ResourceList(nil), Requests:core.ResourceList(nil), Claims:[]core.ResourceClaim(nil)}, ResizePolicy:[]core.ContainerResizePolicy(nil), RestartPolicy:(*core.ContainerRestartPolicy)(nil), VolumeMounts:[]core.VolumeMount(nil), VolumeDevices:[]core.VolumeDevice(nil), LivenessProbe:(*core.Probe)(nil), ReadinessProbe:(*core.Probe)(nil), StartupProbe:(*core.Probe)(nil), Lifecycle:(*core.Lifecycle)(nil), TerminationMessagePath:"/dev/termination-log", TerminationMessagePolicy:"File", ImagePullPolicy:"IfNotPresent", SecurityContext:(*core.SecurityContext)(nil), Stdin:false, StdinOnce:false, TTY:false}}, EphemeralContainers:[]core.EphemeralContainer(nil), RestartPolicy:"Never", TerminationGracePeriodSeconds:(*int64)(0xc008ab1358), ActiveDeadlineSeconds:(*int64)(nil), DNSPolicy:"ClusterFirst", NodeSelector:map[string]string{"disktype":"hdd"}, ServiceAccountName:"", AutomountServiceAccountToken:(*bool)(nil), NodeName:"", SecurityContext:(*core.PodSecurityContext)(0xc0090ffc20), ImagePullSecrets:[]core.LocalObjectReference(nil), Hostname:"", Subdomain:"", SetHostnameAsFQDN:(*bool)(nil), Affinity:(*core.Affinity)(nil), SchedulerName:"default-scheduler", Tolerations:[]core.Toleration{core.Toleration{Key:"dedicated", Operator:"Equal", Value:"batch", Effect:"NoSchedule", TolerationSeconds:(*int64)(nil)}}, HostAliases:[]core.HostAlias(nil), PriorityClassName:"", Priority:(*int32)(nil), PreemptionPolicy:(*core.PreemptionPolicy)(nil), DNSConfig:(*core.PodDNSConfig)(nil), ReadinessGates:[]core.PodReadinessGate(nil), RuntimeClassName:(*string)(nil), Overhead:core.ResourceList(nil), EnableServiceLinks:(*bool)(nil), TopologySpreadConstraints:[]core.TopologySpreadConstraint(nil), OS:(*core.PodOS)(nil), SchedulingGates:[]core.PodSchedulingGate(nil), ResourceClaims:[]core.PodResourceClaim(nil)}}: field is immutable
+job.batch "batch-report" deleted
+job.batch/batch-report created
+job.batch/batch-report condition met
+report generated on kcna-worker2 at Mon Dec 7 11:36:02 UTC 2026
+===== 6.4 STORAGE CLASS =====
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  29m
+===== CREATE HEADLESS SERVICE AND STATEFULSET =====
+service/ledger created
+statefulset.apps/ledger created
+Waiting for 2 pods to be ready...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 2 new pods have been updated...
+NAME       READY   STATUS    RESTARTS   AGE   IP                NODE          NOMINATED NODE   READINESS GATES
+ledger-0   1/1     Running   0          15s   192.168.230.135   kcna-worker   <none>           <none>
+ledger-1   1/1     Running   0          7s    192.168.230.137   kcna-worker   <none>           <none>
+NAME                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+ledger-data-ledger-0   Bound    pvc-dc222420-6b77-479e-9b16-c141f941a31c   100Mi      RWO            standard       <unset>                 15s
+ledger-data-ledger-1   Bound    pvc-7c71a8b6-f14e-4cc0-8eba-8f54393c3b4e   100Mi      RWO            standard       <unset>                 7s
+===== PERSISTENCE TEST: DELETE LEDGER-0 =====
+Mon Dec  7 11:36:17 UTC 2026 start pod=ledger-0 node=kcna-worker
+pod "ledger-0" deleted
+pod/ledger-0 condition met
+Mon Dec  7 11:36:17 UTC 2026 start pod=ledger-0 node=kcna-worker
+Mon Dec  7 11:37:10 UTC 2026 start pod=ledger-0 node=kcna-worker
+===== HEADLESS SERVICE DNS =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	ledger-0.ledger.data.svc.cluster.local
+Address: 192.168.230.138
+
+
+pod "dnscheck" deleted
+===== 6.5 REMOVE BATCH TAINT =====
+node/kcna-worker2 untainted
+===== TASK 6 FINAL VERIFICATION =====
+succeeded=1
+kcna-worker2
+ledger-0=kcna-worker
+ledger-1=kcna-worker
+ledger-data-ledger-0 Bound
+ledger-data-ledger-1 Bound
+2 /data/history.log
+===== TASK 6 END =====

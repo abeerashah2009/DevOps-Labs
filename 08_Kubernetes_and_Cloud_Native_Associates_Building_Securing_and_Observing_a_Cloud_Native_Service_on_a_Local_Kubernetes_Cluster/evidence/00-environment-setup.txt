@@ -1,0 +1,147 @@
+===== LAB 08 ENVIRONMENT SETUP =====
+Mon Dec  7 11:00:28 UTC 2026
+
+===== OPERATING SYSTEM =====
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+===== SYSTEM RESOURCES =====
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.3Gi       1.6Gi        13Mi       1.2Gi       2.5Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  7.8G   21G  28% /
+
+===== INSTALL BASE PACKAGES =====
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1542 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [181 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.5 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5748 B]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Hit:6 https://packages.buildkite.com/helm-linux/helm-debian/any any InRelease
+Get:20 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+Get:21 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+Get:22 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:23 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+Get:24 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+Get:25 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Get:26 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+Get:27 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:29 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+Fetched 13.2 MB in 2s (5421 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+gnupg is already the newest version (2.4.4-2ubuntu17.6).
+gnupg set to manually installed.
+The following packages were automatically installed and are no longer required:
+  libfwupd2 libwoff1 linux-aws-6.14-headers-6.14.0-1015
+  linux-aws-6.14-headers-6.14.0-1017 linux-aws-6.14-tools-6.14.0-1015
+  linux-aws-6.14-tools-6.14.0-1017 linux-headers-6.14.0-1015-aws
+  linux-headers-6.14.0-1017-aws linux-image-6.14.0-1015-aws
+  linux-image-6.14.0-1017-aws linux-modules-6.14.0-1015-aws
+  linux-modules-6.14.0-1017-aws linux-tools-6.14.0-1015-aws
+  linux-tools-6.14.0-1017-aws
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  git-man libcurl3t64-gnutls libcurl4t64 libjq1
+Suggested packages:
+  git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb
+  git-cvs git-mediawiki git-svn
+The following packages will be upgraded:
+  ca-certificates curl git git-man jq libcurl3t64-gnutls libcurl4t64 libjq1
+8 upgraded, 0 newly installed, 0 to remove and 254 not upgraded.
+Need to get 6035 kB of archives.
+After this operation, 6144 B of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 curl amd64 8.5.0-2ubuntu10.16 [226 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl4t64 amd64 8.5.0-2ubuntu10.16 [344 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl3t64-gnutls amd64 8.5.0-2ubuntu10.16 [337 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 git-man all 1:2.43.0-1ubuntu7.5 [1101 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 git amd64 1:2.43.0-1ubuntu7.5 [3687 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.3 [65.8 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.3 [143 kB]
+Preconfiguring packages ...
+Fetched 6035 kB in 0s (55.7 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 258939 files and directories currently installed.)
+Preparing to unpack .../0-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260601~24.04.1) ...
+Preparing to unpack .../1-curl_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking curl (8.5.0-2ubuntu10.16) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../2-libcurl4t64_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.5.0-2ubuntu10.16) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../3-libcurl3t64-gnutls_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.16) over (8.5.0-2ubuntu10.15) ...
+Preparing to unpack .../4-git-man_1%3a2.43.0-1ubuntu7.5_all.deb ...
+Unpacking git-man (1:2.43.0-1ubuntu7.5) over (1:2.43.0-1ubuntu7.3) ...
+Preparing to unpack .../5-git_1%3a2.43.0-1ubuntu7.5_amd64.deb ...
+Unpacking git (1:2.43.0-1ubuntu7.5) over (1:2.43.0-1ubuntu7.3) ...
+Preparing to unpack .../6-jq_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking jq (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Preparing to unpack .../7-libjq1_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Setting up libcurl4t64:amd64 (8.5.0-2ubuntu10.16) ...
+Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) ...
+Setting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.16) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+4 added, 13 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up jq (1.7.1-3ubuntu0.24.04.3) ...
+Setting up git-man (1:2.43.0-1ubuntu7.5) ...
+Setting up curl (8.5.0-2ubuntu10.16) ...
+Setting up git (1:2.43.0-1ubuntu7.5) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ systemctl restart packagekit.service
+
+Service restarts being deferred:
+ systemctl restart NetworkManager.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ubuntu @ user manager service: systemd[2742]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+===== CONFIGURE INOTIFY LIMITS =====
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 512
+fs.inotify.max_user_watches = 65536
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 512

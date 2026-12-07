@@ -1,0 +1,331 @@
+===== TASK 8: OBSERVABILITY AND AUTOSCALING =====
+Mon Dec  7 11:41:36 UTC 2026
+===== 8.1 METRICS SERVER =====
+"metrics-server" has been added to your repositories
+"prometheus-community" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "metrics-server" chart repository
+...Successfully got an update from the "prometheus-community" chart repository
+Update Complete. ⎈Happy Helming!⎈
+Release "metrics-server" does not exist. Installing it now.
+NAME: metrics-server
+LAST DEPLOYED: Mon Dec  7 11:41:41 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+***********************************************************************
+* Metrics Server                                                      *
+***********************************************************************
+  Chart version: 3.12.1
+  App version:   0.7.1
+  Image tag:     registry.k8s.io/metrics-server/metrics-server:v0.7.1
+***********************************************************************
+Waiting for deployment "metrics-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "metrics-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "metrics-server" successfully rolled out
+NAME                 CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%
+kcna-control-plane   149m         7%     771Mi           20%
+kcna-worker          68m          3%     326Mi           8%
+kcna-worker2         88m          4%     407Mi           10%
+NAME                    CPU(cores)   MEMORY(bytes)
+demo-6f4959bdc4-5mptv   1m           41Mi
+demo-6f4959bdc4-kg4j8   1m           41Mi
+demo-6f4959bdc4-r7nd8   1m           42Mi
+===== 8.2 PROMETHEUS HELM =====
+Release "prometheus" does not exist. Installing it now.
+NAME: prometheus
+LAST DEPLOYED: Mon Dec  7 11:42:44 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+The Prometheus server can be accessed via port 80 on the following DNS name from within your cluster:
+prometheus-server.monitoring.svc.cluster.local
+
+
+Get the Prometheus server URL by running these commands in the same shell:
+  export POD_NAME=$(kubectl get pods --namespace monitoring -l "app.kubernetes.io/name=prometheus,app.kubernetes.io/instance=prometheus" -o jsonpath="{.items[0].metadata.name}")
+  kubectl --namespace monitoring port-forward $POD_NAME 9090
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Server pod is terminated.                             #####
+#################################################################################
+
+
+
+
+
+For more information on running Prometheus, visit:
+https://prometheus.io/
+Waiting for deployment "prometheus-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus-server" successfully rolled out
+NAME                                             READY   STATUS    RESTARTS   AGE
+prometheus-kube-state-metrics-76fc9c6f55-l667w   1/1     Running   0          41s
+prometheus-server-586cc7b698-jdnqn               2/2     Running   0          41s
+===== PROMETHEUS UPGRADE =====
+Release "prometheus" has been upgraded. Happy Helming!
+NAME: prometheus
+LAST DEPLOYED: Mon Dec  7 11:43:28 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+NOTES:
+The Prometheus server can be accessed via port 80 on the following DNS name from within your cluster:
+prometheus-server.monitoring.svc.cluster.local
+
+
+Get the Prometheus server URL by running these commands in the same shell:
+  export POD_NAME=$(kubectl get pods --namespace monitoring -l "app.kubernetes.io/name=prometheus,app.kubernetes.io/instance=prometheus" -o jsonpath="{.items[0].metadata.name}")
+  kubectl --namespace monitoring port-forward $POD_NAME 9090
+#################################################################################
+######   WARNING: Persistence is disabled!!! You will lose your data when   #####
+######            the Server pod is terminated.                             #####
+#################################################################################
+
+
+
+
+
+For more information on running Prometheus, visit:
+https://prometheus.io/
+Waiting for deployment "prometheus-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "prometheus-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus-server" successfully rolled out
+REVISION	UPDATED                 	STATUS    	CHART             	APP VERSION	DESCRIPTION
+1       	Mon Dec  7 11:42:44 2026	superseded	prometheus-25.21.0	v2.52.0    	Install complete
+2       	Mon Dec  7 11:43:28 2026	deployed  	prometheus-25.21.0	v2.52.0    	Upgrade complete
+USER-SUPPLIED VALUES:
+alertmanager:
+  enabled: false
+kube-state-metrics:
+  enabled: true
+prometheus-node-exporter:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+server:
+  persistentVolume:
+    enabled: false
+  retention: 12h
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+metrics-server	kube-system	1       	2026-12-07 11:41:41.080104078 +0000 UTC	deployed	metrics-server-3.12.1	0.7.1
+prometheus    	monitoring 	2       	2026-12-07 11:43:28.239701047 +0000 UTC	deployed	prometheus-25.21.0   	v2.52.0
+===== 8.3 PROMETHEUS TARGET DIAGNOSTIC =====
+demo-6f4959bdc4-r7nd8 down Get "http://192.168.44.9:8080/metrics": context deadline exceeded
+demo-6f4959bdc4-kg4j8 down Get "http://192.168.230.140:8080/metrics": context deadline exceeded
+demo-6f4959bdc4-5mptv down Get "http://192.168.44.8:8080/metrics": context deadline exceeded
+===== ALLOW PROMETHEUS SCRAPING =====
+networkpolicy.networking.k8s.io/allow-monitoring created
+demo-6f4959bdc4-kg4j8 up
+demo-6f4959bdc4-5mptv up
+demo-6f4959bdc4-r7nd8 up
+===== 8.4 HPA =====
+horizontalpodautoscaler.autoscaling/demo created
+===== TASK 8.4 HPA CONFIGURATION =====
+horizontalpodautoscaler.autoscaling/demo unchanged
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         2          2m19s
+===== START LOAD GENERATION =====
+pod/load created
+NAME   READY   STATUS    RESTARTS   AGE   IP              NODE           NOMINATED NODE   READINESS GATES
+load   1/1     Running   0          10s   192.168.44.13   kcna-worker2   <none>           <none>
+===== HPA SCALE-UP OBSERVATION =====
+Mon Dec  7 11:48:48 UTC 2026
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         2          2m30s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   2/2     2            2           18m
+Mon Dec  7 11:48:59 UTC 2026
+NAME   REFERENCE         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 38%/50%   2         6         2          2m40s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   2/2     2            2           19m
+Mon Dec  7 11:49:09 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 410%/50%   2         6         2          2m50s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   2/6     6            2           19m
+Mon Dec  7 11:49:20 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 390%/50%   2         6         6          3m1s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           19m
+Mon Dec  7 11:49:30 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 390%/50%   2         6         6          3m12s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           19m
+Mon Dec  7 11:49:41 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 199%/50%   2         6         6          3m22s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           19m
+Mon Dec  7 11:49:52 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 195%/50%   2         6         6          3m33s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           19m
+Mon Dec  7 11:50:02 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 195%/50%   2         6         6          3m43s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           20m
+Mon Dec  7 11:50:13 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 199%/50%   2         6         6          3m54s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           20m
+Mon Dec  7 11:50:23 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 197%/50%   2         6         6          4m5s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           20m
+===== HPA DETAILS =====
+Name:                                                  demo
+Namespace:                                             shop
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 11:46:19 +0000
+Reference:                                             Deployment/demo
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  197% (197m) / 50%
+Min replicas:                                          2
+Max replicas:                                          6
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       6 current / 6 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+Events:
+  Type    Reason             Age   From                       Message
+  ----    ------             ----  ----                       -------
+  Normal  SuccessfulRescale  3m    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+  Normal  SuccessfulRescale  90s   horizontal-pod-autoscaler  New size: 6; reason: cpu resource utilization (percentage of request) above target
+NAME                    READY   STATUS    RESTARTS   AGE   IP                NODE           NOMINATED NODE   READINESS GATES
+demo-6f4959bdc4-4rfcx   1/1     Running   0          90s   192.168.230.144   kcna-worker    <none>           <none>
+demo-6f4959bdc4-kg4j8   1/1     Running   0          11m   192.168.230.140   kcna-worker    <none>           <none>
+demo-6f4959bdc4-kxc78   1/1     Running   0          91s   192.168.44.14     kcna-worker2   <none>           <none>
+demo-6f4959bdc4-nv69s   1/1     Running   0          90s   192.168.44.15     kcna-worker2   <none>           <none>
+demo-6f4959bdc4-r7nd8   1/1     Running   0          11m   192.168.44.9      kcna-worker2   <none>           <none>
+demo-6f4959bdc4-tldch   1/1     Running   0          90s   192.168.230.143   kcna-worker    <none>           <none>
+===== PROMETHEUS APPLICATION REQUEST RATE =====
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1796644236.032,"8.907096666666666"]}]}}===== STOP LOAD =====
+pod "load" deleted
+===== HPA SCALE-DOWN OBSERVATION =====
+Mon Dec  7 11:51:08 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 203%/50%   2         6         6          4m49s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           21m
+Mon Dec  7 11:51:18 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 203%/50%   2         6         6          5m
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           21m
+Mon Dec  7 11:51:29 UTC 2026
+NAME   REFERENCE         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 137%/50%   2         6         6          5m10s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           21m
+Mon Dec  7 11:51:39 UTC 2026
+NAME   REFERENCE         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 32%/50%   2         6         6          5m20s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           21m
+Mon Dec  7 11:51:49 UTC 2026
+NAME   REFERENCE         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 32%/50%   2         6         6          5m30s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           21m
+Mon Dec  7 11:52:00 UTC 2026
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         6          5m41s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           22m
+Mon Dec  7 11:52:10 UTC 2026
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         6          5m51s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   6/6     6            6           22m
+Mon Dec  7 11:52:20 UTC 2026
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         6          6m1s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   4/4     4            4           22m
+Mon Dec  7 11:52:30 UTC 2026
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         6          6m12s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   4/4     4            4           22m
+===== FINAL TASK 8 VERIFICATION =====
+NAME                 CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%
+kcna-control-plane   205m         10%    834Mi           21%
+kcna-worker          117m         5%     577Mi           15%
+kcna-worker2         121m         6%     496Mi           12%
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         4          6m22s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   2/2     2            2           22m
+NAME                   POD-SELECTOR   AGE
+allow-frontend         app=demo       12m
+allow-monitoring       app=demo       7m27s
+default-deny-ingress   <none>         13m
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+metrics-server	kube-system	1       	2026-12-07 11:41:41.080104078 +0000 UTC	deployed	metrics-server-3.12.1	0.7.1
+prometheus    	monitoring 	2       	2026-12-07 11:43:28.239701047 +0000 UTC	deployed	prometheus-25.21.0   	v2.52.0
+===== TASK 8 COMMANDS FINISHED =====
+===== APPEND FINAL HPA VERIFICATION =====
+Mon Dec  7 11:54:46 UTC 2026
+NAME   REFERENCE         TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+demo   Deployment/demo   cpu: 1%/50%   2         6         2          8m28s
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+demo   2/2     2            2           24m
+NAME                    READY   STATUS    RESTARTS   AGE
+demo-6f4959bdc4-kg4j8   1/1     Running   0          15m
+demo-6f4959bdc4-r7nd8   1/1     Running   0          15m
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods     Value: 4    Period: 15 seconds
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+Events:
+  Type    Reason             Age                    From                       Message
+  ----    ------             ----                   ----                       -------
+  Normal  SuccessfulRescale  5m43s                  horizontal-pod-autoscaler  New size: 6; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  2m27s                  horizontal-pod-autoscaler  New size: 4; reason: All metrics below target
+  Normal  SuccessfulRescale  2m12s (x2 over 7m13s)  horizontal-pod-autoscaler  New size: 2; reason: All metrics below target

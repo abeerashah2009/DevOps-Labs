@@ -1,0 +1,54 @@
+===== TASK 1: MULTI-NODE KUBERNETES CLUSTER =====
+Mon Dec  7 11:24:47 UTC 2026
+
+===== TOOL VERSIONS =====
+Client Version: v1.30.2
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+kind v0.23.0 go1.21.10 linux/amd64
+v3.15.2+g1a500d5
+
+===== CLUSTER NODES =====
+NAME                 STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+kcna-control-plane   Ready    control-plane   18m   v1.30.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+kcna-worker          Ready    <none>          18m   v1.30.0   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+kcna-worker2         Ready    <none>          18m   v1.30.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+
+===== CALICO VERSION AND PODS =====
+NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+calico-node   3         3         3       3            3           kubernetes.io/os=linux   18m
+NAME                READY   STATUS    RESTARTS   AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+calico-node-ggjdb   1/1     Running   0          43s   172.18.0.4   kcna-worker          <none>           <none>
+calico-node-l6r7w   1/1     Running   0          43s   172.18.0.3   kcna-worker2         <none>           <none>
+calico-node-qr7dc   1/1     Running   0          43s   172.18.0.2   kcna-control-plane   <none>           <none>
+
+===== COREDNS =====
+NAME                       READY   STATUS    RESTARTS   AGE
+coredns-7db6d8ff4d-ngnv6   1/1     Running   0          18m
+coredns-7db6d8ff4d-vfl97   1/1     Running   0          18m
+
+===== KIND CONFIGURATION =====
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: kcna
+networking:
+  disableDefaultCNI: true
+  podSubnet: 192.168.0.0/16
+nodes:
+- role: control-plane
+  image: kindest/node:v1.30.0
+  extraPortMappings:
+  - containerPort: 30080
+    hostPort: 30080
+    protocol: TCP
+- role: worker
+  image: kindest/node:v1.30.0
+- role: worker
+  image: kindest/node:v1.30.0
+
+===== CONTAINERD PROXY FIX =====
+--- kcna-control-plane ---
+Environment=
+--- kcna-worker ---
+Environment=
+--- kcna-worker2 ---
+Environment=

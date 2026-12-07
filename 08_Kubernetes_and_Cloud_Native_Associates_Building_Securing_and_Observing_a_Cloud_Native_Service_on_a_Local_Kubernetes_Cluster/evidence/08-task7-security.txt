@@ -1,0 +1,62 @@
+===== TASK 7: SECURITY =====
+Mon Dec  7 11:39:24 UTC 2026
+===== 7.1 RBAC =====
+serviceaccount/ci-deployer created
+role.rbac.authorization.k8s.io/deployer created
+rolebinding.rbac.authorization.k8s.io/ci-deployer-binding created
+get pods -n shop                 yes
+patch deployments -n shop        yes
+delete deployments -n shop       no
+get secrets -n shop              no
+list pods -n kube-system         no
+===== RBAC LIVE API TEST =====
+demo-97f89c895-8sltj
+demo-97f89c895-pq9sw
+demo-97f89c895-rqnr8
+403
+secrets is forbidden: User "system:serviceaccount:shop:ci-deployer" cannot list resource "secrets" in API group "" in the namespace "shop"
+ci-deployer
+===== 7.2 POD SECURITY =====
+Warning: existing pods in namespace "data" violate the new PodSecurity enforce level "restricted:latest"
+Warning: batch-report-vq9bn (and 2 other pods): allowPrivilegeEscalation != false, unrestricted capabilities, runAsNonRoot != true, seccompProfile
+namespace/data labeled (server dry run)
+namespace/shop labeled
+Error from server (Forbidden): pods "bad" is forbidden: violates PodSecurity "restricted:v1.30": allowPrivilegeEscalation != false (container "bad" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "bad" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "bad" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "bad" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps/demo restarted
+Waiting for deployment "demo" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "demo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "demo" rollout to finish: 1 old replicas are pending termination...
+deployment "demo" successfully rolled out
+===== 7.3 DEFAULT DENY =====
+networkpolicy.networking.k8s.io/default-deny-ingress created
+curl: (28) Connection timed out after 5002 milliseconds
+command terminated with exit code 28
+default-deny-test-exit=28
+===== 7.4 ALLOW FRONTEND ONLY =====
+pod/client not labeled
+networkpolicy.networking.k8s.io/allow-frontend created
+===== ALLOWED FRONTEND TEST =====
+2.0
+===== BLOCKED INTRUDER TEST =====
+If you don't see a command prompt, try pressing enter.
+curl: (28) Connection timed out after 5002 milliseconds
+pod "intruder" deleted
+pod tools/intruder terminated (Error)
+===== TASK 7 FINAL VERIFICATION =====
+yes
+no
+restricted
+NAME                   POD-SELECTOR   AGE
+allow-frontend         app=demo       9s
+default-deny-ingress   <none>         14s
+cloudnative-demo
+NAME                    READY   STATUS    RESTARTS   AGE   IP                NODE           NOMINATED NODE   READINESS GATES
+demo-6f4959bdc4-5mptv   1/1     Running   0          26s   192.168.44.8      kcna-worker2   <none>           <none>
+demo-6f4959bdc4-kg4j8   1/1     Running   0          23s   192.168.230.140   kcna-worker    <none>           <none>
+demo-6f4959bdc4-r7nd8   1/1     Running   0          19s   192.168.44.9      kcna-worker2   <none>           <none>
+===== TASK 7 END =====

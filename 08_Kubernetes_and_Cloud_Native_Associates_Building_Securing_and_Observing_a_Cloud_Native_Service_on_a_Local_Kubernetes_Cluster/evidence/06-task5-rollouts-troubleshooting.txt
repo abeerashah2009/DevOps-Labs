@@ -1,0 +1,193 @@
+===== TASK 5: ROLLOUTS, ROLLBACKS AND TROUBLESHOOTING =====
+Mon Dec  7 11:32:20 UTC 2026
+===== 5.1 INTENTIONALLY FAILED ROLLOUT =====
+deployment.apps/demo image updated
+deployment.apps/demo annotated
+Waiting for deployment "demo" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+===== DIAGNOSE FAILED POD =====
+NAME                    READY   STATUS         RESTARTS   AGE
+demo-57f49b8c54-bhf9s   1/1     Running        0          3m22s
+demo-57f49b8c54-cvh8z   1/1     Running        0          3m22s
+demo-57f49b8c54-hncgk   1/1     Running        0          3m22s
+demo-97f89c895-krcvf    0/1     ErrImagePull   0          60s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  61s                default-scheduler  Successfully assigned shop/demo-97f89c895-krcvf to kcna-worker2
+  Normal   Pulling    18s (x3 over 60s)  kubelet            Pulling image "cloudnative-demo:2.0"
+  Warning  Failed     18s (x3 over 60s)  kubelet            Failed to pull image "cloudnative-demo:2.0": failed to pull and unpack image "docker.io/library/cloudnative-demo:2.0": failed to resolve reference "docker.io/library/cloudnative-demo:2.0": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed     18s (x3 over 60s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    4s (x4 over 60s)   kubelet            Back-off pulling image "cloudnative-demo:2.0"
+  Warning  Failed     4s (x4 over 60s)   kubelet            Error: ImagePullBackOff
+===== OLD SERVICE STILL WORKING =====
+1.0
+===== ROLLBACK TO V1.0 =====
+deployment.apps/demo rolled back
+Waiting for deployment "demo" rollout to finish: 1 old replicas are pending termination...
+deployment "demo" successfully rolled out
+NAME                    READY   STATUS        RESTARTS   AGE
+demo-57f49b8c54-bhf9s   1/1     Running       0          3m23s
+demo-57f49b8c54-cvh8z   1/1     Running       0          3m23s
+demo-57f49b8c54-hncgk   1/1     Running       0          3m23s
+demo-97f89c895-krcvf    0/1     Terminating   0          61s
+===== 5.2 BUILD V2.0 IMAGE =====
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 439B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.4-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B 0.0s done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85
+#5 resolve docker.io/library/python:3.12.4-slim@sha256:a3e58f9399353be051735f09be0316bfdeab571a5c6a24fd78b92df85bcb2d85 0.1s done
+#5 DONE 0.1s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 5.450 Collecting flask==3.0.3 (from -r requirements.txt (line 1))
+#8 5.508   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#8 5.556 Collecting gunicorn==22.0.0 (from -r requirements.txt (line 2))
+#8 5.560   Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+#8 5.598 Collecting prometheus-client==0.20.0 (from -r requirements.txt (line 3))
+#8 5.602   Downloading prometheus_client-0.20.0-py3-none-any.whl.metadata (1.8 kB)
+#8 5.678 Collecting Werkzeug>=3.0.0 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 5.682   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#8 5.718 Collecting Jinja2>=3.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 5.722   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 5.752 Collecting itsdangerous>=2.1.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 5.758   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 5.843 Collecting click>=8.1.3 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 5.847   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 5.871 Collecting blinker>=1.6.2 (from flask==3.0.3->-r requirements.txt (line 1))
+#8 5.875   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 5.938 Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 2))
+#8 5.942   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#8 6.086 Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->flask==3.0.3->-r requirements.txt (line 1))
+#8 6.090   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 6.115 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#8 6.124    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.7/101.7 kB 21.2 MB/s eta 0:00:00
+#8 6.128 Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+#8 6.132    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.4/84.4 kB 132.1 MB/s eta 0:00:00
+#8 6.137 Downloading prometheus_client-0.20.0-py3-none-any.whl (54 kB)
+#8 6.140    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.5/54.5 kB 213.1 MB/s eta 0:00:00
+#8 6.144 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 6.149 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 6.153    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 201.8 MB/s eta 0:00:00
+#8 6.157 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 6.162 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 6.166    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 169.0 MB/s eta 0:00:00
+#8 6.171 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#8 6.177    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 137.4 MB/s eta 0:00:00
+#8 6.181 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#8 6.186    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 131.1 MB/s eta 0:00:00
+#8 6.192 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 6.422 Installing collected packages: prometheus-client, packaging, MarkupSafe, itsdangerous, click, blinker, Werkzeug, Jinja2, gunicorn, flask
+#8 7.465 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 flask-3.0.3 gunicorn-22.0.0 itsdangerous-2.2.0 packaging-26.4 prometheus-client-0.20.0
+#8 7.466 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 7.669
+#8 7.669 [notice] A new release of pip is available: 24.0 -> 26.3
+#8 7.669 [notice] To update, run: pip install --upgrade pip
+#8 DONE 8.0s
+
+#9 [5/5] COPY app.py .
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.7s done
+#10 exporting manifest sha256:8f0900742a2d6574739d24c3e872194ca2706f049b5c95b41b03e50fc5986802 0.0s done
+#10 exporting config sha256:fbbf39de1fe71ca98ea6cdc3ee0a7430e9d96c15275b0f31110881b06e65d260 0.0s done
+#10 exporting attestation manifest sha256:4f47b76c0135d64f30684d54a08557eeedd5429ba401548618307476fb389795 0.0s done
+#10 exporting manifest list sha256:3e4fb0d223f15a8820e29a46d03138f1a7c522e8731500a6240c1567cc1b0f6d 0.0s done
+#10 naming to docker.io/library/cloudnative-demo:2.0
+#10 naming to docker.io/library/cloudnative-demo:2.0 done
+#10 unpacking to docker.io/library/cloudnative-demo:2.0
+#10 unpacking to docker.io/library/cloudnative-demo:2.0 0.2s done
+#10 DONE 1.1s
+===== LOAD V2.0 INTO KIND =====
+Image: "cloudnative-demo:2.0" with ID "sha256:3e4fb0d223f15a8820e29a46d03138f1a7c522e8731500a6240c1567cc1b0f6d" not yet present on node "kcna-control-plane", loading...
+Image: "cloudnative-demo:2.0" with ID "sha256:3e4fb0d223f15a8820e29a46d03138f1a7c522e8731500a6240c1567cc1b0f6d" not yet present on node "kcna-worker", loading...
+Image: "cloudnative-demo:2.0" with ID "sha256:3e4fb0d223f15a8820e29a46d03138f1a7c522e8731500a6240c1567cc1b0f6d" not yet present on node "kcna-worker2", loading...
+===== VERIFY IMAGE ON NODES =====
+--- kcna-control-plane ---
+docker.io/library/cloudnative-demo              1.0                  84b6be66661e8       51.2MB
+docker.io/library/cloudnative-demo              2.0                  fbbf39de1fe71       51.2MB
+--- kcna-worker ---
+docker.io/library/cloudnative-demo              1.0                  84b6be66661e8       51.2MB
+docker.io/library/cloudnative-demo              2.0                  fbbf39de1fe71       51.2MB
+--- kcna-worker2 ---
+docker.io/library/cloudnative-demo              1.0                  84b6be66661e8       51.2MB
+docker.io/library/cloudnative-demo              2.0                  fbbf39de1fe71       51.2MB
+===== DEPLOY V2.0 =====
+deployment.apps/demo image updated
+deployment.apps/demo annotated
+      9 1.0
+     11 2.0
+deployment "demo" successfully rolled out
+deployment.apps/demo
+REVISION  CHANGE-CAUSE
+3         v1.0 initial release
+4         v2.0 release
+
+===== UPDATE DECLARATIVE MANIFEST =====
+diff exit code: 0
+===== 5.3 INJECT INCIDENT =====
+cp: cannot create regular file '/home/ubuntu/kcna-lab/scripts/incident.sh': No such file or directory
+deployment.apps/demo patched
+service/demo patched
+Incident injected.
+===== DIAGNOSE INCIDENT FROM CLUSTER =====
+NAME                    READY   STATUS              RESTARTS   AGE
+demo-66bd49d97b-7xdsh   0/1     ContainerCreating   0          1s
+demo-97f89c895-8sltj    1/1     Running             0          22s
+demo-97f89c895-pq9sw    1/1     Running             0          19s
+demo-97f89c895-rqnr8    1/1     Running             0          14s
+NAME         ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+demo-fdpkv   IPv4          <unset>   <unset>     3m55s
+{"app":"demo-app","tier":"backend"}
+NAME                    READY   STATUS              RESTARTS   AGE   LABELS
+demo-66bd49d97b-7xdsh   0/1     ContainerCreating   0          1s    app=demo,pod-template-hash=66bd49d97b,tier=backend
+demo-97f89c895-8sltj    1/1     Running             0          22s   app=demo,pod-template-hash=97f89c895,tier=backend
+demo-97f89c895-pq9sw    1/1     Running             0          19s   app=demo,pod-template-hash=97f89c895,tier=backend
+demo-97f89c895-rqnr8    1/1     Running             0          14s   app=demo,pod-template-hash=97f89c895,tier=backend
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  2s    default-scheduler  Successfully assigned shop/demo-66bd49d97b-7xdsh to kcna-worker
+  Normal   Pulled     0s    kubelet            Container image "cloudnative-demo:2.0" already present on machine
+  Warning  Failed     0s    kubelet            Error: couldn't find key token in Secret shop/demo-secret
+NodePort still responds:
+2.0
+===== FIX BOTH INCIDENTS =====
+service/demo patched
+deployment.apps/demo patched
+Waiting for deployment "demo" rollout to finish: 1 old replicas are pending termination...
+deployment "demo" successfully rolled out
+===== FINAL TASK 5 VERIFICATION =====
+cloudnative-demo:2.0 3
+NAME                    READY   STATUS        RESTARTS   AGE   IP                NODE           NOMINATED NODE   READINESS GATES
+demo-66bd49d97b-7xdsh   0/1     Terminating   0          3s    192.168.230.133   kcna-worker    <none>           <none>
+demo-97f89c895-8sltj    1/1     Running       0          24s   192.168.44.5      kcna-worker2   <none>           <none>
+demo-97f89c895-pq9sw    1/1     Running       0          21s   192.168.230.132   kcna-worker    <none>           <none>
+demo-97f89c895-rqnr8    1/1     Running       0          16s   192.168.44.6      kcna-worker2   <none>           <none>
+{"app":"demo","tier":"backend"}
+NAME         ADDRESSTYPE   PORTS   ENDPOINTS                                               AGE
+demo-fdpkv   IPv4          8080    192.168.230.132,192.168.44.6,192.168.44.5 + 1 more...   3m58s
+2.0
+===== TASK 5 END =====
