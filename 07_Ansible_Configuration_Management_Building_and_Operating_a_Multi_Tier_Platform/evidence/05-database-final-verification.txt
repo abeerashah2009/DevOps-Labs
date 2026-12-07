@@ -1,0 +1,15 @@
+===== DATABASE VERIFICATION =====
+db1 | CHANGED | rc=0 >>
+appdb
+appuser	%
+===== DATABASE SERVICE =====
+db1 | CHANGED | rc=0 >>
+active
+enabled
+===== ROLE SYNTAX =====
+
+playbook: playbooks/database.yml
+===== VAULT HEADER =====
+$ANSIBLE_VAULT;1.1;AES256
+===== VAULT FILE PERMISSIONS =====
+600 /home/ubuntu/.ansible-lab-vault-pass

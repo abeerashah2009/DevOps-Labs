@@ -1,0 +1,41 @@
+
+PLAY [Apply baseline configuration] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+
+TASK [Install baseline packages] ***********************************************
+ok: [web1]
+
+TASK [Create admin group] ******************************************************
+ok: [web1]
+
+TASK [Create admin users] ******************************************************
+ok: [web1] => (item=alice)
+ok: [web1] => (item=bob)
+
+TASK [Grant admin group sudo rights] *******************************************
+ok: [web1]
+
+TASK [Deploy message of the day] ***********************************************
+--- before: /etc/motd
++++ after: /home/ubuntu/.ansible/tmp/ansible-local-41483169oeyud/tmp__1nxfjl/motd.j2
+@@ -1,6 +1,6 @@
+ # Ansible managed
+ ==========================================================
+- Authorised access only - managed by Ansible
++ Maintenance window Saturday 22:00
+  Host       : web1
+  OS         : Ubuntu 22.04
+  IP address : 172.18.0.2
+
+changed: [web1]
+
+TASK [Harden SSH daemon] *******************************************************
+ok: [web1] => (item=PermitRootLogin)
+ok: [web1] => (item=PasswordAuthentication)
+ok: [web1] => (item=X11Forwarding)
+
+PLAY RECAP *********************************************************************
+web1                       : ok=7    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

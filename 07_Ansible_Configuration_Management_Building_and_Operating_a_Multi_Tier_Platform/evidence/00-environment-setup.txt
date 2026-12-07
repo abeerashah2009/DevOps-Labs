@@ -1,0 +1,28 @@
+LAB 07 - ENVIRONMENT SETUP
+Date: 2026-12-07T06:04:10+00:00
+
+HOST OS:
+Ubuntu 24.04.5 LTS
+
+PYTHON:
+Python 3.12.3
+
+DOCKER:
+Docker version 29.9.0, build f415da8
+CgroupVersion=2
+FilesystemCgroup=cgroup2fs
+
+ANSIBLE:
+ansible [core 2.16.20]
+ansible-lint [1;36m24.2.3[0m using[2m ansible-core:[0m[1;2;36m2.16.20[0m[2m ansible-compat:[0m[1;2;36m26.11.1[0m[2m ruamel-yaml:[0m[1;2;36m0.19.1[0m[2m ruamel-yaml-clib:[0m[1;2;36mNone[0m
+
+COLLECTIONS:
+ansible.posix                            1.6.2  
+community.general                        8.6.8  
+community.mysql                          3.11.0 
+
+DOCKER TEST:
+Hello from Docker!
+
+SSH PUBLIC KEY:
+256 SHA256:B15hD38s5KcJNWzGyGqQ71zLua5Q1bVmM8sm84hzSQ4 ansible-lab (ED25519)

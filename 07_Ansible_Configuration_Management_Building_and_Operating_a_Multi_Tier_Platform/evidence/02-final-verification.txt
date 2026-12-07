@@ -1,0 +1,23 @@
+TASK 2 FINAL VERIFICATION
+2026-12-07T06:12:46+00:00
+web1 | CHANGED | rc=0 | (stdout) uid=2001(alice) gid=2001(alice) groups=2001(alice),1001(devops)
+db1 | CHANGED | rc=0 | (stdout) uid=2001(alice) gid=2001(alice) groups=2001(alice),1001(devops)
+web2 | CHANGED | rc=0 | (stdout) uid=2001(alice) gid=2001(alice) groups=2001(alice),1001(devops)
+db1 | CHANGED | rc=0 | (stdout) uid=2002(bob) gid=2002(bob) groups=2002(bob),1001(devops)
+web1 | CHANGED | rc=0 | (stdout) uid=2002(bob) gid=2002(bob) groups=2002(bob),1001(devops)
+web2 | CHANGED | rc=0 | (stdout) uid=2002(bob) gid=2002(bob) groups=2002(bob),1001(devops)
+web1 | CHANGED | rc=0 | (stdout) permitrootlogin no\npasswordauthentication no\nx11forwarding yes
+db1 | CHANGED | rc=0 | (stdout) permitrootlogin no\npasswordauthentication no\nx11forwarding yes
+web2 | CHANGED | rc=0 | (stdout) permitrootlogin no\npasswordauthentication no\nx11forwarding yes
+db1 | CHANGED | rc=0 | (stdout) /etc/sudoers.d/90-devops: parsed OK
+web1 | CHANGED | rc=0 | (stdout) /etc/sudoers.d/90-devops: parsed OK
+web2 | CHANGED | rc=0 | (stdout) /etc/sudoers.d/90-devops: parsed OK
+web2 | CHANGED | rc=0 >>
+# Ansible managed
+==========================================================
+ Authorised access only - managed by Ansible
+ Host       : web2
+ OS         : Ubuntu 22.04
+ IP address : 172.18.0.3
+ Groups     : production, webservers
+==========================================================

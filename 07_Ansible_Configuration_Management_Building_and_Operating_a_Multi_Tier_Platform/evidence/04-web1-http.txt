@@ -1,0 +1,4 @@
+<p>Host: web1</p>
+<p>Version: 1.0.0</p>
+<p>Environment: staging</p>
+<p>Database: db1</p>

@@ -1,0 +1,84 @@
+===== SYNTAX CHECK =====
+
+playbook: playbooks/broken.yml
+===== LINT CHECK =====
+/home/ubuntu/ansible-venv/lib/python3.12/site-packages/ansiblelint/__main__.py:141: UserWarning: Project directory /.ansible cannot be used for caching as it is not writable.
+  options.cache_dir = get_cache_dir(pathlib.Path(options.project_dir))
+
+[32mPassed[0m: [1;36m0[0m [1;35mfailure[0m[1m([0ms[1m)[0m, [1;36m0[0m [1;35mwarning[0m[1m([0ms[1m)[0m on [1;36m1[0m files. Last profile that met the validation criteria was [32m'production'[0m.
+[33mA new release of ansible-lint is available: [0m[1;31m24.2[0m[31m.[0m[1;31m3[0m[33m → [0m]8;id=6080001;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\[1;32m26.11[0m]8;;\]8;id=6080002;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\[32m.[0m]8;;\]8;id=6080001;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\[1;32m1[0m]8;;\ Upgrade by running: [36mpip install --upgrade ansible-lint[0m
+===== FIRST DEPLOYMENT =====
+
+PLAY [Publish a status page on the web tier] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+ok: [web2]
+
+TASK [Install ncdu] ************************************************************
+changed: [web1]
+changed: [web2]
+
+TASK [Create status directory] *************************************************
+changed: [web2]
+changed: [web1]
+
+TASK [Write status page] *******************************************************
+changed: [web2]
+changed: [web1]
+
+TASK [Show uptime] *************************************************************
+ok: [web2]
+ok: [web1]
+
+RUNNING HANDLER [Reload nginx] *************************************************
+changed: [web2]
+changed: [web1]
+
+PLAY RECAP *********************************************************************
+web1                       : ok=6    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web2                       : ok=6    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+===== SECOND RUN - IDEMPOTENCY =====
+
+PLAY [Publish a status page on the web tier] ***********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web2]
+ok: [web1]
+
+TASK [Install ncdu] ************************************************************
+ok: [web1]
+ok: [web2]
+
+TASK [Create status directory] *************************************************
+ok: [web1]
+ok: [web2]
+
+TASK [Write status page] *******************************************************
+ok: [web2]
+ok: [web1]
+
+TASK [Show uptime] *************************************************************
+ok: [web1]
+ok: [web2]
+
+PLAY RECAP *********************************************************************
+web1                       : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web2                       : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+===== HTTP STATUS PAGE =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    24  100    24    0     0   4385      0 --:--:-- --:--:-- --:--:--  4800
+HTTP/1.1 200 OK
+Server: nginx/1.18.0 (Ubuntu)
+Date: Mon, 07 Dec 2026 06:24:12 GMT
+Content-Type: text/html
+Content-Length: 24
+Last-Modified: Mon, 07 Dec 2026 06:23:57 GMT
+Connection: keep-alive
+ETag: "6b1650fd-18"
+Accept-Ranges: bytes
+
+status=ok version=1.0.0

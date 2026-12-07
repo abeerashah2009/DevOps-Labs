@@ -1,0 +1,48 @@
+db1 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_local": {
+            "lab": {
+                "owner": {
+                    "environment": "dev",
+                    "team": "platform"
+                },
+                "tier": {
+                    "name": "dbservers"
+                }
+            }
+        }
+    },
+    "changed": false
+}
+web2 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_local": {
+            "lab": {
+                "owner": {
+                    "environment": "canary",
+                    "team": "platform"
+                },
+                "tier": {
+                    "name": "webservers"
+                }
+            }
+        }
+    },
+    "changed": false
+}
+web1 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_local": {
+            "lab": {
+                "owner": {
+                    "environment": "staging",
+                    "team": "platform"
+                },
+                "tier": {
+                    "name": "webservers"
+                }
+            }
+        }
+    },
+    "changed": false
+}

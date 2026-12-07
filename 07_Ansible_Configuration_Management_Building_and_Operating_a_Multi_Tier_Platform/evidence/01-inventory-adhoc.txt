@@ -1,0 +1,49 @@
+TASK 1 - INVENTORY AND AD-HOC COMMANDS
+2026-12-07T06:08:14+00:00
+
+=== Inventory graph ===
+@all:
+  |--@ungrouped:
+  |--@production:
+  |  |--@webservers:
+  |  |  |--web1
+  |  |  |--web2
+  |  |--@dbservers:
+  |  |  |--db1
+
+=== Ansible configuration ===
+CONFIG_FILE() = /home/ubuntu/ansible-lab/ansible.cfg
+DEFAULT_HOST_LIST(/home/ubuntu/ansible-lab/ansible.cfg) = ['/home/ubuntu/ansible-lab/inventory/hosts.yml']
+DEFAULT_ROLES_PATH(/home/ubuntu/ansible-lab/ansible.cfg) = ['/home/ubuntu/ansible-lab/roles']
+
+=== Web hostnames ===
+web2 | CHANGED | rc=0 | (stdout) web2
+web1 | CHANGED | rc=0 | (stdout) web1
+
+=== Become test ===
+web2 | CHANGED | rc=0 | (stdout) root
+web1 | CHANGED | rc=0 | (stdout) root
+db1 | CHANGED | rc=0 | (stdout) root
+
+=== DB operating system facts ===
+db1 | SUCCESS => {
+    "ansible_facts": {
+        "ansible_distribution": "Ubuntu",
+        "ansible_distribution_file_parsed": true,
+        "ansible_distribution_file_path": "/etc/os-release",
+        "ansible_distribution_file_variety": "Debian",
+        "ansible_distribution_major_version": "22",
+        "ansible_distribution_release": "jammy",
+        "ansible_distribution_version": "22.04"
+    },
+    "changed": false
+}
+
+=== Apt idempotency verification (second run) ===
+web1 | FAILED! => {"changed": false,"msg": "Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)"}
+db1 | FAILED! => {"changed": false,"msg": "Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)"}
+web2 | FAILED! => {"changed": false,"msg": "Failed to lock apt for exclusive operation: Failed to lock directory /var/lib/apt/lists/: E:Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)"}
+
+=== Final inventory variables ===
+ansible_port=2222
+http_published_port=8082

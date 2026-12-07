@@ -1,0 +1,1 @@
+db1 | CHANGED | rc=0 | (stdout) LISTEN 0      80           0.0.0.0:3306       0.0.0.0:*    users:(("mariadbd",pid=2976,fd=20))     

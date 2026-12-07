@@ -1,0 +1,23 @@
+TASK 1 - MANAGED NODE IMAGE AND CONTAINERS
+2026-12-07T06:08:13+00:00
+
+=== Docker image ===
+Image=[ansible-node:22.04]
+
+=== Running containers ===
+Name=db1 Status=Up 2 minutes
+Name=web2 Status=Up 2 minutes
+Name=web1 Status=Up 2 minutes
+
+=== Systemd status ===
+--- web1 ---
+running
+--- web2 ---
+running
+--- db1 ---
+running
+
+=== Ansible connectivity ===
+web1 | SUCCESS => {"changed": false,"ping": "pong"}
+db1 | SUCCESS => {"changed": false,"ping": "pong"}
+web2 | SUCCESS => {"changed": false,"ping": "pong"}

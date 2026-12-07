@@ -1,0 +1,63 @@
+
+PLAY [Apply baseline configuration] ********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+ok: [db1]
+ok: [web2]
+
+TASK [Install baseline packages] ***********************************************
+ok: [web1]
+ok: [web2]
+ok: [db1]
+
+TASK [Create admin group] ******************************************************
+ok: [web2]
+ok: [db1]
+ok: [web1]
+
+TASK [Create admin users] ******************************************************
+ok: [web1] => (item=alice)
+ok: [db1] => (item=alice)
+ok: [web2] => (item=alice)
+ok: [web1] => (item=bob)
+ok: [db1] => (item=bob)
+ok: [web2] => (item=bob)
+
+TASK [Grant admin group sudo rights] *******************************************
+ok: [web1]
+ok: [web2]
+ok: [db1]
+
+TASK [Deploy message of the day] ***********************************************
+ok: [web1]
+ok: [web2]
+ok: [db1]
+
+TASK [Remove existing SSH setting entries] *************************************
+ok: [web1] => (item=PermitRootLogin)
+ok: [db1] => (item=PermitRootLogin)
+ok: [web2] => (item=PermitRootLogin)
+ok: [web1] => (item=PasswordAuthentication)
+ok: [db1] => (item=PasswordAuthentication)
+ok: [web2] => (item=PasswordAuthentication)
+ok: [web1] => (item=X11Forwarding)
+ok: [db1] => (item=X11Forwarding)
+ok: [web2] => (item=X11Forwarding)
+
+TASK [Set exactly one validated SSH setting] ***********************************
+ok: [db1] => (item=PermitRootLogin)
+ok: [web2] => (item=PermitRootLogin)
+ok: [web1] => (item=PermitRootLogin)
+ok: [db1] => (item=PasswordAuthentication)
+ok: [web2] => (item=PasswordAuthentication)
+ok: [web1] => (item=PasswordAuthentication)
+ok: [db1] => (item=X11Forwarding)
+ok: [web2] => (item=X11Forwarding)
+ok: [web1] => (item=X11Forwarding)
+
+PLAY RECAP *********************************************************************
+db1                        : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web1                       : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web2                       : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

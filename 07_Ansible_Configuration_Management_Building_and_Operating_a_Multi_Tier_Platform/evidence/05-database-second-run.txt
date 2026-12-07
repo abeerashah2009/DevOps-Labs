@@ -1,0 +1,24 @@
+
+PLAY [Configure database tier] *************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [db1]
+
+TASK [database : Install MariaDB server and Python driver] *********************
+ok: [db1]
+
+TASK [database : Configure listen address] *************************************
+ok: [db1]
+
+TASK [database : Ensure MariaDB is running and enabled] ************************
+ok: [db1]
+
+TASK [database : Create application database] **********************************
+ok: [db1]
+
+TASK [database : Create application user] **************************************
+ok: [db1]
+
+PLAY RECAP *********************************************************************
+db1                        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

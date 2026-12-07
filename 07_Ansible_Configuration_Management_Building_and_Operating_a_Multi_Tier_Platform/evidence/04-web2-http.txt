@@ -1,0 +1,4 @@
+<p>Host: web2</p>
+<p>Version: 1.0.0</p>
+<p>Environment: canary</p>
+<p>Database: db1</p>
