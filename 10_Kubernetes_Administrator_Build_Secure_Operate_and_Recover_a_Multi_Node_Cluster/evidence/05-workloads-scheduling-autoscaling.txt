@@ -1,0 +1,1294 @@
+resourcequota/shop-quota created
+limitrange/shop-defaults created
+configmap/backend-config created
+secret/backend-secret created
+deployment.apps/backend created
+service/backend created
+Waiting for deployment "backend" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 0 of 2 updated replicas are available...
+error: timed out waiting for the condition
+===== PULL BACKEND IMAGE ON HOST =====
+0.2.3: Pulling from hashicorp/http-echo
+86399148984b: Pulling fs layer
+86399148984b: Download complete
+86399148984b: Pull complete
+Digest: sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96
+Status: Downloaded newer image for hashicorp/http-echo:0.2.3
+docker.io/hashicorp/http-echo:0.2.3
+
+===== IMPORT IMAGE INTO KIND NODES =====
+Importing into cka-control-plane
+unpacking docker.io/hashicorp/http-echo:0.2.3 (sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96)...done
+Importing into cka-worker
+unpacking docker.io/hashicorp/http-echo:0.2.3 (sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96)...done
+Importing into cka-worker2
+unpacking docker.io/hashicorp/http-echo:0.2.3 (sha256:ba27d460cd1f22a1a4331bdf74f4fccbc025552357e8a3249c40ae216275de96)...done
+
+===== VERIFY IMAGE ON NODES =====
+--- cka-control-plane ---
+docker.io/hashicorp/http-echo                   0.2.3                a6838e9a6ff6a       1.54MB
+--- cka-worker ---
+docker.io/hashicorp/http-echo                   0.2.3                a6838e9a6ff6a       1.54MB
+--- cka-worker2 ---
+docker.io/hashicorp/http-echo                   0.2.3                a6838e9a6ff6a       1.54MB
+
+===== RESTART BACKEND ROLLOUT =====
+deployment.apps/backend restarted
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out
+NAME                       READY   STATUS        RESTARTS   AGE    IP              NODE          NOMINATED NODE   READINESS GATES
+backend-65d5c568b8-flc2x   0/1     Terminating   0          3m6s   192.168.245.1   cka-worker2   <none>           <none>
+backend-d59f64fb4-4wjgd    1/1     Running       0          3s     192.168.245.2   cka-worker2   <none>           <none>
+backend-d59f64fb4-7mhjd    1/1     Running       0          5s     192.168.220.2   cka-worker    <none>           <none>
+===== PREPULL FRONTEND IMAGES =====
+1.27-alpine: Pulling from library/nginx
+===== PREPULL FRONTEND IMAGES =====
+1.27-alpine: Pulling from library/nginx
+39c2ddfd6010: Pulling fs layer
+f18232174bc9: Pulling fs layer
+61ca4f733c80: Pulling fs layer
+b464cfdf2a63: Pulling fs layer
+d7e507024086: Pulling fs layer
+81bd8ed7ec67: Pulling fs layer
+197eb75867ef: Pulling fs layer
+34a64644b756: Pulling fs layer
+61ca4f733c80: Download complete
+b464cfdf2a63: Download complete
+d7e507024086: Download complete
+34a64644b756: Download complete
+f18232174bc9: Download complete
+81bd8ed7ec67: Download complete
+197eb75867ef: Download complete
+2a84448aca9c: Download complete
+9261b9aff737: Download complete
+39c2ddfd6010: Download complete
+f18232174bc9: Pull complete
+61ca4f733c80: Pull complete
+b464cfdf2a63: Pull complete
+d7e507024086: Pull complete
+81bd8ed7ec67: Pull complete
+197eb75867ef: Pull complete
+34a64644b756: Pull complete
+39c2ddfd6010: Pull complete
+Digest: sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+Status: Downloaded newer image for nginx:1.27-alpine
+docker.io/library/nginx:1.27-alpine
+ctr: content digest sha256:297103a3c691cdcf92468fe0a3000e14399530c42a3d6a9ec4b4fc0b2442a4bb: not found
+===== SAVE NGINX IMAGE ARCHIVE =====
+
+===== IMPORT INTO KIND NODES =====
+Importing into cka-control-plane
+ctr: open /tmp/nginx-127.tar: no such file or directory
+===== IMPORT NGINX 1.27 INTO ALL NODES =====
+Importing into cka-control-plane
+ctr: content digest sha256:297103a3c691cdcf92468fe0a3000e14399530c42a3d6a9ec4b4fc0b2442a4bb: not found
+===== LOAD NGINX INTO KIND CLUSTER =====
+Image: "nginx:1.27-alpine" with ID "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10" not yet present on node "cka-worker", loading...
+Image: "nginx:1.27-alpine" with ID "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10" not yet present on node "cka-control-plane", loading...
+Image: "nginx:1.27-alpine" with ID "sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10" not yet present on node "cka-worker2", loading...
+ERROR: failed to load image: command "docker exec --privileged -i cka-worker2 ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:0c423916aba526b3013ab7c725ccb8de3872fdba1988cd5f31cfc3fb1c41e48e: not found
+===== HOST DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   17G   12G  58% /
+
+===== DOCKER IMAGE DETAILS =====
+ID=sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 SIZE=73574743
+
+===== KIND NODE DISK =====
+--- cka-control-plane ---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          29G   17G   12G  58% /
+--- cka-worker ---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          29G   17G   12G  58% /
+--- cka-worker2 ---
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          29G   17G   12G  58% /
+
+===== KIND NODE IMAGE CHECK =====
+--- cka-control-plane ---
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/calico/cni                            v3.28.2              8db78ebb3152c       94.7MB
+docker.io/calico/kube-controllers               v3.28.2              b5eafd94250cf       34.9MB
+docker.io/calico/node                           v3.28.2              f3bc59d46b56d       120MB
+docker.io/hashicorp/http-echo                   0.2.3                a6838e9a6ff6a       1.54MB
+docker.io/kindest/kindnetd                      v20240813-c6f155d6   12968670680f4       36.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240813-c6f155d6   3a195b56ff154       19.4MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.4              81c48c2572f07       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.4              81c48c2572f07       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.4              2270fd9a31191       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.4              2270fd9a31191       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.4              8e9e77258d811       86MB
+--- cka-worker ---
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/calico/cni                            v3.28.2              8db78ebb3152c       94.7MB
+docker.io/calico/kube-controllers               v3.28.2              b5eafd94250cf       34.9MB
+docker.io/calico/node                           v3.28.2              f3bc59d46b56d       120MB
+docker.io/hashicorp/http-echo                   0.2.3                a6838e9a6ff6a       1.54MB
+docker.io/kindest/kindnetd                      v20240813-c6f155d6   12968670680f4       36.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240813-c6f155d6   3a195b56ff154       19.4MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.4              81c48c2572f07       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.4              81c48c2572f07       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.4              2270fd9a31191       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.4              2270fd9a31191       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.4              8e9e77258d811       86MB
+--- cka-worker2 ---
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/calico/cni                            v3.28.2              8db78ebb3152c       94.7MB
+docker.io/calico/kube-controllers               v3.28.2              b5eafd94250cf       34.9MB
+docker.io/calico/node                           v3.28.2              f3bc59d46b56d       120MB
+docker.io/hashicorp/http-echo                   0.2.3                a6838e9a6ff6a       1.54MB
+docker.io/kindest/kindnetd                      v20240813-c6f155d6   12968670680f4       36.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240813-c6f155d6   3a195b56ff154       19.4MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.4              81c48c2572f07       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.4              81c48c2572f07       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.4              2270fd9a31191       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.4              2270fd9a31191       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.4              8e9e77258d811       86MB
+===== DIRECT PULL ON KIND NODES =====
+--- Pulling on cka-control-plane ---
+time="2026-12-08T13:33:37Z" level=info msg="trying next host" error="failed to do request: Head \"https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpine\": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused" host=registry-1.docker.io
+ctr: failed to resolve reference "docker.io/library/nginx:1.27-alpine": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27-alpine": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+===== DIRECT PULL WITHOUT PROXY =====
+--- cka-control-plane ---
+docker.io/library/nginx:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                       total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.2 s                       total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.3 s                       total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                           resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10: waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.4 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                           resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10: downloading    |[32m[0m--------------------------------------|    0.0 B/10.1 KiB 
+elapsed: 0.5 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: downloading    |[32m[0m--------------------------------------|    0.0 B/2.4 KiB 
+elapsed: 0.6 s                                                                    total:  10.1 K (16.7 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.4 KiB 
+elapsed: 0.7 s                                                                    total:  12.5 K (17.1 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 10.5 KiB/10.5 KiB 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB  
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    downloading    |[32m[0m--------------------------------------|    0.0 B/955.0 B  
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB  
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    downloading    |[32m[0m--------------------------------------|    0.0 B/629.0 B  
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  1.2 KiB/1.2 KiB  
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    downloading    |[32m[0m--------------------------------------|    0.0 B/402.0 B  
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  1.4 KiB/1.4 KiB  
+elapsed: 0.8 s                                                                    total:  25.6 K (31.6 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m+++++++[0m-------------------------------|  3.0 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  3.0 Mi (3.2 MiB/s)                                       
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m++++++++++++[0m--------------------------|  5.0 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m+++++++++++++++++++++[0m-----------------|  2.0 MiB/3.5 MiB 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  8.7 Mi (8.7 MiB/s)                                       
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m+++++++++++++++++++++++[0m---------------|  9.0 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.1 s                                                                    total:  14.2 M (12.9 MiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 14.8 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.2 s                                                                    total:  20.0 M (16.6 MiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.3 s                                                                    total:  20.0 M (15.4 MiB/s)                                      
+unpacking linux/amd64 sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10...
+done: 973.272803ms	
+--- cka-worker ---
+docker.io/library/nginx:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                       total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                           resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10: downloading    |[32m[0m--------------------------------------|    0.0 B/10.1 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: downloading    |[32m[0m--------------------------------------|    0.0 B/2.4 KiB 
+elapsed: 0.3 s                                                                    total:  10.1 K (33.4 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    downloading    |[32m[0m--------------------------------------|    0.0 B/955.0 B 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    downloading    |[32m[0m--------------------------------------|    0.0 B/402.0 B 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   downloading    |[32m[0m--------------------------------------|    0.0 B/10.5 KiB 
+elapsed: 0.4 s                                                                    total:  12.5 K (31.0 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.8 MiB 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  3.5 MiB/3.5 MiB  
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  1.7 MiB/1.7 MiB 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  5.2 Mi (9.9 MiB/s)                                       
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m+++++++++++++++++[0m---------------------|  7.0 MiB/14.8 MiB 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  12.2 M (20.2 MiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m+++++++++++++++++++++++++++++++++++[0m---| 14.0 MiB/14.8 MiB 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  19.2 M (27.2 MiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  19.2 M (24.0 MiB/s)                                      
+unpacking linux/amd64 sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10...
+done: 1.444141071s	
+--- cka-worker2 ---
+docker.io/library/nginx:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                       total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                           resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10: downloading    |[32m[0m--------------------------------------|    0.0 B/10.1 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27-alpine:                                           resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.3 s                                                                 total:  10.1 K (33.4 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.4 s                                                                    total:  12.5 K (30.3 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 10.5 KiB/10.5 KiB 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB  
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB  
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    downloading    |[32m[0m--------------------------------------|    0.0 B/629.0 B  
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    downloading    |[32m[0m--------------------------------------|    0.0 B/955.0 B  
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    downloading    |[32m[0m--------------------------------------|    0.0 B/402.0 B  
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.5 s                                                                    total:  23.1 K (43.2 KiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m+++++[0m---------------------------------|  2.0 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m+++++++++++++++++++++[0m-----------------|  2.0 MiB/3.5 MiB 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  1.7 MiB/1.7 MiB 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.4 KiB 
+elapsed: 0.6 s                                                                    total:  5.7 Mi (9.4 MiB/s)                                       
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m++++++++++++++++++++[0m------------------|  8.0 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  13.2 M (18.5 MiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    downloading    |[32m+++++++++++++++++++++++++++++++++++[0m---| 14.0 MiB/14.8 MiB 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  19.2 M (23.6 MiB/s)                                      
+docker.io/library/nginx:1.27-alpine:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62223d644fa234c3a1cc785ee14242ec47a77364226f1c811d2f669f96dc2ac8: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:39c2ddfd6010082a4a646e7ca44e95aca9bf3eaebc00f17f7ccc2954004f2a7d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:6769dc3a703c719c1d2756bda113659be28ae16cf0da58dd5fd823d6b9a050ea:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:61ca4f733c802afd9e05a32f0de0361b6d713b8b53292dc15fb093229f648674:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b464cfdf2a6319875aeb27359ec549790ce14d8214fcb16ef915e4530e5ed235:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d7e5070240863957ebb0b5a44a5729963c3462666baa2947d00628cb5f2d5773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:81bd8ed7ec6789b0cb7f1b47ee731c522f6dba83201ec73cd6bca1350f582948:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:197eb75867ef4fcecd4724f17b0972ab0489436860a594a9445f8eaff8155053:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:34a64644b756511a2e217f0508e11d1a572085d66cd6dc9a555a082ad49a3102:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  19.2 M (21.3 MiB/s)                                      
+unpacking linux/amd64 sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10...
+done: 1.071396784s	
+
+===== VERIFY =====
+docker.io/library/nginx                         1.27-alpine          6769dc3a703c7       21MB
+docker.io/library/nginx                         1.27-alpine          6769dc3a703c7       21MB
+docker.io/library/nginx                         1.27-alpine          6769dc3a703c7       21MB
+===== PULL SECOND NGINX VERSION ON ALL NODES =====
+docker.io/library/nginx:1.27.1-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                         total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                         resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf: downloading    |[32m[0m--------------------------------------|    0.0 B/8.9 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: downloading    |[32m[0m--------------------------------------|    0.0 B/2.4 KiB 
+elapsed: 0.3 s                                                                    total:  8.9 Ki (29.3 KiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB  
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m[0m--------------------------------------|    0.0 B/12.6 MiB 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.2 KiB 
+elapsed: 0.4 s                                                                    total:  11.3 K (27.8 KiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB  
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m[0m--------------------------------------|    0.0 B/12.6 MiB 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    downloading    |[32m++++++++++[0m----------------------------|  1.0 MiB/3.5 MiB 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  393.0 B/393.0 B 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  1.0 Mi (2.0 MiB/s)                                       
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m+++++++++[0m-----------------------------|  3.0 MiB/12.6 MiB 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  4.7 Mi (7.7 MiB/s)                                       
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m+++++++++++++++++++++++++++++++++[0m-----| 11.0 MiB/12.6 MiB 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  12.7 M (18.0 MiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  12.7 M (15.8 MiB/s)                                      
+unpacking linux/amd64 sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf...
+done: 1.051297748s	
+docker.io/library/nginx:1.27.1-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                         total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                         resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf: downloading    |[32m[0m--------------------------------------|    0.0 B/8.9 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                         resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf: downloading    |[32m[0m--------------------------------------|    0.0 B/8.9 KiB 
+elapsed: 0.3 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  2.4 KiB/2.4 KiB 
+elapsed: 0.4 s                                                                    total:  11.3 K (27.8 KiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m[0m--------------------------------------|    0.0 B/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   downloading    |[32m[0m--------------------------------------|    0.0 B/10.9 KiB 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB  
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB  
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    downloading    |[32m[0m--------------------------------------|    0.0 B/956.0 B 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  1.4 KiB/1.4 KiB 
+elapsed: 0.5 s                                                                    total:  12.7 K (24.4 KiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m+++[0m-----------------------------------|  1.0 MiB/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    downloading    |[32m++++++++++[0m----------------------------|  1.0 MiB/3.5 MiB 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  629.0 B/629.0 B 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    downloading    |[32m[0m--------------------------------------|    0.0 B/393.0 B 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.2 KiB 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  3.7 Mi (5.3 MiB/s)                                       
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m++++++[0m--------------------------------|  2.0 MiB/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    downloading    |[32m+++++++++++++++++++++[0m-----------------|  2.0 MiB/3.5 MiB 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  393.0 B/393.0 B 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  5.7 Mi (7.7 MiB/s)                                       
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m++++++++++++[0m--------------------------|  4.0 MiB/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  5.7 Mi (6.9 MiB/s)                                       
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m+++++++++++++++++++++++++++[0m-----------|  9.0 MiB/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  10.7 M (11.9 MiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  14.3 M (14.2 MiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.1 s                                                                    total:  14.3 M (12.9 MiB/s)                                      
+unpacking linux/amd64 sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf...
+done: 1.126720458s	
+docker.io/library/nginx:1.27.1-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                         total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                         resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf: downloading    |[32m[0m--------------------------------------|    0.0 B/8.9 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: downloading    |[32m[0m--------------------------------------|    0.0 B/2.4 KiB 
+elapsed: 0.3 s                                                                    total:  8.9 Ki (29.2 KiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m[0m--------------------------------------|    0.0 B/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   downloading    |[32m[0m--------------------------------------|    0.0 B/10.9 KiB 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB  
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.4 KiB 
+elapsed: 0.4 s                                                                    total:  11.3 K (27.7 KiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m++++++[0m--------------------------------|  2.0 MiB/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    downloading    |[32m++++++++++[0m----------------------------|  1.0 MiB/3.5 MiB 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    downloading    |[32m++++++++++++++++++++++[0m----------------|  1.0 MiB/1.7 MiB 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  393.0 B/393.0 B 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.2 KiB 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  4.0 Mi (7.4 MiB/s)                                       
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    downloading    |[32m+++++++++++++++++++++[0m-----------------|  7.0 MiB/12.6 MiB 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  8.7 Mi (14.3 MiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  14.3 M (20.3 MiB/s)                                      
+docker.io/library/nginx:1.27.1-alpine:                                            resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:074604130336e3c431b7c6b5b551b5a6ae5b67db13b3d223c6db638f85c7ff56: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0c02f601d0eed2923ae2087212c9c0753846732b22db5f2088ec0daf62387e12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:c7b4f26a7d93f4f1f276c51adb03ef0df54a82de89f254a9aec5c18bf0e45ee9:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5b19511a843df5d68c62b357426dd4e99e48fbeb9c085260de375065b969561f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:652d69a25e853e561388e4ea6f55072df1747066277ef8310aff10d601150385:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:51676974aef5e1f3c046f2d40fa8e10d03a4c37e962e00f46bcfb5af242e81ad:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bb16f69e8876d046e20b50c0873ac84b46e7b60926bbcc72a32765ad981cc732:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6fb07faa0055e50ddac110c0d0b6286235e9bd9c0d4de00f0dcb5860dd5833a6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c298c5a0cd21956f1dec93f16c6968b7b009b43f22add9e78d18273bb91661f5:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  14.3 M (17.8 MiB/s)                                      
+unpacking linux/amd64 sha256:a5127daff3d6f4606be3100a252419bfa84fd6ee5cd74d0feaca1a5068f97dcf...
+done: 979.917935ms	
+===== CREATE FRONTEND MANIFEST =====
+===== CREATE FRONTEND =====
+configmap/frontend-nginx created
+deployment.apps/frontend created
+Waiting for deployment "frontend" rollout to finish: 0 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "frontend" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "frontend" rollout to finish: 2 of 3 updated replicas are available...
+deployment "frontend" successfully rolled out
+===== SUCCESSFUL ROLLING UPDATE =====
+deployment.apps/frontend image updated
+deployment.apps/frontend annotated
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "frontend" successfully rolled out
+===== TEST FAILED RELEASE =====
+deployment.apps/frontend image updated
+deployment.apps/frontend annotated
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+Expected failed rollout observed.
+===== ROLLBACK =====
+NAME                        READY   STATUS             RESTARTS   AGE
+frontend-6bfcb98646-czx6c   1/1     Running            0          54s
+frontend-6bfcb98646-kmlg4   1/1     Running            0          51s
+frontend-6bfcb98646-zwx7f   1/1     Running            0          48s
+frontend-cf4747765-z6wxl    0/1     ImagePullBackOff   0          46s
+46s         Normal    SuccessfulCreate    replicaset/frontend-cf4747765    Created pod: frontend-cf4747765-z6wxl
+46s         Normal    Scheduled           pod/frontend-cf4747765-z6wxl     Successfully assigned shop/frontend-cf4747765-z6wxl to cka-worker2
+46s         Normal    SuccessfulDelete    replicaset/frontend-775cfc4669   Deleted pod: frontend-775cfc4669-s6r9b
+46s         Normal    ScalingReplicaSet   deployment/frontend              Scaled down replica set frontend-775cfc4669 to 0 from 1
+46s         Normal    ScalingReplicaSet   deployment/frontend              Scaled up replica set frontend-cf4747765 to 1
+19s         Warning   Failed              pod/frontend-cf4747765-z6wxl     Error: ImagePullBackOff
+19s         Normal    BackOff             pod/frontend-cf4747765-z6wxl     Back-off pulling image "nginx:1.27.99-alpine"
+4s          Normal    Pulling             pod/frontend-cf4747765-z6wxl     Pulling image "nginx:1.27.99-alpine"
+3s          Warning   Failed              pod/frontend-cf4747765-z6wxl     Error: ErrImagePull
+3s          Warning   Failed              pod/frontend-cf4747765-z6wxl     Failed to pull image "nginx:1.27.99-alpine": failed to pull and unpack image "docker.io/library/nginx:1.27.99-alpine": failed to resolve reference "docker.io/library/nginx:1.27.99-alpine": failed to do request: Head "https://registry-1.docker.io/v2/library/nginx/manifests/1.27.99-alpine": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+deployment.apps/frontend 
+REVISION  CHANGE-CAUSE
+1         initial release nginx:1.27-alpine
+2         upgrade to nginx:1.27.1-alpine
+3         bad release nginx:1.27.99-alpine
+
+Warning: resource deployments/frontend was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/frontend rolled back
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "frontend" successfully rolled out
+===== FINAL FRONTEND IMAGE =====
+nginx:1.27.1-alpine
+NAME                        READY   STATUS        RESTARTS   AGE   IP              NODE          NOMINATED NODE   READINESS GATES
+frontend-6bfcb98646-czx6c   1/1     Running       0          55s   192.168.245.4   cka-worker2   <none>           <none>
+frontend-6bfcb98646-kmlg4   1/1     Running       0          52s   192.168.220.5   cka-worker    <none>           <none>
+frontend-6bfcb98646-zwx7f   1/1     Running       0          49s   192.168.245.5   cka-worker2   <none>           <none>
+frontend-cf4747765-z6wxl    0/1     Terminating   0          47s   192.168.245.6   cka-worker2   <none>           <none>
+===== PREPARE BATCH NODE =====
+node/cka-worker2 labeled
+node/cka-worker2 modified
+===== PULL BUSYBOX ON ALL KIND NODES =====
+docker.io/library/busybox:1.36: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                  total:   0.0 B (0.0 B/s)                                         
+docker.io/library/busybox:1.36:                                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662: downloading    |[32m[0m--------------------------------------|    0.0 B/9.3 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: downloading    |[32m[0m--------------------------------------|    0.0 B/610.0 B 
+elapsed: 0.3 s                                                                    total:  9.3 Ki (30.7 KiB/s)                                      
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:034d6572bf287fa79604fee9be062f0683809ae3a3685bc7b0e17bd1c48c50e8:    downloading    |[32m[0m--------------------------------------|    0.0 B/2.1 MiB 
+config-sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d:   downloading    |[32m[0m--------------------------------------|    0.0 B/459.0 B 
+elapsed: 0.4 s                                                                    total:  9.9 Ki (24.6 KiB/s)                                      
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:034d6572bf287fa79604fee9be062f0683809ae3a3685bc7b0e17bd1c48c50e8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  9.9 Ki (19.8 KiB/s)                                      
+unpacking linux/amd64 sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662...
+done: 122.810011ms	
+docker.io/library/busybox:1.36: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                  total:   0.0 B (0.0 B/s)                                         
+docker.io/library/busybox:1.36:                                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662: downloading    |[32m[0m--------------------------------------|    0.0 B/9.3 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: downloading    |[32m[0m--------------------------------------|    0.0 B/610.0 B 
+elapsed: 0.3 s                                                                    total:  9.3 Ki (30.8 KiB/s)                                      
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:034d6572bf287fa79604fee9be062f0683809ae3a3685bc7b0e17bd1c48c50e8:    downloading    |[32m[0m--------------------------------------|    0.0 B/2.1 MiB 
+config-sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.4 s                                                                    total:  10.4 K (25.3 KiB/s)                                      
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:034d6572bf287fa79604fee9be062f0683809ae3a3685bc7b0e17bd1c48c50e8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  10.4 K (20.7 KiB/s)                                      
+unpacking linux/amd64 sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662...
+done: 132.426035ms	
+docker.io/library/busybox:1.36: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                  total:   0.0 B (0.0 B/s)                                         
+docker.io/library/busybox:1.36:                                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662: downloading    |[32m[0m--------------------------------------|    0.0 B/9.3 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/library/busybox:1.36:                                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.3 s                                                                 total:  9.3 Ki (30.8 KiB/s)                                      
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.4 s                                                                    total:  9.9 Ki (24.6 KiB/s)                                      
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:034d6572bf287fa79604fee9be062f0683809ae3a3685bc7b0e17bd1c48c50e8:    downloading    |[32m++++++++++++++++++[0m--------------------|  1.0 MiB/2.1 MiB 
+config-sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  1.0 Mi (2.0 MiB/s)                                       
+docker.io/library/busybox:1.36:                                                   resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:034d6572bf287fa79604fee9be062f0683809ae3a3685bc7b0e17bd1c48c50e8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:b116e155074440ffd9e449559433feb4cd2341eb3554b1da1c638c976e56451d:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  1.0 Mi (1.7 MiB/s)                                       
+unpacking linux/amd64 sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662...
+done: 159.660337ms	
+===== CREATE JOB WITHOUT TOLERATION (PENDING TEST) =====
+job.batch/nightly-report created
+NAME                   READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+nightly-report-b8qpd   0/1     Pending   0          10s   <none>   <none>   <none>           <none>
+Volumes:
+  kube-api-access-gb7ht:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              workload=batch
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  10s   default-scheduler  0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint {dedicated: batch}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+===== RECREATE JOB WITH TOLERATION =====
+job.batch "nightly-report" deleted from shop namespace
+job.batch/nightly-report created
+job.batch/nightly-report condition met
+report generated on cka-worker2
+NAME                   READY   STATUS      RESTARTS   AGE   IP              NODE          NOMINATED NODE   READINESS GATES
+nightly-report-zc9c5   0/1     Completed   0          9s    192.168.245.7   cka-worker2   <none>           <none>
+===== REMOVE TEMPORARY TAINT =====
+node/cka-worker2 untainted
+===== INSTALL METRICS SERVER =====
+SHELL=/bin/bash
+no_proxy=pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com
+UA_CMD_SEQ=46
+UA_LAB_NAME=32_Kubernetes_Administrator
+UA_TAGS_LOADED=1
+PWD=/home/ubuntu/DevOps-Labs
+UA_INSTANCE_ID=i-0da01d3e604bfdd53
+LOGNAME=ubuntu
+XDG_SESSION_TYPE=tty
+UA_PUBLIC_IP=54.163.214.42
+HOME=/home/ubuntu
+LANG=C.UTF-8
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:
+https_proxy=http://127.0.0.1:8097
+SSH_CONNECTION=39.43.140.106 53903 172.31.10.57 22
+UA_CONTAINER_ID=209473
+LESSCLOSE=/usr/bin/lesspipe %s %s
+XDG_SESSION_CLASS=user
+TERM=xterm
+LESSOPEN=| /usr/bin/lesspipe %s
+USER=ubuntu
+UA_SESSION_START=1796734138
+NO_PROXY=pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com
+UA_BUF_OWNER=4797
+DISPLAY=localhost:10.0
+SHLVL=1
+UA_EMAIL=abeerashah2009@gmail.com
+XDG_SESSION_ID=3
+http_proxy=http://127.0.0.1:8097
+XDG_RUNTIME_DIR=/run/user/1000
+SSH_CLIENT=39.43.140.106 53903 22
+UA_CAPTURE_WRAPPED=1
+DEBUGINFOD_URLS=https://debuginfod.ubuntu.com 
+XDG_DATA_DIRS=/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop
+PATH=/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+UA_META_TIMESTAMP=1796737018
+UA_SESSION_ID=807aca85-e331-4fec-b37c-163e6312e94b
+SSH_TTY=/dev/pts/0
+SESSION_OUTPUT_BUFFER=/var/lib/logging/sessions/ua.VVQRzR01
+OLDPWD=/home/ubuntu/DevOps-Labs
+_=/usr/bin/env
+-u: command not found
+===== ADD METRICS SERVER HELM REPOSITORY =====
+"metrics-server" has been added to your repositories
+===== UPDATE HELM REPOSITORY =====
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "metrics-server" chart repository
+Update Complete. ⎈Happy Helming!⎈
+===== INSTALL METRICS SERVER =====
+Release "metrics-server" does not exist. Installing it now.
+NAME: metrics-server
+LAST DEPLOYED: Tue Dec  8 13:38:13 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+***********************************************************************
+* Metrics Server                                                      *
+***********************************************************************
+  Chart version: 3.12.1
+  App version:   0.7.1
+  Image tag:     registry.k8s.io/metrics-server/metrics-server:v0.7.1
+***********************************************************************
+===== WAIT FOR METRICS SERVER =====
+Waiting for deployment "metrics-server" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+===== DIRECT PULL METRICS SERVER IMAGE INTO KIND NODES =====
+--- cka-control-plane ---
+registry.k8s.io/metrics-server/metrics-server:v0.7.1: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                        total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                          resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a: downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: downloading    |[32m[0m--------------------------------------|    0.0 B/2.7 KiB 
+elapsed: 0.3 s                                                                    total:  1.7 Ki (5.6 KiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m[0m--------------------------------------|    0.0 B/17.6 MiB  
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   downloading    |[32m[0m--------------------------------------|    0.0 B/2.0 KiB   
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 101.3 Ki/101.3 KiB 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    downloading    |[32m[0m--------------------------------------|    0.0 B/737.6 KiB 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.4 s                                                                    total:  105.8  (258.5 KiB/s)                                     
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m++++++++[0m------------------------------|  4.0 MiB/17.6 MiB 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  4.8 Mi (9.6 MiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m+++++++++++++++++++++++[0m---------------| 11.0 MiB/17.6 MiB 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  11.8 M (19.6 MiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  18.4 M (26.2 MiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  18.4 M (23.0 MiB/s)                                      
+unpacking linux/amd64 sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a...
+done: 1.265772805s	
+--- cka-worker ---
+registry.k8s.io/metrics-server/metrics-server:v0.7.1: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                        total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                          resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a: downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.3 s                                                                    total:  4.4 Ki (14.7 KiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  2.0 KiB/2.0 KiB   
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m++[0m------------------------------------|  1.0 MiB/17.6 MiB  
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    downloading    |[32m[0m--------------------------------------|    0.0 B/101.3 KiB 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    downloading    |[32m[0m--------------------------------------|    0.0 B/737.6 KiB 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.4 s                                                                    total:  1.0 Mi (2.3 MiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m+++++++++++++++[0m-----------------------|  7.0 MiB/17.6 MiB 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  7.8 Mi (15.5 MiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m++++++++++++++++++++++++++++++++[0m------| 15.0 MiB/17.6 MiB 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  15.8 M (26.3 MiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  15.8 M (22.6 MiB/s)                                      
+unpacking linux/amd64 sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a...
+done: 1.461465139s	
+--- cka-worker2 ---
+registry.k8s.io/metrics-server/metrics-server:v0.7.1: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                        total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.2 s                                        total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                          resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a: downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 KiB 
+elapsed: 0.3 s                                                                 total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: downloading    |[32m[0m--------------------------------------|    0.0 B/2.7 KiB 
+elapsed: 0.4 s                                                                    total:  1.7 Ki (4.2 KiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m[0m--------------------------------------|    0.0 B/17.6 MiB 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   downloading    |[32m[0m--------------------------------------|    0.0 B/2.0 KiB  
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  4.4 Ki (8.5 KiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m++++[0m----------------------------------|  2.0 MiB/17.6 MiB  
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  2.0 KiB/2.0 KiB   
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    downloading    |[32m[0m--------------------------------------|    0.0 B/737.6 KiB 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 101.3 Ki/101.3 KiB 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  2.1 Mi (3.5 MiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m++++++++++++[0m--------------------------|  6.0 MiB/17.6 MiB 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  6.8 Mi (9.7 MiB/s)                                       
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m+++++++++++++++++++++++++[0m-------------| 12.0 MiB/17.6 MiB 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  12.8 M (15.7 MiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    downloading    |[32m++++++++++++++++++++++++++++++++++++[0m--| 17.0 MiB/17.6 MiB 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  17.8 M (19.7 MiB/s)                                      
+registry.k8s.io/metrics-server/metrics-server:v0.7.1:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:31f034feb3f16062e93be7c40efc596553c89de172e2e412e588f02382388872: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:fe5ca62666f04366c8e7f605aa82997d71320183e99962fa76b3209fdfbb8b58:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:cbe74302e2abdba04b2071db07f91d235a43e4019d07940a2c40aca751cdae10:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a24c7c057ec8730aaa152f77366454835a46dc699fcf243698a622788fd48d62:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:be1681d2fb7c6bc072dddd952d4fa0428a3a3c60b53cdde852e30aaa86f7e1ab:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:6b16ad2aede1c00fe5f9765419c2165fd72902e768db3126ee68d127cae394ea:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9ef7d74bdfdf3c517b28bd694a9159e94e5f53ff1ca87b39f8ca1ac0be2ed317:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9112d77ee5b16873acaa186b816c3c61f5f8eba40730e729e9614a27f40211e0:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  17.8 M (17.8 MiB/s)                                      
+unpacking linux/amd64 sha256:db3800085a0957083930c3932b17580eec652cfb6156a05c0f79c7543e80d17a...
+done: 1.714906018s	
+===== RESTART METRICS SERVER =====
+deployment.apps/metrics-server restarted
+Waiting for deployment spec update to be observed...
+Waiting for deployment "metrics-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+deployment "metrics-server" successfully rolled out
+===== VERIFY METRICS API =====
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io condition met
+===== CREATE FRONTEND HPA =====
+Flag --cpu-percent has been deprecated, Use --cpu with percentage or resource quantity format (e.g., '70%' for utilization or '500m' for milliCPU).
+horizontalpodautoscaler.autoscaling/frontend autoscaled
+===== METRICS AND HPA =====
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+frontend   Deployment/frontend   cpu: 2%/50%   3         6         3          25s
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+cka-control-plane   161m         8%       813Mi           21%         
+cka-worker          68m          3%       295Mi           7%          
+cka-worker2         69m          3%       346Mi           9%          
+NAME                        CPU(cores)   MEMORY(bytes)   
+backend-d59f64fb4-4wjgd     1m           2Mi             
+backend-d59f64fb4-7mhjd     1m           4Mi             
+frontend-6bfcb98646-czx6c   1m           2Mi             
+frontend-6bfcb98646-kmlg4   1m           2Mi             
+frontend-6bfcb98646-zwx7f   1m           2Mi             
+===== DEPLOYMENTS AND JOB =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                      SELECTOR
+deployment.apps/backend    2/2     2            2           15m     echo         hashicorp/http-echo:0.2.3   app=backend
+deployment.apps/frontend   3/3     3            3           7m56s   nginx        nginx:1.27.1-alpine         app=frontend
+
+NAME                       STATUS     COMPLETIONS   DURATION   AGE    CONTAINERS   IMAGES         SELECTOR
+job.batch/nightly-report   Complete   1/1           9s         6m4s   report       busybox:1.36   batch.kubernetes.io/controller-uid=503d2325-24fd-4660-9f5a-2bcb3a50e228
+
+NAME                            READY   STATUS      RESTARTS   AGE     IP              NODE          NOMINATED NODE   READINESS GATES
+pod/backend-d59f64fb4-4wjgd     1/1     Running     0          12m     192.168.245.2   cka-worker2   <none>           <none>
+pod/backend-d59f64fb4-7mhjd     1/1     Running     0          12m     192.168.220.2   cka-worker    <none>           <none>
+pod/frontend-6bfcb98646-czx6c   1/1     Running     0          7m52s   192.168.245.4   cka-worker2   <none>           <none>
+pod/frontend-6bfcb98646-kmlg4   1/1     Running     0          7m49s   192.168.220.5   cka-worker    <none>           <none>
+pod/frontend-6bfcb98646-zwx7f   1/1     Running     0          7m46s   192.168.245.5   cka-worker2   <none>           <none>
+pod/nightly-report-zc9c5        0/1     Completed   0          6m4s    192.168.245.7   cka-worker2   <none>           <none>
+===== RESOURCE QUOTA =====
+Name:            shop-quota
+Namespace:       shop
+Resource         Used   Hard
+--------         ----   ----
+limits.memory    512Mi  4Gi
+pods             5      30
+requests.cpu     250m   2
+requests.memory  160Mi  2Gi
+===== NODE LABEL AND TAINT =====
+NAME                STATUS   ROLES           AGE   VERSION   WORKLOAD
+cka-control-plane   Ready    control-plane   25m   v1.30.4   
+cka-worker          Ready    <none>          25m   v1.30.4   
+cka-worker2         Ready    <none>          25m   v1.30.4   batch
+Taints:             <none>
+===== METRICS SERVER =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           4m38s

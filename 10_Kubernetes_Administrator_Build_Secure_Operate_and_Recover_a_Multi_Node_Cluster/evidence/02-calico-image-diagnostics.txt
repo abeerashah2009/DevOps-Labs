@@ -1,0 +1,76 @@
+===== HOST CALICO IMAGE DETAILS =====
+calico/cni:v3.28.2                04bd5d80c32a        304MB         94.7MB        
+calico/kube-controllers:v3.28.2   7de855fcbff8        114MB         34.9MB        
+calico/node:v3.28.2               856ac0c26116        499MB          120MB        
+
+===== KIND NODE IMAGE STATUS =====
+----- cka-control-plane -----
+----- cka-worker -----
+----- cka-worker2 -----
+
+===== CONTROL PLANE CONTAINERD STATUS =====
+Client:
+  Version:  v1.7.18
+  Revision: ae71819c4f5e67bb4d5ae76a6b735f29cc25774e
+  Go version: go1.22.6
+
+Server:
+  Version:  v1.7.18
+  Revision: ae71819c4f5e67bb4d5ae76a6b735f29cc25774e
+  UUID: f38aad27-62d6-4b2b-af89-19506df6d42f
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          29G   13G   16G  44% /
+tmpfs            64M     0   64M   0% /dev
+shm              64M     0   64M   0% /dev/shm
+tmpfs           1.9G  9.0M  1.9G   1% /run
+tmpfs           1.9G     0  1.9G   0% /tmp
+/dev/root        29G   13G   16G  44% /var
+tmpfs           5.0M     0  5.0M   0% /run/lock
+shm              64M     0   64M   0% /run/containerd/io.containerd.grpc.v1.cri/sandboxes/3b04915f86d711430403aa6c7f050a1814728f96b63f7c22a1eae5119f13249d/shm
+shm              64M     0   64M   0% /run/containerd/io.containerd.grpc.v1.cri/sandboxes/2b35f25589a9d4a4b506df2804bc8ea641b4bc239d00588f8dff9ed5226c5d83/shm
+shm              64M     0   64M   0% /run/containerd/io.containerd.grpc.v1.cri/sandboxes/27d1b14bb12a84ce3890721684ebeb5bb3007a4714b5b7e84a16665c28085dc5/shm
+shm              64M     0   64M   0% /run/containerd/io.containerd.grpc.v1.cri/sandboxes/38599edc2400f5c0d6d32fac1e83243ccb11fd63efc7ab571fee4f71ddc2802b/shm
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/27d1b14bb12a84ce3890721684ebeb5bb3007a4714b5b7e84a16665c28085dc5/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/2b35f25589a9d4a4b506df2804bc8ea641b4bc239d00588f8dff9ed5226c5d83/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/3b04915f86d711430403aa6c7f050a1814728f96b63f7c22a1eae5119f13249d/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/38599edc2400f5c0d6d32fac1e83243ccb11fd63efc7ab571fee4f71ddc2802b/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/47791190cb2b8ff7f866792a97c8bb04117bf9508be7e0ed24268e860ae9a963/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/d2ec0c587d67596276d4dd51767c63eb10b5e6e06a851eeac2f2f585e02c5c44/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/ff3baab0862a80306e620c761e2269ef8ae27266a23c93f2b6e9d696205a1b02/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/d1354cac01324ff828c4de4653aa12eab93082e527def3d0cd9f013420042f4f/rootfs
+tmpfs           3.8G   12K  3.8G   1% /var/lib/kubelet/pods/5ade3011-3cf0-4200-a964-dbf0084701b7/volumes/kubernetes.io~projected/kube-api-access-bldwh
+shm              64M     0   64M   0% /run/containerd/io.containerd.grpc.v1.cri/sandboxes/f52b0da44e609df2ff226354a1a43be2ada8d07374296498683b5420d842dd6b/shm
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/f52b0da44e609df2ff226354a1a43be2ada8d07374296498683b5420d842dd6b/rootfs
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/f70a12dc1dd71de1d11a1447c7d660730db7bd8e5557c742e73fe7ddfc32c202/rootfs
+tmpfs           3.8G   12K  3.8G   1% /var/lib/kubelet/pods/2164bb23-0c32-4ae6-ac00-572b2fc35ddb/volumes/kubernetes.io~projected/kube-api-access-6l9mg
+shm              64M     0   64M   0% /run/containerd/io.containerd.grpc.v1.cri/sandboxes/fc701d9354773f0dc58799c8ec16166bc4d1359d050e506c0a461ea430cfea3f/shm
+overlay          29G   13G   16G  44% /run/containerd/io.containerd.runtime.v2.task/k8s.io/fc701d9354773f0dc58799c8ec16166bc4d1359d050e506c0a461ea430cfea3f/rootfs
+
+===== DOCKER IMAGE ARCHIVE TEST =====
+-rw------- 1 ubuntu docker 91M Dec  8 13:05 /tmp/calico-cni.tar
+blobs/
+blobs/sha256/
+blobs/sha256/04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3
+blobs/sha256/1262c7ec089babb44062ee30b5d42060fa38c5d028b9f3a5e992df20c317c5e8
+blobs/sha256/1f7aab5975530163a176c0a86684f130f49a525d4e027816269d06783386f950
+blobs/sha256/4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+blobs/sha256/8db78ebb3152ca1b52a8874f9c1ebb4d64f0b80e5aa3a154cb4b871381a35332
+blobs/sha256/a72849ee1b7e47841286ff9397af337c3f7f6410fdcfe8d1fe0445968352822a
+index.json
+manifest.json
+oci-layout
+
+===== KIND NODE PROXY SETTINGS =====
+HTTPS_PROXY=http://127.0.0.1:8097
+no_proxy=fc00:f853:ccd:e793::/64,172.18.0.0/16,pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com,10.96.0.0/16,192.168.0.0/16,cka-control-plane,cka-worker,cka-worker2,.svc,.svc.cluster,.svc.cluster.local
+NO_PROXY=fc00:f853:ccd:e793::/64,172.18.0.0/16,pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com,10.96.0.0/16,192.168.0.0/16,cka-control-plane,cka-worker,cka-worker2,.svc,.svc.cluster,.svc.cluster.local
+https_proxy=http://127.0.0.1:8097
+http_proxy=http://127.0.0.1:8097
+HTTP_PROXY=http://127.0.0.1:8097
+
+===== HOST DISK AND MEMORY =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   13G   16G  45% /
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.0Gi       514Mi        39Mi       1.5Gi       1.7Gi
+Swap:             0B          0B          0B

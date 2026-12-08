@@ -1,0 +1,12 @@
+kubectl:
+Client Version: v1.30.4
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+
+kind:
+kind v0.24.0 go1.22.6 linux/amd64
+
+Helm:
+v3.15.4+gfa9efb0
+
+etcdctl:
+etcdctl version: 3.5.15

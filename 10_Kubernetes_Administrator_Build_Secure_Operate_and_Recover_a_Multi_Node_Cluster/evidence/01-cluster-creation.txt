@@ -1,0 +1,44 @@
+===== PRE-CREATE RESOURCE CHECK =====
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.3Gi       802Mi        13Mi       1.9Gi       2.4Gi
+Swap:             0B          0B          0B
+Docker memory: 4018376704 bytes
+
+===== EXISTING KIND CLUSTERS =====
+No kind clusters found.
+
+===== CREATE KUBERNETES 1.30.4 CLUSTER =====
+Creating cluster "cka" ...
+ • Ensuring node image (kindest/node:v1.30.4) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.30.4) 🖼
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✗ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • WARNING: Timed out waiting for Ready ⚠️
+Set kubectl context to "kind-cka"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-cka
+
+Thanks for using kind! 😊
+
+===== CLUSTER NODES =====
+NAME                STATUS     ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+cka-control-plane   NotReady   control-plane   3m25s   v1.30.4   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker          NotReady   <none>          3m3s    v1.30.4   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker2         NotReady   <none>          3m3s    v1.30.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+
+===== CLUSTER VERSION =====
+Client Version: v1.30.4
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+Server Version: v1.30.4

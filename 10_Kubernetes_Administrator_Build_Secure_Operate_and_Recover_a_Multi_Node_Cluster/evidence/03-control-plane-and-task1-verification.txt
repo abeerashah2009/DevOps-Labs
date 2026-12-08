@@ -1,0 +1,63 @@
+===== DOCKER KIND NODES =====
+NAMES               STATUS
+cka-worker          Up 5 minutes
+cka-control-plane   Up 5 minutes
+cka-worker2         Up 5 minutes
+
+===== STATIC POD MANIFESTS =====
+etcd.yaml
+kube-apiserver.yaml
+kube-controller-manager.yaml
+kube-scheduler.yaml
+
+===== KUBELET CONFIGURATION =====
+cgroupDriver: systemd
+staticPodPath: /etc/kubernetes/manifests
+
+===== KUBELET SERVICE =====
+active
+
+===== CONTROL-PLANE SYSTEM PODS =====
+NAME                                        READY   STATUS    RESTARTS   AGE     IP              NODE                NOMINATED NODE   READINESS GATES
+calico-kube-controllers-65dcc554ff-tmbrj    1/1     Running   0          54s     192.168.1.129   cka-control-plane   <none>           <none>
+calico-node-bz47v                           1/1     Running   0          53s     172.18.0.3      cka-control-plane   <none>           <none>
+coredns-7db6d8ff4d-cstkk                    1/1     Running   0          4m45s   192.168.1.131   cka-control-plane   <none>           <none>
+coredns-7db6d8ff4d-mxwrp                    1/1     Running   0          4m45s   192.168.1.130   cka-control-plane   <none>           <none>
+etcd-cka-control-plane                      1/1     Running   0          5m      172.18.0.3      cka-control-plane   <none>           <none>
+kube-apiserver-cka-control-plane            1/1     Running   0          5m      172.18.0.3      cka-control-plane   <none>           <none>
+kube-controller-manager-cka-control-plane   1/1     Running   0          5m      172.18.0.3      cka-control-plane   <none>           <none>
+kube-proxy-mtqjx                            1/1     Running   0          4m45s   172.18.0.3      cka-control-plane   <none>           <none>
+kube-scheduler-cka-control-plane            1/1     Running   0          5m      172.18.0.3      cka-control-plane   <none>           <none>
+
+===== API SERVER HEALTH =====
+[+]shutdown ok
+readyz check passed
+
+===== CERTIFICATE EXPIRATION =====
+[check-expiration] Reading configuration from the cluster...
+[check-expiration] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
+
+CERTIFICATE                EXPIRES                  RESIDUAL TIME   CERTIFICATE AUTHORITY   EXTERNALLY MANAGED
+admin.conf                 Dec 08, 2027 13:17 UTC   364d            ca                      no      
+apiserver                  Dec 08, 2027 13:17 UTC   364d            ca                      no      
+apiserver-etcd-client      Dec 08, 2027 13:17 UTC   364d            etcd-ca                 no      
+apiserver-kubelet-client   Dec 08, 2027 13:17 UTC   364d            ca                      no      
+
+===== FINAL NODE AND LABEL VERIFICATION =====
+NAME                READY   LABEL
+cka-control-plane   True    true
+cka-worker          True    <none>
+cka-worker2         True    <none>
+
+===== CALICO DAEMONSET =====
+NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+calico-node   3         3         3       3            3           kubernetes.io/os=linux   55s
+
+===== CALICO CONTROLLER =====
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+calico-kube-controllers   1/1     1            1           56s
+
+===== COREDNS STATUS =====
+NAME                       READY   STATUS    RESTARTS   AGE
+coredns-7db6d8ff4d-cstkk   1/1     Running   0          4m47s
+coredns-7db6d8ff4d-mxwrp   1/1     Running   0          4m47s

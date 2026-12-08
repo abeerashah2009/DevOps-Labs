@@ -1,0 +1,103 @@
+===== ADD HELM REPOSITORIES =====
+"ingress-nginx" has been added to your repositories
+"metrics-server" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "metrics-server" chart repository
+...Successfully got an update from the "ingress-nginx" chart repository
+Update Complete. ⎈Happy Helming!⎈
+
+===== INSTALL INGRESS NGINX =====
+Release "ingress-nginx" does not exist. Installing it now.
+NAME: ingress-nginx
+LAST DEPLOYED: Tue Dec  8 13:08:43 2026
+NAMESPACE: ingress-nginx
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+The ingress-nginx controller has been installed.
+Get the application URL by running these commands:
+  export HTTP_NODE_PORT=30080
+  export HTTPS_NODE_PORT=30443
+  export NODE_IP="$(kubectl get nodes --output jsonpath="{.items[0].status.addresses[1].address}")"
+
+  echo "Visit http://${NODE_IP}:${HTTP_NODE_PORT} to access your application via HTTP."
+  echo "Visit https://${NODE_IP}:${HTTPS_NODE_PORT} to access your application via HTTPS."
+
+An example Ingress that makes use of the controller:
+  apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    name: example
+    namespace: foo
+  spec:
+    ingressClassName: nginx
+    rules:
+      - host: www.example.com
+        http:
+          paths:
+            - pathType: Prefix
+              backend:
+                service:
+                  name: exampleService
+                  port:
+                    number: 80
+              path: /
+    # This section is only required if TLS is to be enabled for the Ingress
+    tls:
+      - hosts:
+        - www.example.com
+        secretName: example-tls
+
+If TLS is enabled for the Ingress, a Secret containing the certificate and key must also be provided:
+
+  apiVersion: v1
+  kind: Secret
+  metadata:
+    name: example-tls
+    namespace: foo
+  data:
+    tls.crt: <base64 encoded cert>
+    tls.key: <base64 encoded key>
+  type: kubernetes.io/tls
+
+===== INSTALL METRICS SERVER =====
+Release "metrics-server" does not exist. Installing it now.
+NAME: metrics-server
+LAST DEPLOYED: Tue Dec  8 13:08:44 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+***********************************************************************
+* Metrics Server                                                      *
+***********************************************************************
+  Chart version: 3.14.0
+  App version:   0.9.0
+  Image tag:     registry.k8s.io/metrics-server/metrics-server:v0.9.0
+***********************************************************************
+
+===== HELM RELEASES =====
+NAME          	NAMESPACE    	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+ingress-nginx 	ingress-nginx	1       	2026-12-08 13:08:43.758987593 +0000 UTC	deployed	ingress-nginx-4.15.1 	1.15.1     
+metrics-server	kube-system  	1       	2026-12-08 13:08:44.914826447 +0000 UTC	deployed	metrics-server-3.14.0	0.9.0      
+
+===== POD STATUS =====
+NAMESPACE            NAME                                        READY   STATUS              RESTARTS   AGE   IP              NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx        ingress-nginx-controller-5c4fb9bdb7-xtqnz   0/1     ContainerCreating   0          2s    <none>          cka-worker          <none>           <none>
+kube-system          calico-kube-controllers-c66d44848-5znpx     1/1     Running             0          87s   192.168.245.1   cka-worker2         <none>           <none>
+kube-system          calico-node-b9hr6                           1/1     Running             0          89s   172.18.0.2      cka-worker2         <none>           <none>
+kube-system          calico-node-t4fws                           1/1     Running             0          89s   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          calico-node-t6xpn                           1/1     Running             0          68s   172.18.0.4      cka-worker          <none>           <none>
+kube-system          coredns-7db6d8ff4d-cvnkj                    1/1     Running             0          14m   192.168.1.132   cka-control-plane   <none>           <none>
+kube-system          coredns-7db6d8ff4d-kmcpt                    1/1     Running             0          14m   192.168.1.131   cka-control-plane   <none>           <none>
+kube-system          etcd-cka-control-plane                      1/1     Running             0          14m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-apiserver-cka-control-plane            1/1     Running             0          14m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-controller-manager-cka-control-plane   1/1     Running             0          14m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-proxy-fbwct                            1/1     Running             0          14m   172.18.0.4      cka-worker          <none>           <none>
+kube-system          kube-proxy-ts8qj                            1/1     Running             0          14m   172.18.0.2      cka-worker2         <none>           <none>
+kube-system          kube-proxy-vtwgp                            1/1     Running             0          14m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-scheduler-cka-control-plane            1/1     Running             0          14m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          metrics-server-64b48c458f-6l4hj             0/1     ContainerCreating   0          1s    <none>          cka-worker2         <none>           <none>
+local-path-storage   local-path-provisioner-7d4d9bdcc5-qp4tr     1/1     Running             0          14m   192.168.1.129   cka-control-plane   <none>           <none>

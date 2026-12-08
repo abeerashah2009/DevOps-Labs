@@ -1,0 +1,88 @@
+===== CREATE TESTER =====
+pod/tester created
+pod/tester condition met
+
+===== BASELINE BACKEND TEST =====
+Hello from the shop backend (served by backend-d59f64fb4-7mhjd)
+
+===== DEFAULT DENY INGRESS =====
+networkpolicy.networking.k8s.io/default-deny-ingress created
+
+===== TEST DENIED ACCESS =====
+wget: download timed out
+command terminated with exit code 1
+tester exit=1
+
+===== INGRESS TEST (EXPECT 504) =====
+HTTP 000
+===== APPLY ALLOW-LIST =====
+networkpolicy.networking.k8s.io/allow-ingress-to-frontend created
+networkpolicy.networking.k8s.io/allow-frontend-to-backend created
+
+===== INGRESS API TEST =====
+Hello from the shop backend (served by backend-d59f64fb4-4wjgd)
+
+===== FRONTEND TO BACKEND =====
+Hello from the shop backend (served by backend-d59f64fb4-4wjgd)
+
+===== TESTER MUST BE BLOCKED =====
+wget: download timed out
+command terminated with exit code 1
+tester exit=1
+===== APPLY FRONTEND EGRESS POLICY =====
+networkpolicy.networking.k8s.io/frontend-egress created
+
+===== RESTART FRONTEND =====
+deployment.apps/frontend restarted
+Waiting for deployment "frontend" rollout to finish: 0 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+
+===== FRONTEND PODS =====
+NAME                        READY   STATUS    RESTARTS      AGE
+frontend-6bfcb98646-czx6c   1/1     Running   0             31m
+frontend-6bfcb98646-kmlg4   1/1     Running   0             31m
+frontend-6bfcb98646-zwx7f   1/1     Running   0             31m
+frontend-84478f8f5b-ggfrz   0/1     Running   3 (29s ago)   60s
+
+===== DNS FAILURE LOGS =====
+===== APPLY DNS EGRESS FIX =====
+networkpolicy.networking.k8s.io/frontend-egress configured
+
+===== WAIT FOR FRONTEND ROLLOUT =====
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "frontend" successfully rolled out
+
+===== POD STATUS =====
+NAME                        READY   STATUS        RESTARTS      AGE
+frontend-6bfcb98646-czx6c   1/1     Terminating   0             33m
+frontend-84478f8f5b-7vcsq   1/1     Running       0             3s
+frontend-84478f8f5b-ggfrz   1/1     Running       4 (60s ago)   2m4s
+frontend-84478f8f5b-gzfvx   1/1     Running       0             6s
+
+===== INGRESS API TEST =====
+Hello from the shop backend (served by backend-d59f64fb4-4wjgd)
+
+===== FRONTEND INTERNET EGRESS (EXPECT BLOCKED) =====
+wget: download timed out
+command terminated with exit code 1
+internet exit=1
+
+===== TESTER BACKEND ACCESS (EXPECT BLOCKED) =====
+wget: download timed out
+command terminated with exit code 1
+tester exit=1
+
+===== NETWORK POLICIES =====
+NAME                        POD-SELECTOR   AGE
+allow-frontend-to-backend   app=backend    2m54s
+allow-ingress-to-frontend   app=frontend   2m55s
+default-deny-ingress        <none>         3m34s
+frontend-egress             app=frontend   2m11s

@@ -1,0 +1,54 @@
+===== HOST PROXY SETTINGS =====
+no_proxy=pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com
+https_proxy=http://127.0.0.1:8097
+NO_PROXY=pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com
+HTTPS_PROXY=http://127.0.0.1:8097
+HTTP_PROXY=http://127.0.0.1:8097
+http_proxy=http://127.0.0.1:8097
+
+===== CALICO IMAGES REQUIRED =====
+docker.io/calico/cni:v3.28.2
+docker.io/calico/kube-controllers:v3.28.2
+docker.io/calico/node:v3.28.2
+
+===== PULL CALICO IMAGES ON HOST =====
+Pulling docker.io/calico/cni:v3.28.2
+v3.28.2: Pulling from calico/cni
+4f4fb700ef54: Pulling fs layer
+a72849ee1b7e: Pulling fs layer
+1262c7ec089b: Pulling fs layer
+4f4fb700ef54: Download complete
+1262c7ec089b: Download complete
+1262c7ec089b: Pull complete
+a72849ee1b7e: Download complete
+4f4fb700ef54: Pull complete
+a72849ee1b7e: Pull complete
+Digest: sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3
+Status: Downloaded newer image for calico/cni:v3.28.2
+docker.io/calico/cni:v3.28.2
+Pulling docker.io/calico/kube-controllers:v3.28.2
+v3.28.2: Pulling from calico/kube-controllers
+836644baae93: Pulling fs layer
+1262c7ec089b: Pulling fs layer
+1262c7ec089b: Already exists
+836644baae93: Download complete
+836644baae93: Pull complete
+Digest: sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009
+Status: Downloaded newer image for calico/kube-controllers:v3.28.2
+docker.io/calico/kube-controllers:v3.28.2
+Pulling docker.io/calico/node:v3.28.2
+v3.28.2: Pulling from calico/node
+dfab777f04a8: Pulling fs layer
+dfab777f04a8: Download complete
+dfab777f04a8: Pull complete
+Digest: sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22
+Status: Downloaded newer image for calico/node:v3.28.2
+docker.io/calico/node:v3.28.2
+
+===== LOAD IMAGES INTO KIND CLUSTER =====
+Image: "docker.io/calico/cni:v3.28.2" with ID "sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3" not yet present on node "cka-worker", loading...
+Image: "docker.io/calico/cni:v3.28.2" with ID "sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3" not yet present on node "cka-control-plane", loading...
+Image: "docker.io/calico/cni:v3.28.2" with ID "sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3" not yet present on node "cka-worker2", loading...
+ERROR: failed to load image: command "docker exec --privileged -i cka-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:95c5cf837ebff9db1c39beb15b30fe8932946bdcde4be884c010759765dd0b3a: not found

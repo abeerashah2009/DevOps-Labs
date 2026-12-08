@@ -1,0 +1,68 @@
+===== TASK 2: NAMESPACES =====
+namespace/shop created
+namespace/ops created
+
+===== GENERATE ALICE CERTIFICATE REQUEST =====
+certificatesigningrequest.certificates.k8s.io/alice created
+NAME    AGE   SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+alice   0s    kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Pending
+certificatesigningrequest.certificates.k8s.io/alice approved
+certificatesigningrequest.certificates.k8s.io/alice condition met
+subject=O = shop-devs, CN = alice
+issuer=CN = kubernetes
+
+===== ALICE KUBECONFIG =====
+User "alice" set.
+Context "alice@cka" created.
+Expected before RBAC: Alice cannot list pods
+no
+===== CREATE DEVELOPER ROLE AND GROUP BINDING =====
+role.rbac.authorization.k8s.io/shop-developer created
+rolebinding.rbac.authorization.k8s.io/shop-developer-binding created
+
+===== CREATE NODE VIEWER =====
+serviceaccount/node-viewer created
+clusterrole.rbac.authorization.k8s.io/node-reader created
+clusterrolebinding.rbac.authorization.k8s.io/node-viewer-binding created
+
+===== SERVICE ACCOUNT API TEST =====
+cka-control-plane
+cka-worker
+cka-worker2
+Forbidden
+
+===== RBAC VERIFICATION =====
+create deployments               yes
+list pods                        yes
+get pods/log                     yes
+get secrets                      no
+Warning: resource 'nodes' is not namespace scoped
+
+list nodes as alice              no
+Alice list pods in default:
+no
+===== NODE VIEWER PERMISSION CHECKS =====
+Warning: resource 'nodes' is not namespace scoped
+
+yes
+Warning: resource 'nodes' is not namespace scoped
+
+no
+
+===== EVIDENCE FILE CHECK =====
+-rw-rw-r-- 1 ubuntu docker 1.6K Dec  8 13:25 10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/evidence/04-authentication-rbac.txt
+
+===== TASK 2 FINAL STATUS =====
+NAME    AGE    SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+alice   102s   kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Approved,Issued
+NAME                                            CREATED AT
+role.rbac.authorization.k8s.io/shop-developer   2026-12-08T13:24:53Z
+
+NAME                                                           ROLE                  AGE
+rolebinding.rbac.authorization.k8s.io/shop-developer-binding   Role/shop-developer   57s
+NAME          SECRETS   AGE
+node-viewer   0         57s
+NAME          CREATED AT
+node-reader   2026-12-08T13:24:54Z
+NAME                  ROLE                      AGE
+node-viewer-binding   ClusterRole/node-reader   57s

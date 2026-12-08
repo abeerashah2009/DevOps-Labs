@@ -1,0 +1,18 @@
+Host HTTPS port adjusted from 8443 to 9443 because dcvserver occupies 8443.
+===== NODES BEFORE CNI =====
+NAME                STATUS     ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+cka-control-plane   NotReady   control-plane   2m25s   v1.30.4   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker          NotReady   <none>          2m2s    v1.30.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker2         NotReady   <none>          2m1s    v1.30.4   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+===== COREDNS BEFORE CNI =====
+NAME                       READY   STATUS    RESTARTS   AGE
+coredns-7db6d8ff4d-cstkk   0/1     Pending   0          2m7s
+coredns-7db6d8ff4d-mxwrp   0/1     Pending   0          2m7s
+===== WORKER NETWORK READINESS =====
+  Ready            False   Tue, 08 Dec 2026 13:17:53 +0000   Tue, 08 Dec 2026 13:17:42 +0000   KubeletNotReady              container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+Addresses:
+===== DOCKER KIND NODES =====
+NAMES               STATUS
+cka-worker          Up 2 minutes
+cka-control-plane   Up 2 minutes
+cka-worker2         Up 2 minutes

@@ -1,0 +1,7 @@
+
+# Local private key - never commit
+/10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/certs/alice.key
+
+# Local etcd utility binaries - do not commit
+/10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/bin/etcdctl
+/10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/bin/etcdutl

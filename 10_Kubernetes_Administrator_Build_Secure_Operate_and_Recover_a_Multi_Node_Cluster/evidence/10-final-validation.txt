@@ -1,0 +1,107 @@
+===== 1. CLUSTER NODES =====
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+cka-control-plane   Ready    control-plane   84m   v1.30.4   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker          Ready    <none>          83m   v1.30.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker2         Ready    <none>          83m   v1.30.4   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+
+===== 2. ALL PODS =====
+NAMESPACE            NAME                                        READY   STATUS      RESTARTS      AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx        ingress-nginx-admission-create-229bn        0/1     Completed   0             47m     <none>           cka-worker          <none>           <none>
+ingress-nginx        ingress-nginx-admission-patch-t5fns         0/1     Completed   0             47m     <none>           cka-worker          <none>           <none>
+ingress-nginx        ingress-nginx-controller-7d6b5f9c6b-79gcp   1/1     Running     0             39m     192.168.1.134    cka-control-plane   <none>           <none>
+kube-system          calico-kube-controllers-65dcc554ff-tmbrj    1/1     Running     0             80m     192.168.1.129    cka-control-plane   <none>           <none>
+kube-system          calico-node-5n8dc                           1/1     Running     0             80m     172.18.0.2       cka-worker          <none>           <none>
+kube-system          calico-node-bz47v                           1/1     Running     0             80m     172.18.0.3       cka-control-plane   <none>           <none>
+kube-system          calico-node-vckjn                           1/1     Running     0             80m     172.18.0.4       cka-worker2         <none>           <none>
+kube-system          coredns-7db6d8ff4d-cstkk                    1/1     Running     0             84m     192.168.1.131    cka-control-plane   <none>           <none>
+kube-system          coredns-7db6d8ff4d-mxwrp                    1/1     Running     0             84m     192.168.1.130    cka-control-plane   <none>           <none>
+kube-system          etcd-cka-control-plane                      1/1     Running     0             102s    172.18.0.3       cka-control-plane   <none>           <none>
+kube-system          kube-apiserver-cka-control-plane            1/1     Running     1 (19m ago)   84m     172.18.0.3       cka-control-plane   <none>           <none>
+kube-system          kube-controller-manager-cka-control-plane   1/1     Running     1 (20m ago)   84m     172.18.0.3       cka-control-plane   <none>           <none>
+kube-system          kube-proxy-cg525                            1/1     Running     0             83m     172.18.0.2       cka-worker          <none>           <none>
+kube-system          kube-proxy-df87k                            1/1     Running     0             83m     172.18.0.4       cka-worker2         <none>           <none>
+kube-system          kube-proxy-mtqjx                            1/1     Running     0             84m     172.18.0.3       cka-control-plane   <none>           <none>
+kube-system          kube-scheduler-cka-control-plane            1/1     Running     0             5m54s   172.18.0.3       cka-control-plane   <none>           <none>
+kube-system          metrics-server-5cfd8b5db4-zt9p9             1/1     Running     0             27m     192.168.220.25   cka-worker          <none>           <none>
+local-path-storage   local-path-provisioner-7d4d9bdcc5-d2w5x     1/1     Running     0             84m     192.168.1.132    cka-control-plane   <none>           <none>
+shop                 backend-7c65cc4466-2b8z9                    1/1     Running     0             9m15s   192.168.245.16   cka-worker2         <none>           <none>
+shop                 backend-7c65cc4466-xvjxm                    1/1     Running     0             9m12s   192.168.220.26   cka-worker          <none>           <none>
+shop                 frontend-7dcbc646c5-j4j77                   1/1     Running     0             9m14s   192.168.245.17   cka-worker2         <none>           <none>
+shop                 frontend-7dcbc646c5-nz822                   1/1     Running     0             9m11s   192.168.220.27   cka-worker          <none>           <none>
+shop                 frontend-7dcbc646c5-qnskm                   1/1     Running     0             9m8s    192.168.245.18   cka-worker2         <none>           <none>
+shop                 invoice-6784b788b8-fcwlj                    1/1     Running     0             7m39s   192.168.245.19   cka-worker2         <none>           <none>
+shop                 ledger-0                                    1/1     Running     0             26m     192.168.245.15   cka-worker2         <none>           <none>
+shop                 ledger-1                                    1/1     Running     0             29m     192.168.220.21   cka-worker          <none>           <none>
+shop                 orders-writer-7dfc64fc8f-6bcj8              1/1     Running     0             28m     192.168.220.22   cka-worker          <none>           <none>
+shop                 tester                                      1/1     Running     0             37m     192.168.220.16   cka-worker          <none>           <none>
+
+===== 3. SHOP DEPLOYMENTS AND REPLICAS =====
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                      SELECTOR
+backend         2/2     2            2           74m     echo         hashicorp/http-echo:0.2.3   app=backend
+frontend        3/3     3            3           66m     nginx        nginx:1.27.1-alpine         app=frontend
+invoice         1/1     1            1           7m39s   invoice      nginx:1.27-alpine           app=invoice
+orders-writer   1/1     1            1           30m     writer       busybox:1.36                app=orders-writer
+
+===== 4. SHOP SERVICES AND ENDPOINTS =====
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+backend    ClusterIP   10.96.17.89     <none>        5678/TCP   74m
+frontend   ClusterIP   10.96.146.193   <none>        80/TCP     57m
+ledger     ClusterIP   None            <none>        8080/TCP   29m
+NAME       ENDPOINTS                                               AGE
+backend    192.168.220.26:5678,192.168.245.16:5678                 74m
+frontend   192.168.220.27:80,192.168.245.17:80,192.168.245.18:80   57m
+ledger     192.168.220.21:8080,192.168.245.15:8080                 29m
+
+===== 5. JOBS AND POD DISRUPTION BUDGETS =====
+NAME             STATUS     COMPLETIONS   DURATION   AGE
+nightly-report   Complete   1/1           9s         64m
+NAME           MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+frontend-pdb   2               N/A               1                     27m
+
+===== 6. STORAGE =====
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+orders-pv                                  1Gi        RWO            Retain           Bound    shop/orders-pvc      local-manual   <unset>                          32m
+pvc-87e8d072-b8d4-47a0-a753-acfb679bec9e   100Mi      RWO            Delete           Bound    shop/data-ledger-1   standard       <unset>                          29m
+pvc-a530e24f-2cbb-4a53-b3da-ea1337ecfd05   100Mi      RWO            Delete           Bound    shop/data-ledger-0   standard       <unset>                          29m
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-a530e24f-2cbb-4a53-b3da-ea1337ecfd05   100Mi      RWO            standard       <unset>                 29m
+data-ledger-1   Bound    pvc-87e8d072-b8d4-47a0-a753-acfb679bec9e   100Mi      RWO            standard       <unset>                 29m
+orders-pvc      Bound    orders-pv                                  1Gi        RWO            local-manual   <unset>                 30m
+NAME                 PROVISIONER                    RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-manual         kubernetes.io/no-provisioner   Delete          WaitForFirstConsumer   false                  32m
+standard (default)   rancher.io/local-path          Delete          WaitForFirstConsumer   false                  84m
+
+===== 7. NETWORK POLICIES =====
+NAMESPACE   NAME                        POD-SELECTOR   AGE
+shop        allow-frontend-to-backend   app=backend    36m
+shop        allow-ingress-to-frontend   app=frontend   36m
+shop        default-deny-ingress        <none>         37m
+shop        frontend-egress             app=frontend   35m
+
+===== 8. INGRESS =====
+NAMESPACE   NAME   CLASS   HOSTS        ADDRESS     PORTS   AGE
+shop        shop   nginx   shop.local   localhost   80      38m
+
+===== 9. METRICS SERVER =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           63m
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+cka-control-plane   164m         8%       864Mi           22%         
+cka-worker          64m          3%       364Mi           9%          
+cka-worker2         61m          3%       334Mi           8%          
+
+===== 10. HELM RELEASES =====
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+metrics-server	kube-system	1       	2026-12-08 13:38:13.525493776 +0000 UTC	deployed	metrics-server-3.12.1	0.7.1      
+
+===== 11. RBAC CONTEXTS =====
+CURRENT   NAME        CLUSTER    AUTHINFO   NAMESPACE
+          alice@cka   kind-cka   alice      shop
+*         kind-cka    kind-cka   kind-cka   
+
+===== 12. ETCD HEALTH =====
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 11.793924ms
+
+===== 13. SHOP INGRESS HTTP TEST =====
+HTTP 200
+Shop frontend OK - pod frontend-7dcbc646c5-nz822

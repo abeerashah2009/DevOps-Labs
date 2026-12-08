@@ -1,0 +1,97 @@
+===== STORAGE CLASSES =====
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  52m
+
+===== CREATE LOCAL DIRECTORY ON WORKER =====
+
+===== CREATE STATIC PV =====
+storageclass.storage.k8s.io/local-manual created
+persistentvolume/orders-pv created
+NAME        CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+orders-pv   1Gi        RWO            Retain           Available           local-manual   <unset>                          0s
+===== PVC SYNTAX CHECK =====
+syntax OK
+
+===== APPLY PVC FIRST =====
+persistentvolumeclaim/orders-pvc created
+NAME         STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+orders-pvc   Pending                                      local-manual   <unset>                 0s
+  Normal  WaitForFirstConsumer  0s    persistentvolume-controller  waiting for first consumer to be created before binding
+
+===== APPLY WRITER DEPLOYMENT =====
+persistentvolumeclaim/orders-pvc unchanged
+deployment.apps/orders-writer created
+Waiting for deployment "orders-writer" rollout to finish: 0 of 1 updated replicas are available...
+deployment "orders-writer" successfully rolled out
+
+===== PVC AND POD =====
+NAME         STATUS   VOLUME      CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+orders-pvc   Bound    orders-pv   1Gi        RWO            local-manual   <unset>                 4s
+NAME                             READY   STATUS    RESTARTS   AGE   IP               NODE         NOMINATED NODE   READINESS GATES
+orders-writer-7dfc64fc8f-5z5xw   1/1     Running   0          3s    192.168.220.19   cka-worker   <none>           <none>
+===== APPLY STATEFULSET =====
+service/ledger created
+statefulset.apps/ledger created
+
+===== WAIT FOR STATEFULSET =====
+Waiting for 2 pods to be ready...
+Waiting for 2 pods to be ready...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 2 new pods have been updated...
+
+===== PVC STATUS =====
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-a530e24f-2cbb-4a53-b3da-ea1337ecfd05   100Mi      RWO            standard       <unset>                 15s
+data-ledger-1   Bound    pvc-87e8d072-b8d4-47a0-a753-acfb679bec9e   100Mi      RWO            standard       <unset>                 8s
+orders-pvc      Bound    orders-pv                                  1Gi        RWO            local-manual   <unset>                 73s
+
+===== LEDGER PVs =====
+pvc-87e8d072-b8d4-47a0-a753-acfb679bec9e   100Mi      RWO            Delete           Bound    shop/data-ledger-1   standard       <unset>                          2s
+pvc-a530e24f-2cbb-4a53-b3da-ea1337ecfd05   100Mi      RWO            Delete           Bound    shop/data-ledger-0   standard       <unset>                          11s
+
+===== STATEFULSET AND PODS =====
+NAME     READY   AGE
+ledger   2/2     15s
+NAME       READY   STATUS    RESTARTS   AGE   IP               NODE          NOMINATED NODE   READINESS GATES
+ledger-0   1/1     Running   0          15s   192.168.245.13   cka-worker2   <none>           <none>
+ledger-1   1/1     Running   0          8s    192.168.220.21   cka-worker    <none>           <none>
+===== LEDGER DATA BEFORE DELETION =====
+ledger-0 booted at Tue Dec  8 14:11:45 UTC 2026
+
+===== DELETE LEDGER POD =====
+pod "ledger-0" deleted from shop namespace
+pod/ledger-0 condition met
+
+===== LEDGER DATA AFTER RECREATION =====
+ledger-0 booted at Tue Dec  8 14:11:45 UTC 2026
+ledger-0 booted at Tue Dec  8 14:12:56 UTC 2026
+
+===== DELETE ORDERS WRITER POD =====
+pod "orders-writer-7dfc64fc8f-5z5xw" deleted from shop namespace
+deployment "orders-writer" successfully rolled out
+
+===== STATIC NODE DATA =====
+order 1796739184 from orders-writer-7dfc64fc8f-5z5xw
+order 1796739189 from orders-writer-7dfc64fc8f-6bcj8
+order 1796739194 from orders-writer-7dfc64fc8f-5z5xw
+order 1796739199 from orders-writer-7dfc64fc8f-6bcj8
+order 1796739204 from orders-writer-7dfc64fc8f-5z5xw
+
+===== LEDGER DNS =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	ledger-1.ledger.shop.svc.cluster.local
+Address: 192.168.220.21
+
+
+
+===== FINAL STORAGE VERIFICATION =====
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-a530e24f-2cbb-4a53-b3da-ea1337ecfd05   100Mi      RWO            standard       <unset>                 110s
+data-ledger-1   Bound    pvc-87e8d072-b8d4-47a0-a753-acfb679bec9e   100Mi      RWO            standard       <unset>                 103s
+orders-pvc      Bound    orders-pv                                  1Gi        RWO            local-manual   <unset>                 2m48s
+NAME     READY   AGE
+ledger   2/2     110s
+orders.log present on node

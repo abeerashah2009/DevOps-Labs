@@ -1,0 +1,77 @@
+===== DIRECT CONTAINERD IMAGE IMPORT =====
+
+IMAGE: docker.io/calico/cni:v3.28.2
+Importing into cka-control-plane
+unpacking docker.io/calico/cni:v3.28.2 (sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3)...done
+Importing into cka-worker
+unpacking docker.io/calico/cni:v3.28.2 (sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3)...done
+Importing into cka-worker2
+unpacking docker.io/calico/cni:v3.28.2 (sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3)...done
+
+IMAGE: docker.io/calico/node:v3.28.2
+Importing into cka-control-plane
+unpacking docker.io/calico/node:v3.28.2 (sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22)...done
+Importing into cka-worker
+unpacking docker.io/calico/node:v3.28.2 (sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22)...done
+Importing into cka-worker2
+unpacking docker.io/calico/node:v3.28.2 (sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22)...done
+
+IMAGE: docker.io/calico/kube-controllers:v3.28.2
+Importing into cka-control-plane
+unpacking docker.io/calico/kube-controllers:v3.28.2 (sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009)...done
+Importing into cka-worker
+unpacking docker.io/calico/kube-controllers:v3.28.2 (sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009)...done
+Importing into cka-worker2
+unpacking docker.io/calico/kube-controllers:v3.28.2 (sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009)...done
+
+===== VERIFY CALICO IMAGES ON ALL NODES =====
+----- cka-control-plane -----
+docker.io/calico/cni                            v3.28.2              8db78ebb3152c       94.7MB
+docker.io/calico/kube-controllers               v3.28.2              b5eafd94250cf       34.9MB
+docker.io/calico/node                           v3.28.2              f3bc59d46b56d       120MB
+----- cka-worker -----
+docker.io/calico/cni                            v3.28.2              8db78ebb3152c       94.7MB
+docker.io/calico/kube-controllers               v3.28.2              b5eafd94250cf       34.9MB
+docker.io/calico/node                           v3.28.2              f3bc59d46b56d       120MB
+----- cka-worker2 -----
+docker.io/calico/cni                            v3.28.2              8db78ebb3152c       94.7MB
+docker.io/calico/kube-controllers               v3.28.2              b5eafd94250cf       34.9MB
+docker.io/calico/node                           v3.28.2              f3bc59d46b56d       120MB
+
+===== RESTART CALICO =====
+daemonset.apps/calico-node restarted
+deployment.apps/calico-kube-controllers restarted
+
+===== WAIT FOR CALICO =====
+Waiting for daemon set "calico-node" rollout to finish: 2 out of 3 new pods have been updated...
+Waiting for daemon set "calico-node" rollout to finish: 2 out of 3 new pods have been updated...
+Waiting for daemon set "calico-node" rollout to finish: 2 out of 3 new pods have been updated...
+Waiting for daemon set "calico-node" rollout to finish: 2 of 3 updated pods are available...
+daemon set "calico-node" successfully rolled out
+
+===== WAIT FOR ALL NODES =====
+node/cka-control-plane condition met
+node/cka-worker condition met
+node/cka-worker2 condition met
+
+===== FINAL NODE STATUS =====
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+cka-control-plane   Ready    control-plane   13m   v1.30.4   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker          Ready    <none>          13m   v1.30.4   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker2         Ready    <none>          13m   v1.30.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+
+===== CALICO POD STATUS =====
+NAME                                        READY   STATUS    RESTARTS   AGE   IP              NODE                NOMINATED NODE   READINESS GATES
+calico-kube-controllers-c66d44848-5znpx     1/1     Running   0          40s   192.168.245.1   cka-worker2         <none>           <none>
+calico-node-b9hr6                           1/1     Running   0          42s   172.18.0.2      cka-worker2         <none>           <none>
+calico-node-t4fws                           1/1     Running   0          42s   172.18.0.3      cka-control-plane   <none>           <none>
+calico-node-t6xpn                           1/1     Running   0          21s   172.18.0.4      cka-worker          <none>           <none>
+coredns-7db6d8ff4d-cvnkj                    1/1     Running   0          13m   192.168.1.132   cka-control-plane   <none>           <none>
+coredns-7db6d8ff4d-kmcpt                    1/1     Running   0          13m   192.168.1.131   cka-control-plane   <none>           <none>
+etcd-cka-control-plane                      1/1     Running   0          13m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-apiserver-cka-control-plane            1/1     Running   0          13m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-controller-manager-cka-control-plane   1/1     Running   0          13m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-proxy-fbwct                            1/1     Running   0          13m   172.18.0.4      cka-worker          <none>           <none>
+kube-proxy-ts8qj                            1/1     Running   0          13m   172.18.0.2      cka-worker2         <none>           <none>
+kube-proxy-vtwgp                            1/1     Running   0          13m   172.18.0.3      cka-control-plane   <none>           <none>
+kube-scheduler-cka-control-plane            1/1     Running   0          13m   172.18.0.3      cka-control-plane   <none>           <none>

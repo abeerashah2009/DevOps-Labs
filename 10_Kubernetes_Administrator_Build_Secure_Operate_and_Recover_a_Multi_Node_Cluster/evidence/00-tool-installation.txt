@@ -1,0 +1,21 @@
+Client Version: v1.36.2
+Kustomize Version: v5.8.1
+kind v0.24.0 go1.22.6 linux/amd64
+v3.15.4+gfa9efb0
+etcdctl version: 3.5.15
+etcdutl version: 3.5.15
+
+===== RESOURCE STATUS =====
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.3Gi       798Mi        10Mi       1.9Gi       2.4Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  8.1G   20G  29% /
+
+===== DOCKER STATUS =====
+Docker Server: 29.9.0
+
+===== INOTIFY =====
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 512

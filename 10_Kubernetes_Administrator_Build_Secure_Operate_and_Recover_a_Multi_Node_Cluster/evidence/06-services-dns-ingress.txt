@@ -1,0 +1,1142 @@
+service/frontend created
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+frontend   ClusterIP   10.96.146.193   <none>        80/TCP    1s
+NAME             ADDRESSTYPE   PORTS   ENDPOINTS                                   AGE
+frontend-g75nq   IPv4          80      192.168.245.4,192.168.220.5,192.168.245.5   1s
+===== COREDNS BACKEND LOOKUP =====
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	backend.shop.svc.cluster.local
+Address: 10.96.17.89
+
+pod "dnstest" deleted from shop namespace
+
+===== FRONTEND TO BACKEND =====
+pod "curltest" deleted from shop namespace
+error: timed out waiting for the condition
+
+===== COREDNS CONFIG =====
+    kubernetes cluster.local in-addr.arpa ip6.arpa {
+
+===== NODEPORT TEST =====
+service/frontend-np exposed
+Node IP: 172.18.0.2
+Shop frontend OK - pod frontend-6bfcb98646-kmlg4
+service "frontend-np" deleted from shop namespace
+===== FRONTEND TO BACKEND VIA BUSYBOX =====
+Hello from the shop backend (served by backend-d59f64fb4-7mhjd)
+pod "backendtest" deleted from shop namespace
+
+===== CHECK INGRESS CONTROLLER IMAGE AVAILABILITY =====
+--- cka-control-plane ---
+--- cka-worker ---
+--- cka-worker2 ---
+===== APPLY INGRESS-NGINX KIND MANIFEST =====
+namespace/ingress-nginx created
+serviceaccount/ingress-nginx created
+serviceaccount/ingress-nginx-admission created
+role.rbac.authorization.k8s.io/ingress-nginx created
+role.rbac.authorization.k8s.io/ingress-nginx-admission created
+clusterrole.rbac.authorization.k8s.io/ingress-nginx created
+clusterrole.rbac.authorization.k8s.io/ingress-nginx-admission created
+rolebinding.rbac.authorization.k8s.io/ingress-nginx created
+rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx created
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
+configmap/ingress-nginx-controller created
+service/ingress-nginx-controller created
+service/ingress-nginx-controller-admission created
+deployment.apps/ingress-nginx-controller created
+job.batch/ingress-nginx-admission-create created
+job.batch/ingress-nginx-admission-patch created
+ingressclass.networking.k8s.io/nginx created
+validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admission created
+
+===== CONTROLLER POD STATUS =====
+NAME                                        READY   STATUS              RESTARTS   AGE   IP       NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-2h7w5        0/1     ContainerCreating   0          1s    <none>   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-vd5xh         0/1     ContainerCreating   0          0s    <none>   cka-worker          <none>           <none>
+ingress-nginx-controller-869bb85dd9-cx9kd   0/1     ContainerCreating   0          1s    <none>   cka-control-plane   <none>           <none>
+
+===== CONTROL PLANE LABELS =====
+NAME                STATUS   ROLES           AGE   VERSION   LABELS
+cka-control-plane   Ready    control-plane   30m   v1.30.4   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,ingress-ready=true,kubernetes.io/arch=amd64,kubernetes.io/hostname=cka-control-plane,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node.kubernetes.io/exclude-from-external-load-balancers=
+
+===== CONTROLLER IMAGE AND EVENTS =====
+    State:          Waiting
+      Reason:       ContainerCreating
+    Ready:          False
+    Restart Count:  0
+    Requests:
+      cpu:      100m
+      memory:   90Mi
+    Liveness:   http-get http://:10254/healthz delay=10s timeout=1s period=10s #success=1 #failure=5
+    Readiness:  http-get http://:10254/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      POD_NAME:       ingress-nginx-controller-869bb85dd9-cx9kd (v1:metadata.name)
+      POD_NAMESPACE:  ingress-nginx (v1:metadata.namespace)
+      LD_PRELOAD:     /usr/local/lib/libmimalloc.so
+    Mounts:
+      /usr/local/certificates/ from webhook-cert (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-zdtbd (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  webhook-cert:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  ingress-nginx-admission
+    Optional:    false
+  kube-api-access-zdtbd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              ingress-ready=true
+                             kubernetes.io/os=linux
+Tolerations:                 node-role.kubernetes.io/control-plane:NoSchedule
+                             node-role.kubernetes.io/master:NoSchedule
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  0s    default-scheduler  Successfully assigned ingress-nginx/ingress-nginx-controller-869bb85dd9-cx9kd to cka-control-plane
+
+===== KIND PORT MAPPINGS =====
+80/tcp -> 0.0.0.0:8080
+443/tcp -> 0.0.0.0:9443
+6443/tcp -> 127.0.0.1:40043
+===== REQUIRED IMAGES =====
+registry.k8s.io/ingress-nginx/controller:v1.11.3@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7
+ingress-nginx-admission-create : registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f
+ingress-nginx-admission-patch : registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f
+
+===== POD EVENTS =====
+LAST SEEN   TYPE      REASON              OBJECT                                           MESSAGE
+33s         Normal    ScalingReplicaSet   deployment/ingress-nginx-controller              Scaled up replica set ingress-nginx-controller-869bb85dd9 to 1
+32s         Normal    Scheduled           pod/ingress-nginx-admission-patch-vd5xh          Successfully assigned ingress-nginx/ingress-nginx-admission-patch-vd5xh to cka-worker
+32s         Normal    SuccessfulCreate    job/ingress-nginx-admission-patch                Created pod: ingress-nginx-admission-patch-vd5xh
+32s         Normal    SuccessfulCreate    replicaset/ingress-nginx-controller-869bb85dd9   Created pod: ingress-nginx-controller-869bb85dd9-cx9kd
+32s         Normal    Scheduled           pod/ingress-nginx-controller-869bb85dd9-cx9kd    Successfully assigned ingress-nginx/ingress-nginx-controller-869bb85dd9-cx9kd to cka-control-plane
+32s         Normal    Scheduled           pod/ingress-nginx-admission-create-2h7w5         Successfully assigned ingress-nginx/ingress-nginx-admission-create-2h7w5 to cka-worker
+32s         Normal    SuccessfulCreate    job/ingress-nginx-admission-create               Created pod: ingress-nginx-admission-create-2h7w5
+18s         Warning   Failed              pod/ingress-nginx-admission-patch-vd5xh          Failed to pull image "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": failed to pull and unpack image "registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": failed to resolve reference "registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": failed to do request: Head "https://registry.k8s.io/v2/ingress-nginx/kube-webhook-certgen/manifests/sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+18s         Normal    Pulling             pod/ingress-nginx-admission-patch-vd5xh          Pulling image "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f"
+18s         Warning   Failed              pod/ingress-nginx-admission-patch-vd5xh          Error: ErrImagePull
+16s         Warning   Failed              pod/ingress-nginx-admission-create-2h7w5         Error: ErrImagePull
+16s         Warning   Failed              pod/ingress-nginx-admission-create-2h7w5         Failed to pull image "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": failed to pull and unpack image "registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": failed to resolve reference "registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": failed to do request: Head "https://registry.k8s.io/v2/ingress-nginx/kube-webhook-certgen/manifests/sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+16s         Warning   FailedMount         pod/ingress-nginx-controller-869bb85dd9-cx9kd    MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+16s         Normal    Pulling             pod/ingress-nginx-admission-create-2h7w5         Pulling image "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f"
+4s          Normal    BackOff             pod/ingress-nginx-admission-create-2h7w5         Back-off pulling image "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f"
+4s          Warning   Failed              pod/ingress-nginx-admission-patch-vd5xh          Error: ImagePullBackOff
+4s          Normal    BackOff             pod/ingress-nginx-admission-patch-vd5xh          Back-off pulling image "registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f"
+4s          Warning   Failed              pod/ingress-nginx-admission-create-2h7w5         Error: ImagePullBackOff
+
+===== CURRENT POD STATUS =====
+NAME                                        READY   STATUS              RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-2h7w5        0/1     ErrImagePull        0          33s   192.168.220.10   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-vd5xh         0/1     ErrImagePull        0          32s   192.168.220.11   cka-worker          <none>           <none>
+ingress-nginx-controller-869bb85dd9-cx9kd   0/1     ContainerCreating   0          33s   <none>           cka-control-plane   <none>           <none>
+===== PULL CONTROLLER IMAGE =====
+registry.k8s.io/ingress-nginx/controller:v1.11.3: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                    total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7: downloading    |[32m[0m--------------------------------------|    0.0 B/2.3 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: downloading    |[32m[0m--------------------------------------|    0.0 B/3.1 KiB 
+elapsed: 0.3 s                                                                    total:  2.3 Ki (7.7 KiB/s)                                       
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 10.1 KiB/10.1 KiB 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    downloading    |[32m[0m--------------------------------------|    0.0 B/215.0 B  
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    downloading    |[32m[0m--------------------------------------|    0.0 B/171.0 KiB 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m[0m--------------------------------------|    0.0 B/33.3 MiB  
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    downloading    |[32m[0m--------------------------------------|    0.0 B/58.6 KiB  
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    downloading    |[32m[0m--------------------------------------|    0.0 B/4.7 MiB   
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    downloading    |[32m[0m--------------------------------------|    0.0 B/192.0 B   
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m[0m--------------------------------------|    0.0 B/20.0 MiB 
+elapsed: 0.4 s                                                                    total:  15.5 K (38.0 KiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+[0m-------------------------------------|  1.0 MiB/33.3 MiB  
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 58.6 KiB/58.6 KiB  
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    downloading    |[32m[0m--------------------------------------|    0.0 B/4.7 MiB   
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  192.0 B/192.0 B   
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.0 MiB   
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    downloading    |[32m[0m--------------------------------------|    0.0 B/840.8 KiB 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.0 MiB  
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m[0m--------------------------------------|    0.0 B/19.0 MiB  
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.4 MiB   
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    downloading    |[32m[0m--------------------------------------|    0.0 B/369.0 B  
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m+++[0m-----------------------------------|  2.0 MiB/20.0 MiB 
+elapsed: 0.5 s                                                                    total:  3.2 Mi (5.9 MiB/s)                                       
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m++[0m------------------------------------|  2.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    downloading    |[32m++++++++[0m------------------------------|  1.0 MiB/4.7 MiB 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    downloading    |[32m++++++++++++[0m--------------------------|  1.0 MiB/3.0 MiB 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m[0m--------------------------------------|    0.0 B/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.4 MiB  
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m+++++[0m---------------------------------|  3.0 MiB/20.0 MiB 
+elapsed: 0.6 s                                                                    total:  8.1 Mi (13.0 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m++++[0m----------------------------------|  4.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    downloading    |[32m++++++++++++++++[0m----------------------|  2.0 MiB/4.7 MiB 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  3.0 MiB/3.0 MiB 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m+++++[0m---------------------------------|  2.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++[0m------------------------------------|  1.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    downloading    |[32m+++++++++++++++++++++++++++[0m-----------|  1.0 MiB/1.4 MiB  
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m+++++++++[0m-----------------------------|  5.0 MiB/20.0 MiB 
+elapsed: 0.7 s                                                                    total:  19.0 M (26.5 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++[0m---------------------------------|  5.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    downloading    |[32m++++++++++++++++++++++++++++++++[0m------|  4.0 MiB/4.7 MiB 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m++++++++[0m------------------------------|  3.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++[0m--------------------------------|  3.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m+++++++++++[0m---------------------------|  6.0 MiB/20.0 MiB 
+elapsed: 0.9 s                                                                    total:  26.4 M (31.0 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++++[0m-------------------------------|  7.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m+++++++++++++[0m-------------------------|  5.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++[0m----------------------------|  5.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m+++++++++++++++[0m-----------------------|  8.0 MiB/20.0 MiB 
+elapsed: 0.9 s                                                                    total:  35.2 M (37.9 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++++++[0m-----------------------------|  8.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m++++++++++++++++[0m----------------------|  6.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++++++++[0m----------------------|  8.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m++++++++++++++++++[0m--------------------| 10.0 MiB/20.0 MiB 
+elapsed: 1.0 s                                                                    total:  42.2 M (41.5 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++++++++[0m---------------------------| 10.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m+++++++++++++++++++++[0m-----------------|  8.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++++++++++++[0m------------------| 10.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m++++++++++++++++++++++[0m----------------| 12.0 MiB/20.0 MiB 
+elapsed: 1.1 s                                                                    total:  50.2 M (44.8 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m++++++++++++[0m--------------------------| 11.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m++++++++++++++++++++++++[0m--------------|  9.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++++++++++++++[0m----------------| 11.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m++++++++++++++++++++++++++[0m------------| 14.0 MiB/20.0 MiB 
+elapsed: 1.2 s                                                                    total:  55.2 M (45.7 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++++++++++++[0m-----------------------| 14.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m++++++++++++++++++++++++++++++++[0m------| 12.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++++++++++++++++++[0m------------| 13.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m++++++++++++++++++++++++++++++[0m--------| 16.0 MiB/20.0 MiB 
+elapsed: 1.3 s                                                                    total:  65.2 M (50.0 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m++++++++++++++++++[0m--------------------| 16.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 14.0 MiB/14.0 MiB 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++++++++++++++++++++++++[0m------| 16.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    downloading    |[32m++++++++++++++++++++++++++++++++++++[0m--| 19.0 MiB/20.0 MiB 
+elapsed: 1.4 s                                                                    total:  75.1 M (53.0 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++++++++++++++++++++[0m---------------| 21.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 19.0 MiB/19.0 MiB 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.5 s                                                                    total:  84.1 M (55.5 MiB/s)                                      
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    downloading    |[32m+++++++++++++++++++++++++++++++++[0m-----| 29.0 MiB/33.3 MiB 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.6 s                                                                    total:  92.1 M (57.5 MiB/s)                                      
+time="2026-12-08T13:48:35Z" level=error msg="active check failed" error="context canceled"
+registry.k8s.io/ingress-nginx/controller:v1.11.3:                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:62b61c42ec8dd877b85c0aa24c4744ce44d274bc16cc5d2364edfe67964ba55b: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ee44bc2368033ba6147d84fb376356de1e40e4778c20dd8b4817bd1636121ddf:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:82a668c284daa6b778ecbe7c0971864ea84d43eff646be714731452aea727cf6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:43c4264eed91be63b206e17d93e75256a6097070ce643c5e8f0379998b44f170:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:196f4b856d59e614b6a309b585698448564132ea78410a00f6a80a2747805f64:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5070b1918f8e4ff4136b27b10fcdc9457e7b9de6e591603caa129d3b1b3a3112:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:2241f3d77dfe41533c1f0b970f7e0822e565338b3eb597483c43bcb31728d15f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:3adb5d6ffffa079eb1be3bbefb4ce9198b9ec18d78bc1b23c52fdd958060046a:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bee247c00bff6e7d9746cc22123d8940cc4b9f03c8db18f7929942f8f40aa252:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:59d067fab788361768790df38e57e9d4817dd54f55384210c7e973381ddd4bb0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:77b70db29aeee52291ce1f41bfc59a579f947ad664e48401c61ea955055506bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1fadc9c48afa795fc969083eee9df00bccf7eea33b1415bbb17e78762ac48d96:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e39a383da384e14fb25232689142a103dc41caf1626c682f26af590cc853b05b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d10fa5065d2ed31f469164405b7ecb518a04fcd3d7bd79df3705a5299a16fc12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e05b61fcb16639efaef6b8a7f5696a0553f1f7f8baff3c9803200b0e2102fd43:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:024e3a95c09339d7d003f8e2cf90f66504deb0477413c6bc7e02472aa8296280:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.8 s                                                                    total:  92.1 M (51.1 MiB/s)                                      
+unpacking linux/amd64 sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7...
+done: 3.858230186s	
+
+===== PULL WEBHOOK IMAGE =====
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                                                 total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    downloading    |[32m[0m--------------------------------------|    0.0 B/67.0 B 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.3 s                                                                    total:  2.5 Ki (7.4 KiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m[0m--------------------------------------|    0.0 B/24.2 MiB  
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   downloading    |[32m[0m--------------------------------------|    0.0 B/2.8 KiB   
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    downloading    |[32m[0m--------------------------------------|    0.0 B/101.8 KiB 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|   67.0 B/67.0 B 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    downloading    |[32m[0m--------------------------------------|    0.0 B/93.0 B 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    downloading    |[32m[0m--------------------------------------|    0.0 B/321.0 B   
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 127.4 Ki/127.4 KiB 
+elapsed: 0.4 s                                                                    total:  130.0  (322.8 KiB/s)                                     
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m[0m--------------------------------------|    0.0 B/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 101.8 Ki/101.8 KiB 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 13.0 KiB/13.0 KiB  
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    downloading    |[32m[0m--------------------------------------|    0.0 B/524.3 KiB 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  248.0  (409.5 KiB/s)                                     
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m[0m--------------------------------------|    0.0 B/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    downloading    |[32m[0m--------------------------------------|    0.0 B/524.3 KiB 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  248.0  (373.7 KiB/s)                                     
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m+[0m-------------------------------------|  1.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  1.8 Mi (2.5 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m++++[0m----------------------------------|  3.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  3.8 Mi (4.6 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m++++++[0m--------------------------------|  4.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  4.8 Mi (5.0 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m+++++++++[0m-----------------------------|  6.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  6.8 Mi (6.7 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m++++++++++[0m----------------------------|  7.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.1 s                                                                    total:  7.8 Mi (7.0 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m++++++++++++[0m--------------------------|  8.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.2 s                                                                    total:  8.8 Mi (7.1 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m++++++++++++++[0m------------------------|  9.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.3 s                                                                    total:  9.8 Mi (7.3 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m+++++++++++++++[0m-----------------------| 10.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.4 s                                                                    total:  10.8 M (7.6 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m+++++++++++++++++++++++[0m---------------| 15.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.5 s                                                                    total:  15.8 M (10.5 MiB/s)                                      
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    downloading    |[32m++++++++++++++++++++++++++++++++[0m------| 21.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.6 s                                                                    total:  21.8 M (13.4 MiB/s)                                      
+registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4:                        resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.7 s                                                                    total:  21.8 M (12.8 MiB/s)                                      
+unpacking linux/amd64 sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f...
+done: 1.461647118s	
+
+===== RESTART ADMISSION JOBS =====
+pod "ingress-nginx-admission-create-2h7w5" deleted from ingress-nginx namespace
+pod "ingress-nginx-admission-patch-vd5xh" deleted from ingress-nginx namespace
+
+===== WAIT FOR CONTROLLER =====
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+NAME                                        READY   STATUS              RESTARTS   AGE    IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-lzvnr        0/1     ImagePullBackOff    0          3m2s   192.168.245.9    cka-worker2         <none>           <none>
+ingress-nginx-admission-patch-hbqqr         0/1     ImagePullBackOff    0          3m     192.168.220.12   cka-worker          <none>           <none>
+ingress-nginx-controller-869bb85dd9-cx9kd   0/1     ContainerCreating   0          4m9s   <none>           cka-control-plane   <none>           <none>
+===== PULL WEBHOOK IMAGE ON WORKER2 =====
+time="2026-12-08T13:53:47Z" level=info msg="trying next host" error="pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed" host=registry-1.docker.io
+ctr: failed to resolve reference "docker.io/registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+
+===== RESTART ADMISSION PODS =====
+pod "ingress-nginx-admission-create-lzvnr" deleted from ingress-nginx namespace
+pod "ingress-nginx-admission-patch-hbqqr" deleted from ingress-nginx namespace
+
+===== CONTROLLER DETAILS =====
+      POD_NAMESPACE:  ingress-nginx (v1:metadata.namespace)
+      LD_PRELOAD:     /usr/local/lib/libmimalloc.so
+    Mounts:
+      /usr/local/certificates/ from webhook-cert (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-zdtbd (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  webhook-cert:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  ingress-nginx-admission
+    Optional:    false
+  kube-api-access-zdtbd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              ingress-ready=true
+                             kubernetes.io/os=linux
+Tolerations:                 node-role.kubernetes.io/control-plane:NoSchedule
+                             node-role.kubernetes.io/master:NoSchedule
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason       Age                  From               Message
+  ----     ------       ----                 ----               -------
+  Normal   Scheduled    6m14s                default-scheduler  Successfully assigned ingress-nginx/ingress-nginx-controller-869bb85dd9-cx9kd to cka-control-plane
+  Warning  FailedMount  1s (x11 over 6m13s)  kubelet            MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+
+===== CURRENT PODS =====
+NAME                                        READY   STATUS              RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-5hfqm        0/1     ErrImagePull        0          3s      192.168.220.13   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-pxrsq         0/1     ContainerCreating   0          1s      <none>           cka-worker2         <none>           <none>
+ingress-nginx-controller-869bb85dd9-cx9kd   0/1     ContainerCreating   0          6m15s   <none>           cka-control-plane   <none>           <none>
+===== PULL ON WORKER =====
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.1 s                                                                                                              total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.2 s                                                                                                              total:   0.0 B (0.0 B/s)                                         
+unpacking linux/amd64 sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f...
+done: 16.100503ms	
+
+===== PULL ON WORKER2 =====
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                                                                                              total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.2 s                                                                                                              total:   0.0 B (0.0 B/s)                                         
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              waiting        |[32m[0m--------------------------------------| 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             waiting        |[32m[0m--------------------------------------| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              waiting        |[32m[0m--------------------------------------| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              waiting        |[32m[0m--------------------------------------| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              waiting        |[32m[0m--------------------------------------| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              downloading    |[32m[0m--------------------------------------|    0.0 B/67.0 B 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              waiting        |[32m[0m--------------------------------------| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              waiting        |[32m[0m--------------------------------------| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              downloading    |[32m[0m--------------------------------------|    0.0 B/127.4 KiB 
+elapsed: 0.3 s                                                                                                              total:  2.5 Ki (8.0 KiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              downloading    |[32m[0m--------------------------------------|    0.0 B/24.2 MiB  
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             downloading    |[32m[0m--------------------------------------|    0.0 B/2.8 KiB   
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              downloading    |[32m[0m--------------------------------------|    0.0 B/101.8 KiB 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              downloading    |[32m[0m--------------------------------------|    0.0 B/13.0 KiB  
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              downloading    |[32m[0m--------------------------------------|    0.0 B/524.3 KiB 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|   93.0 B/93.0 B 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  321.0 B/321.0 B   
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 127.4 Ki/127.4 KiB 
+elapsed: 0.4 s                                                                                                              total:  130.4  (324.0 KiB/s)                                     
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              downloading    |[32m+[0m-------------------------------------|  1.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                                                              total:  1.8 Mi (3.4 MiB/s)                                       
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              downloading    |[32m++++++++++++[0m--------------------------|  8.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                                                              total:  8.8 Mi (14.5 MiB/s)                                      
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              downloading    |[32m+++++++++++++++++++++[0m-----------------| 14.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                                                              total:  14.8 M (21.0 MiB/s)                                      
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              waiting        |[32m[0m--------------------------------------| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              downloading    |[32m++++++++++++++++++++++++++++++++[0m------| 21.0 MiB/24.2 MiB 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                                                              total:  21.8 M (27.1 MiB/s)                                      
+registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f: resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:e0e3097fc8acc9c44ded8fb031a3cac80571ec1910df47016708ff5933642437:                                           done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d711cc0b3a792f1033d5672529e455c0f58f5922934679c9ef64448f176bd587:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:a62eeff05ba5194cac31b3f6180655290afa3ed3f2573bcd2aaff319416951eb:                                             done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:c6b97f964990eb2e62945e75ef79206a216638dded6bdc893251cff40a87762c:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:bfb59b82a9b65e47d485e53b3e815bca3b3e21a095bd0cb88ced9ac0b48062bf:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8ffb3c3cf71ab16787d74e41347deae1495b9309bae0f0f542d4c5464c245489:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:a62778643d563b511190663ef9a77c30d46d282facfdce4f3a7aecc03423c1f3:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0bab15eea81d0fe6ab56ebf5fba14e02c4c1775a7f7436fbddd3505add4e18fa:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:                                              exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:                                              done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                                                              total:  21.8 M (24.1 MiB/s)                                      
+unpacking linux/amd64 sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f...
+done: 1.125921661s	
+
+===== RESTART ADMISSION PODS =====
+pod "ingress-nginx-admission-create-5hfqm" deleted from ingress-nginx namespace
+pod "ingress-nginx-admission-patch-pxrsq" deleted from ingress-nginx namespace
+
+===== CHECK PODS =====
+NAME                                        READY   STATUS              RESTARTS   AGE     IP       NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-controller-869bb85dd9-cx9kd   0/1     ContainerCreating   0          6m51s   <none>   cka-control-plane   <none>           <none>
+===== VERIFY CONTROLLER IMAGE =====
+registry.k8s.io/ingress-nginx/controller:v1.11.3                                          application/vnd.oci.image.index.v1+json                   sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7 99.8 MiB  linux/amd64,linux/arm/v7,linux/arm64                                                                                io.cri-containerd.image=managed                                 
+
+===== VERIFY WEBHOOK JOBS =====
+NAME                                       STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                                                                                                                              SELECTOR
+job.batch/ingress-nginx-admission-create   Complete   1/1           6m56s      7m16s   create       registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f   batch.kubernetes.io/controller-uid=f51633c3-04c4-4f7a-9a81-cfc480cec220
+job.batch/ingress-nginx-admission-patch    Complete   1/1           6m56s      7m15s   patch        registry.k8s.io/ingress-nginx/kube-webhook-certgen:v1.4.4@sha256:a9f03b34a3cbfbb26d103a14046ab2c5130a80c3d69d526ff8063d2b37b9fd3f   batch.kubernetes.io/controller-uid=32f500a9-3ae2-4c5f-bc07-4bc120f03c72
+
+NAME                                            READY   STATUS              RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+pod/ingress-nginx-admission-create-229bn        0/1     Completed           0          24s     192.168.220.14   cka-worker          <none>           <none>
+pod/ingress-nginx-admission-patch-t5fns         0/1     Completed           0          22s     192.168.220.15   cka-worker          <none>           <none>
+pod/ingress-nginx-controller-869bb85dd9-cx9kd   0/1     ContainerCreating   0          7m16s   <none>           cka-control-plane   <none>           <none>
+
+===== CONTROLLER EVENTS =====
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  webhook-cert:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  ingress-nginx-admission
+    Optional:    false
+  kube-api-access-zdtbd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              ingress-ready=true
+                             kubernetes.io/os=linux
+Tolerations:                 node-role.kubernetes.io/control-plane:NoSchedule
+                             node-role.kubernetes.io/master:NoSchedule
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason       Age                   From               Message
+  ----     ------       ----                  ----               -------
+  Normal   Scheduled    7m16s                 default-scheduler  Successfully assigned ingress-nginx/ingress-nginx-controller-869bb85dd9-cx9kd to cka-control-plane
+  Warning  FailedMount  63s (x11 over 7m15s)  kubelet            MountVolume.SetUp failed for volume "webhook-cert" : secret "ingress-nginx-admission" not found
+===== ADMISSION SECRET =====
+NAME                      TYPE     DATA   AGE
+ingress-nginx-admission   Opaque   3      49s
+
+===== CREATE JOB LOG =====
+W1208 13:54:29.211381       1 client_config.go:659] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+{"err":"secrets \"ingress-nginx-admission\" not found","level":"info","msg":"no secret found","source":"k8s/k8s.go:229","time":"2026-12-08T13:54:29Z"}
+{"level":"info","msg":"creating new secret","source":"cmd/create.go:28","time":"2026-12-08T13:54:29Z"}
+
+===== PATCH JOB LOG =====
+W1208 13:54:31.123707       1 client_config.go:659] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+{"level":"info","msg":"patching webhook configurations 'ingress-nginx-admission' mutating=false, validating=true, failurePolicy=Fail","source":"k8s/k8s.go:118","time":"2026-12-08T13:54:31Z"}
+{"level":"info","msg":"Patched hook(s)","source":"k8s/k8s.go:138","time":"2026-12-08T13:54:31Z"}
+
+===== RESTART CONTROLLER =====
+pod "ingress-nginx-controller-869bb85dd9-cx9kd" deleted from ingress-nginx namespace
+
+===== POD STATUS =====
+NAME                                        READY   STATUS              RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-229bn        0/1     Completed           0          50s   192.168.220.14   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-t5fns         0/1     Completed           0          48s   192.168.220.15   cka-worker          <none>           <none>
+ingress-nginx-controller-869bb85dd9-x7k7q   0/1     ContainerCreating   0          0s    <none>           cka-control-plane   <none>           <none>
+===== WAIT FOR INGRESS CONTROLLER =====
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+
+===== CREATE SHOP INGRESS =====
+Error from server (InternalError): error when creating "10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/manifests/shop-ingress.yaml": Internal error occurred: failed calling webhook "validate.nginx.ingress.kubernetes.io": failed to call webhook: Post "https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1/ingresses?timeout=10s": dial tcp 10.96.227.223:443: connect: connection refused
+
+===== INGRESS STATUS =====
+Error from server (NotFound): ingresses.networking.k8s.io "shop" not found
+
+===== SHOP FRONTEND =====
+
+===== BACKEND API THROUGH INGRESS =====
+<html>
+<head>
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>server closed connection</p>
+</body>
+</html>
+===== UNKNOWN HOST SHOULD RETURN 404 =====
+502
+
+===== FINAL INGRESS PODS =====
+NAME                                        READY   STATUS         RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-229bn        0/1     Completed      0          4m      192.168.220.14   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-t5fns         0/1     Completed      0          3m58s   192.168.220.15   cka-worker          <none>           <none>
+ingress-nginx-controller-869bb85dd9-x7k7q   0/1     ErrImagePull   0          3m10s   192.168.1.133    cka-control-plane   <none>           <none>
+===== WAIT FOR INGRESS CONTROLLER =====
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+
+===== CREATE SHOP INGRESS =====
+Error from server (InternalError): error when creating "10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/manifests/shop-ingress.yaml": Internal error occurred: failed calling webhook "validate.nginx.ingress.kubernetes.io": failed to call webhook: Post "https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1/ingresses?timeout=10s": dial tcp 10.96.227.223:443: connect: connection refused
+
+===== INGRESS STATUS =====
+Error from server (NotFound): ingresses.networking.k8s.io "shop" not found
+
+===== SHOP FRONTEND =====
+
+===== BACKEND API THROUGH INGRESS =====
+<html>
+<head>
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>server closed connection</p>
+</body>
+</html>
+===== UNKNOWN HOST SHOULD RETURN 404 =====
+502
+
+===== FINAL INGRESS PODS =====
+NAME                                        READY   STATUS         RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-229bn        0/1     Completed      0          6m52s   192.168.220.14   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-t5fns         0/1     Completed      0          6m50s   192.168.220.15   cka-worker          <none>           <none>
+ingress-nginx-controller-869bb85dd9-x7k7q   0/1     ErrImagePull   0          6m2s    192.168.1.133    cka-control-plane   <none>           <none>
+===== CONTROLLER IMAGE AND POLICY =====
+registry.k8s.io/ingress-nginx/controller:v1.11.3@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7 | pullPolicy=IfNotPresent
+
+===== CONTROLLER POD EVENTS =====
+      cpu:      100m
+      memory:   90Mi
+    Liveness:   http-get http://:10254/healthz delay=10s timeout=1s period=10s #success=1 #failure=5
+    Readiness:  http-get http://:10254/healthz delay=10s timeout=1s period=10s #success=1 #failure=3
+    Environment:
+      POD_NAME:       ingress-nginx-controller-869bb85dd9-x7k7q (v1:metadata.name)
+      POD_NAMESPACE:  ingress-nginx (v1:metadata.namespace)
+      LD_PRELOAD:     /usr/local/lib/libmimalloc.so
+    Mounts:
+      /usr/local/certificates/ from webhook-cert (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-kzj4h (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  webhook-cert:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  ingress-nginx-admission
+    Optional:    false
+  kube-api-access-kzj4h:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              ingress-ready=true
+                             kubernetes.io/os=linux
+Tolerations:                 node-role.kubernetes.io/control-plane:NoSchedule
+                             node-role.kubernetes.io/master:NoSchedule
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  6m47s                  default-scheduler  Successfully assigned ingress-nginx/ingress-nginx-controller-869bb85dd9-x7k7q to cka-control-plane
+  Normal   Pulling    5m19s (x4 over 6m45s)  kubelet            spec.containers{controller}: Pulling image "registry.k8s.io/ingress-nginx/controller:v1.11.3@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7"
+  Warning  Failed     5m19s (x4 over 6m45s)  kubelet            spec.containers{controller}: Failed to pull image "registry.k8s.io/ingress-nginx/controller:v1.11.3@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7": failed to pull and unpack image "registry.k8s.io/ingress-nginx/controller@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7": failed to resolve reference "registry.k8s.io/ingress-nginx/controller@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7": failed to do request: Head "https://registry.k8s.io/v2/ingress-nginx/controller/manifests/sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     5m19s (x4 over 6m45s)  kubelet            spec.containers{controller}: Error: ErrImagePull
+  Warning  Failed     5m8s (x6 over 6m44s)   kubelet            spec.containers{controller}: Error: ImagePullBackOff
+  Normal   BackOff    104s (x21 over 6m44s)  kubelet            spec.containers{controller}: Back-off pulling image "registry.k8s.io/ingress-nginx/controller:v1.11.3@sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7"
+
+===== IMAGE REFERENCES ON CONTROL PLANE =====
+registry.k8s.io/ingress-nginx/controller:v1.11.3                                          application/vnd.oci.image.index.v1+json                   sha256:d56f135b6462cfc476447cfe564b83a45e8bb7da2774963b00d12161112270b7 99.8 MiB  linux/amd64,linux/arm/v7,linux/arm64                                                                                io.cri-containerd.image=managed                                 
+===== USE CACHED CONTROLLER IMAGE =====
+deployment.apps/ingress-nginx-controller image updated
+Error from server (BadRequest): unexpected end of JSON input
+
+===== WAIT FOR CONTROLLER =====
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ingress-nginx-controller" successfully rolled out
+
+===== POD STATUS =====
+NAME                                        READY   STATUS      RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-229bn        0/1     Completed   0          8m22s   192.168.220.14   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-t5fns         0/1     Completed   0          8m20s   192.168.220.15   cka-worker          <none>           <none>
+ingress-nginx-controller-7d6b5f9c6b-79gcp   1/1     Running     0          22s     192.168.1.134    cka-control-plane   <none>           <none>
+===== CREATE SHOP INGRESS =====
+ingress.networking.k8s.io/shop created
+
+===== INGRESS STATUS =====
+NAME   CLASS   HOSTS        ADDRESS   PORTS   AGE
+shop   nginx   shop.local             80      0s
+
+===== FRONTEND TEST =====
+Shop frontend OK - pod frontend-6bfcb98646-zwx7f
+
+===== API TEST =====
+Hello from the shop backend (served by backend-d59f64fb4-7mhjd)
+
+
+===== UNKNOWN HOST TEST (EXPECT 404) =====
+HTTP 404
+
+===== INGRESS CONTROLLER =====
+NAME                                        READY   STATUS      RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-229bn        0/1     Completed   0          8m46s   192.168.220.14   cka-worker          <none>           <none>
+ingress-nginx-admission-patch-t5fns         0/1     Completed   0          8m44s   192.168.220.15   cka-worker          <none>           <none>
+ingress-nginx-controller-7d6b5f9c6b-79gcp   1/1     Running     0          46s     192.168.1.134    cka-control-plane   <none>           <none>

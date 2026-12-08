@@ -1,0 +1,95 @@
+===== CHECK CALICO MANIFEST =====
+Calico manifest found
+
+===== PULL CALICO IMAGES =====
+v3.28.2: Pulling from calico/cni
+Digest: sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3
+Status: Image is up to date for calico/cni:v3.28.2
+docker.io/calico/cni:v3.28.2
+v3.28.2: Pulling from calico/node
+Digest: sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22
+Status: Image is up to date for calico/node:v3.28.2
+docker.io/calico/node:v3.28.2
+v3.28.2: Pulling from calico/kube-controllers
+Digest: sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009
+Status: Image is up to date for calico/kube-controllers:v3.28.2
+docker.io/calico/kube-controllers:v3.28.2
+
+===== IMPORT IMAGES INTO ALL KIND NODES =====
+Importing docker.io/calico/cni:v3.28.2 into cka-control-plane
+unpacking docker.io/calico/cni:v3.28.2 (sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3)...done
+Importing docker.io/calico/node:v3.28.2 into cka-control-plane
+unpacking docker.io/calico/node:v3.28.2 (sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22)...done
+Importing docker.io/calico/kube-controllers:v3.28.2 into cka-control-plane
+unpacking docker.io/calico/kube-controllers:v3.28.2 (sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009)...done
+Importing docker.io/calico/cni:v3.28.2 into cka-worker
+unpacking docker.io/calico/cni:v3.28.2 (sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3)...done
+Importing docker.io/calico/node:v3.28.2 into cka-worker
+unpacking docker.io/calico/node:v3.28.2 (sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22)...done
+Importing docker.io/calico/kube-controllers:v3.28.2 into cka-worker
+unpacking docker.io/calico/kube-controllers:v3.28.2 (sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009)...done
+Importing docker.io/calico/cni:v3.28.2 into cka-worker2
+unpacking docker.io/calico/cni:v3.28.2 (sha256:04bd5d80c32a8751f3f4694fef04a50f20c4fed5e4e8b7c7cce752c79702baf3)...done
+Importing docker.io/calico/node:v3.28.2 into cka-worker2
+unpacking docker.io/calico/node:v3.28.2 (sha256:856ac0c261160e7bb967ab43b31598fa89633b33eb2ee292e17384272d929e22)...done
+Importing docker.io/calico/kube-controllers:v3.28.2 into cka-worker2
+unpacking docker.io/calico/kube-controllers:v3.28.2 (sha256:7de855fcbff8650712de6baad464a9a634e8901e521adff2f04301ad82d7c009)...done
+
+===== APPLY CALICO =====
+poddisruptionbudget.policy/calico-kube-controllers created
+serviceaccount/calico-kube-controllers created
+serviceaccount/calico-node created
+serviceaccount/calico-cni-plugin created
+configmap/calico-config created
+customresourcedefinition.apiextensions.k8s.io/bgpconfigurations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/bgpfilters.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/bgppeers.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/caliconodestatuses.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/clusterinformations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/globalnetworkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/globalnetworksets.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/hostendpoints.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipamconfigs.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipamhandles.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ippools.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipreservations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/kubecontrollersconfigurations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/networkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/networksets.crd.projectcalico.org created
+clusterrole.rbac.authorization.k8s.io/calico-kube-controllers created
+clusterrole.rbac.authorization.k8s.io/calico-node created
+clusterrole.rbac.authorization.k8s.io/calico-cni-plugin created
+clusterrolebinding.rbac.authorization.k8s.io/calico-kube-controllers created
+clusterrolebinding.rbac.authorization.k8s.io/calico-node created
+clusterrolebinding.rbac.authorization.k8s.io/calico-cni-plugin created
+daemonset.apps/calico-node created
+deployment.apps/calico-kube-controllers created
+
+===== CONFIGURE FELIX =====
+daemonset.apps/calico-node env updated
+
+===== WAIT FOR CALICO DAEMONSET =====
+Waiting for daemon set "calico-node" rollout to finish: 0 out of 3 new pods have been updated...
+Waiting for daemon set "calico-node" rollout to finish: 0 of 3 updated pods are available...
+Waiting for daemon set "calico-node" rollout to finish: 1 of 3 updated pods are available...
+daemon set "calico-node" successfully rolled out
+
+===== WAIT FOR ALL NODES READY =====
+node/cka-control-plane condition met
+node/cka-worker condition met
+node/cka-worker2 condition met
+
+===== CALICO PODS =====
+NAME                READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+calico-node-5n8dc   1/1     Running   0          22s   172.18.0.2   cka-worker          <none>           <none>
+calico-node-bz47v   1/1     Running   0          22s   172.18.0.3   cka-control-plane   <none>           <none>
+calico-node-vckjn   1/1     Running   0          22s   172.18.0.4   cka-worker2         <none>           <none>
+
+===== NODE STATUS =====
+NAME                STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+cka-control-plane   Ready    control-plane   4m33s   v1.30.4   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker          Ready    <none>          4m10s   v1.30.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker2         Ready    <none>          4m9s    v1.30.4   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18

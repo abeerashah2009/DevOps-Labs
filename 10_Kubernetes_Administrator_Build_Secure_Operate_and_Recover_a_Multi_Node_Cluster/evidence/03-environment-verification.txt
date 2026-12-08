@@ -1,0 +1,63 @@
+===== WAIT FOR METRICS API =====
+
+===== NODE METRICS =====
+NAME                CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+cka-control-plane   177m         8%     811Mi           21%       
+cka-worker          79m          3%     368Mi           9%        
+cka-worker2         75m          3%     360Mi           9%        
+
+===== POD METRICS =====
+NAMESPACE            NAME                                        CPU(cores)   MEMORY(bytes)   
+ingress-nginx        ingress-nginx-controller-7f6b75fdb5-9wwzf   1m           73Mi            
+kube-system          calico-kube-controllers-c66d44848-5znpx     2m           17Mi            
+kube-system          calico-node-b9hr6                           33m          120Mi           
+kube-system          calico-node-t4fws                           32m          121Mi           
+kube-system          calico-node-t6xpn                           33m          124Mi           
+kube-system          coredns-7db6d8ff4d-cvnkj                    2m           14Mi            
+kube-system          coredns-7db6d8ff4d-kmcpt                    2m           13Mi            
+kube-system          etcd-cka-control-plane                      21m          48Mi            
+kube-system          kube-apiserver-cka-control-plane            46m          271Mi           
+kube-system          kube-controller-manager-cka-control-plane   12m          63Mi            
+kube-system          kube-proxy-fbwct                            1m           15Mi            
+kube-system          kube-proxy-ts8qj                            1m           16Mi            
+kube-system          kube-proxy-vtwgp                            1m           17Mi            
+kube-system          kube-scheduler-cka-control-plane            2m           24Mi            
+kube-system          metrics-server-7489c8994d-9m9tq             3m           26Mi            
+local-path-storage   local-path-provisioner-7d4d9bdcc5-qp4tr     2m           10Mi            
+
+===== INGRESS SERVICE =====
+NAME                       TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)                      AGE
+ingress-nginx-controller   NodePort   10.96.164.152   <none>        80:30080/TCP,443:30443/TCP   4m33s
+
+===== INGRESS CONTROLLER =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+ingress-nginx-controller   1/1     1            1           4m33s
+NAME                                        READY   STATUS    RESTARTS   AGE   IP              NODE         NOMINATED NODE   READINESS GATES
+ingress-nginx-controller-7f6b75fdb5-9wwzf   1/1     Running   0          94s   192.168.220.3   cka-worker   <none>           <none>
+
+===== METRICS SERVER =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           4m33s
+NAME                              READY   STATUS    RESTARTS   AGE
+metrics-server-7489c8994d-9m9tq   1/1     Running   0          95s
+
+===== HELM RELEASE STATUS =====
+NAME          	NAMESPACE    	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+ingress-nginx 	ingress-nginx	1       	2026-12-08 13:08:43.758987593 +0000 UTC	deployed	ingress-nginx-4.15.1 	1.15.1     
+metrics-server	kube-system  	1       	2026-12-08 13:08:44.914826447 +0000 UTC	deployed	metrics-server-3.14.0	0.9.0      
+
+===== CLUSTER NODE STATUS =====
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+cka-control-plane   Ready    control-plane   18m   v1.30.4   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker          Ready    <none>          18m   v1.30.4   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+cka-worker2         Ready    <none>          18m   v1.30.4   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.18
+
+===== INGRESS HTTP TEST =====
+HTTP status: 404
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>

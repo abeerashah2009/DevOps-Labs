@@ -1,0 +1,164 @@
+===== PULL IMAGES ON HOST WITHOUT BROKEN PROXY =====
+v1.15.1: Pulling from ingress-nginx/controller
+21faab4c3cf5: Pulling fs layer
+928bb5de46d6: Pulling fs layer
+03620b132814: Pulling fs layer
+5c07eee82346: Pulling fs layer
+32b0c1b9515f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+589002ba0eae: Pulling fs layer
+b807b9cd11e6: Pulling fs layer
+cc638287e3f3: Pulling fs layer
+15cd5e64d154: Pulling fs layer
+fd356c06f334: Pulling fs layer
+f87cb121b25a: Pulling fs layer
+cd9acf8e82a9: Pulling fs layer
+5c13d9e2c0c8: Pulling fs layer
+d4ca4f133cb5: Pulling fs layer
+4f4fb700ef54: Already exists
+5c07eee82346: Download complete
+5c13d9e2c0c8: Download complete
+03620b132814: Download complete
+928bb5de46d6: Download complete
+21faab4c3cf5: Download complete
+d4ca4f133cb5: Download complete
+589002ba0eae: Download complete
+cc638287e3f3: Download complete
+15cd5e64d154: Download complete
+fd356c06f334: Download complete
+32b0c1b9515f: Download complete
+b807b9cd11e6: Download complete
+cd9acf8e82a9: Download complete
+f87cb121b25a: Download complete
+21cdfd18399c: Download complete
+589002ba0eae: Pull complete
+b807b9cd11e6: Pull complete
+cc638287e3f3: Pull complete
+15cd5e64d154: Pull complete
+fd356c06f334: Pull complete
+f87cb121b25a: Pull complete
+4f4fb700ef54: Pull complete
+5c13d9e2c0c8: Pull complete
+d4ca4f133cb5: Pull complete
+928bb5de46d6: Pull complete
+cd9acf8e82a9: Pull complete
+5c07eee82346: Pull complete
+03620b132814: Pull complete
+32b0c1b9515f: Pull complete
+21faab4c3cf5: Pull complete
+Digest: sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1
+Status: Downloaded newer image for registry.k8s.io/ingress-nginx/controller:v1.15.1
+registry.k8s.io/ingress-nginx/controller:v1.15.1
+v0.9.0: Pulling from metrics-server/metrics-server
+df6128ae8232: Pulling fs layer
+99ba982a9142: Pulling fs layer
+d6b1b89eccac: Pulling fs layer
+ebddc55facdc: Pulling fs layer
+2780920e5dbf: Pulling fs layer
+3214acf345c0: Pulling fs layer
+bdfd7f7e5bf6: Pulling fs layer
+52630fc75a18: Pulling fs layer
+dd64bf2dd177: Pulling fs layer
+7c12895b777b: Pulling fs layer
+47de5dd0b812: Pulling fs layer
+c172f21841df: Pulling fs layer
+99515e7b4d35: Pulling fs layer
+b839dfae01f6: Pulling fs layer
+dd64bf2dd177: Download complete
+ebddc55facdc: Download complete
+2780920e5dbf: Download complete
+3214acf345c0: Download complete
+bdfd7f7e5bf6: Download complete
+52630fc75a18: Download complete
+99ba982a9142: Download complete
+d6b1b89eccac: Download complete
+b839dfae01f6: Download complete
+c172f21841df: Download complete
+7c12895b777b: Download complete
+47de5dd0b812: Download complete
+47de5dd0b812: Pull complete
+99515e7b4d35: Download complete
+c172f21841df: Pull complete
+df6128ae8232: Download complete
+99515e7b4d35: Pull complete
+2780920e5dbf: Pull complete
+99ba982a9142: Pull complete
+d6b1b89eccac: Pull complete
+dd64bf2dd177: Pull complete
+3214acf345c0: Pull complete
+52630fc75a18: Pull complete
+7c12895b777b: Pull complete
+ebddc55facdc: Pull complete
+bdfd7f7e5bf6: Pull complete
+b839dfae01f6: Pull complete
+df6128ae8232: Pull complete
+Digest: sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0
+Status: Downloaded newer image for registry.k8s.io/metrics-server/metrics-server:v0.9.0
+registry.k8s.io/metrics-server/metrics-server:v0.9.0
+
+===== IMPORT IMAGES INTO ALL KIND NODES =====
+Importing registry.k8s.io/ingress-nginx/controller:v1.15.1 into cka-control-plane
+unpacking registry.k8s.io/ingress-nginx/controller:v1.15.1 (sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1)...done
+Importing registry.k8s.io/ingress-nginx/controller:v1.15.1 into cka-worker
+unpacking registry.k8s.io/ingress-nginx/controller:v1.15.1 (sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1)...done
+Importing registry.k8s.io/ingress-nginx/controller:v1.15.1 into cka-worker2
+unpacking registry.k8s.io/ingress-nginx/controller:v1.15.1 (sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1)...done
+Importing registry.k8s.io/metrics-server/metrics-server:v0.9.0 into cka-control-plane
+unpacking registry.k8s.io/metrics-server/metrics-server:v0.9.0 (sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0)...done
+Importing registry.k8s.io/metrics-server/metrics-server:v0.9.0 into cka-worker
+unpacking registry.k8s.io/metrics-server/metrics-server:v0.9.0 (sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0)...done
+Importing registry.k8s.io/metrics-server/metrics-server:v0.9.0 into cka-worker2
+unpacking registry.k8s.io/metrics-server/metrics-server:v0.9.0 (sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0)...done
+
+===== VERIFY IMAGES =====
+----- cka-control-plane -----
+registry.k8s.io/ingress-nginx/controller        v1.15.1              895ddb49053a9       116MB
+registry.k8s.io/metrics-server/metrics-server   v0.9.0               d7b01abacd67f       23.3MB
+----- cka-worker -----
+registry.k8s.io/ingress-nginx/controller        v1.15.1              895ddb49053a9       116MB
+registry.k8s.io/metrics-server/metrics-server   v0.9.0               d7b01abacd67f       23.3MB
+----- cka-worker2 -----
+registry.k8s.io/ingress-nginx/controller        v1.15.1              895ddb49053a9       116MB
+registry.k8s.io/metrics-server/metrics-server   v0.9.0               d7b01abacd67f       23.3MB
+
+===== UPDATE INGRESS IMAGE REFERENCE =====
+deployment.apps/ingress-nginx-controller image updated
+
+===== RESTART METRICS SERVER =====
+deployment.apps/metrics-server restarted
+
+===== WAIT FOR INGRESS =====
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "ingress-nginx-controller" rollout to finish: 1 old replicas are pending termination...
+deployment "ingress-nginx-controller" successfully rolled out
+
+===== WAIT FOR METRICS SERVER =====
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "metrics-server" rollout to finish: 1 old replicas are pending termination...
+deployment "metrics-server" successfully rolled out
+
+===== CHECK PODS AND NODES =====
+NAMESPACE            NAME                                        READY   STATUS        RESTARTS   AGE     IP              NODE                NOMINATED NODE   READINESS GATES
+ingress-nginx        ingress-nginx-controller-7f6b75fdb5-9wwzf   1/1     Running       0          31s     192.168.220.3   cka-worker          <none>           <none>
+kube-system          calico-kube-controllers-c66d44848-5znpx     1/1     Running       0          4m55s   192.168.245.1   cka-worker2         <none>           <none>
+kube-system          calico-node-b9hr6                           1/1     Running       0          4m57s   172.18.0.2      cka-worker2         <none>           <none>
+kube-system          calico-node-t4fws                           1/1     Running       0          4m57s   172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          calico-node-t6xpn                           1/1     Running       0          4m36s   172.18.0.4      cka-worker          <none>           <none>
+kube-system          coredns-7db6d8ff4d-cvnkj                    1/1     Running       0          17m     192.168.1.132   cka-control-plane   <none>           <none>
+kube-system          coredns-7db6d8ff4d-kmcpt                    1/1     Running       0          17m     192.168.1.131   cka-control-plane   <none>           <none>
+kube-system          etcd-cka-control-plane                      1/1     Running       0          17m     172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-apiserver-cka-control-plane            1/1     Running       0          17m     172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-controller-manager-cka-control-plane   1/1     Running       0          17m     172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-proxy-fbwct                            1/1     Running       0          17m     172.18.0.4      cka-worker          <none>           <none>
+kube-system          kube-proxy-ts8qj                            1/1     Running       0          17m     172.18.0.2      cka-worker2         <none>           <none>
+kube-system          kube-proxy-vtwgp                            1/1     Running       0          17m     172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          kube-scheduler-cka-control-plane            1/1     Running       0          17m     172.18.0.3      cka-control-plane   <none>           <none>
+kube-system          metrics-server-64b48c458f-6l4hj             0/1     Terminating   0          3m29s   192.168.245.2   cka-worker2         <none>           <none>
+kube-system          metrics-server-7489c8994d-9m9tq             1/1     Running       0          31s     192.168.220.2   cka-worker          <none>           <none>
+local-path-storage   local-path-provisioner-7d4d9bdcc5-qp4tr     1/1     Running       0          17m     192.168.1.129   cka-control-plane   <none>           <none>
+NAME                STATUS   ROLES           AGE   VERSION
+cka-control-plane   Ready    control-plane   17m   v1.30.4
+cka-worker          Ready    <none>          17m   v1.30.4
+cka-worker2         Ready    <none>          17m   v1.30.4

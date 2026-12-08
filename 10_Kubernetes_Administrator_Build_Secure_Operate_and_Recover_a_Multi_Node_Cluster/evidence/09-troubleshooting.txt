@@ -1,0 +1,177 @@
+===== TASK 8: FAULT INJECTION =====
+maintenance complete
+
+===== WAIT FOR WORKER UNKNOWN =====
+node/cka-worker condition met
+
+===== CURRENT NODE STATUS =====
+NAME                STATUS     ROLES           AGE   VERSION
+cka-control-plane   Ready      control-plane   77m   v1.30.4
+cka-worker          NotReady   <none>          76m   v1.30.4
+cka-worker2         Ready      <none>          76m   v1.30.4
+===== NODE CONDITIONS =====
+Conditions:
+  Type                 Status    LastHeartbeatTime                 LastTransitionTime                Reason              Message
+  ----                 ------    -----------------                 ------------------                ------              -------
+  NetworkUnavailable   False     Tue, 08 Dec 2026 13:21:41 +0000   Tue, 08 Dec 2026 13:21:41 +0000   CalicoIsUp          Calico is running on this node
+  MemoryPressure       Unknown   Tue, 08 Dec 2026 14:30:26 +0000   Tue, 08 Dec 2026 14:34:35 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  DiskPressure         Unknown   Tue, 08 Dec 2026 14:30:26 +0000   Tue, 08 Dec 2026 14:34:35 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  PIDPressure          Unknown   Tue, 08 Dec 2026 14:30:26 +0000   Tue, 08 Dec 2026 14:34:35 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+
+===== KUBELET STATUS =====
+○ kubelet.service - kubelet: The Kubernetes Node Agent
+     Loaded: loaded (/etc/systemd/system/kubelet.service; disabled; preset: enabled)
+    Drop-In: /etc/systemd/system/kubelet.service.d
+             └─10-kubeadm.conf, 11-kind.conf
+     Active: inactive (dead) since Tue 2026-12-08 14:33:58 UTC; 59s ago
+   Duration: 1h 16min 15.741s
+       Docs: http://kubernetes.io/docs/
+    Process: 219 ExecStart=/usr/bin/kubelet $KUBELET_KUBECONFIG_ARGS $KUBELET_CONFIG_ARGS $KUBELET_KUBEADM_ARGS $KUBELET_EXTRA_ARGS (code=exited, status=0/SUCCESS)
+
+===== KUBELET RECENT LOGS =====
+Dec 08 14:32:32 cka-worker kubelet[219]: I1208 14:32:32.076936     219 reconciler_common.go:161] "operationExecutor.UnmountVolume started for volume \"conf\" (UniqueName: \"kubernetes.io/configmap/fa5b018f-5397-40ba-a679-68bab2d97bea-conf\") pod \"fa5b018f-5397-40ba-a679-68bab2d97bea\" (UID: \"fa5b018f-5397-40ba-a679-68bab2d97bea\") "
+Dec 08 14:32:32 cka-worker kubelet[219]: I1208 14:32:32.076999     219 reconciler_common.go:161] "operationExecutor.UnmountVolume started for volume \"kube-api-access-kvdnj\" (UniqueName: \"kubernetes.io/projected/fa5b018f-5397-40ba-a679-68bab2d97bea-kube-api-access-kvdnj\") pod \"fa5b018f-5397-40ba-a679-68bab2d97bea\" (UID: \"fa5b018f-5397-40ba-a679-68bab2d97bea\") "
+Dec 08 14:32:32 cka-worker kubelet[219]: I1208 14:32:32.078732     219 operation_generator.go:887] UnmountVolume.TearDown succeeded for volume "kubernetes.io/configmap/fa5b018f-5397-40ba-a679-68bab2d97bea-conf" (OuterVolumeSpecName: "conf") pod "fa5b018f-5397-40ba-a679-68bab2d97bea" (UID: "fa5b018f-5397-40ba-a679-68bab2d97bea"). InnerVolumeSpecName "conf". PluginName "kubernetes.io/configmap", VolumeGidValue ""
+Dec 08 14:32:32 cka-worker kubelet[219]: I1208 14:32:32.081767     219 operation_generator.go:887] UnmountVolume.TearDown succeeded for volume "kubernetes.io/projected/fa5b018f-5397-40ba-a679-68bab2d97bea-kube-api-access-kvdnj" (OuterVolumeSpecName: "kube-api-access-kvdnj") pod "fa5b018f-5397-40ba-a679-68bab2d97bea" (UID: "fa5b018f-5397-40ba-a679-68bab2d97bea"). InnerVolumeSpecName "kube-api-access-kvdnj". PluginName "kubernetes.io/projected", VolumeGidValue ""
+Dec 08 14:32:32 cka-worker kubelet[219]: I1208 14:32:32.177793     219 reconciler_common.go:289] "Volume detached for volume \"conf\" (UniqueName: \"kubernetes.io/configmap/fa5b018f-5397-40ba-a679-68bab2d97bea-conf\") on node \"cka-worker\" DevicePath \"\""
+Dec 08 14:32:32 cka-worker kubelet[219]: I1208 14:32:32.177833     219 reconciler_common.go:289] "Volume detached for volume \"kube-api-access-kvdnj\" (UniqueName: \"kubernetes.io/projected/fa5b018f-5397-40ba-a679-68bab2d97bea-kube-api-access-kvdnj\") on node \"cka-worker\" DevicePath \"\""
+Dec 08 14:32:34 cka-worker kubelet[219]: I1208 14:32:34.714289     219 kubelet_volumes.go:163] "Cleaned up orphaned pod volumes dir" podUID="fa5b018f-5397-40ba-a679-68bab2d97bea" path="/var/lib/kubelet/pods/fa5b018f-5397-40ba-a679-68bab2d97bea/volumes"
+Dec 08 14:33:05 cka-worker kubelet[219]: I1208 14:33:05.597751     219 scope.go:117] "RemoveContainer" containerID="6985b09a7d69b1570e7bcb5320f0600932a0cdd1ac706f1215d0869fb89db48e"
+Dec 08 14:33:58 cka-worker systemd[1]: Stopping kubelet.service - kubelet: The Kubernetes Node Agent...
+Dec 08 14:33:58 cka-worker systemd[1]: kubelet.service: Deactivated successfully.
+Dec 08 14:33:58 cka-worker systemd[1]: Stopped kubelet.service - kubelet: The Kubernetes Node Agent.
+Dec 08 14:33:58 cka-worker systemd[1]: kubelet.service: Consumed 1min 8.275s CPU time.
+
+===== NON-RUNNING SYSTEM PODS =====
+NAME                                        READY   STATUS              RESTARTS      AGE
+etcd-cka-control-plane                      0/1     Pending             0             12m
+kube-scheduler-cka-control-plane            0/1     RunContainerError   3 (3s ago)    48s
+
+===== SCHEDULER CONTAINER =====
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD
+5fbe578ddeb8c       33ba94a16d294       3 seconds ago       Exited              kube-scheduler      3                   afc03131dfc6b       kube-scheduler-cka-control-plane
+
+===== SCHEDULER POD DETAILS =====
+    State:          Waiting
+      Reason:       RunContainerError
+    Last State:     Terminated
+      Reason:       StartError
+      Message:      failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: exec: "kube-schedulerx": executable file not found in $PATH: unknown
+  Type     Reason   Age               From     Message
+
+===== PENDING PODS =====
+NAMESPACE     NAME                       READY   STATUS    RESTARTS   AGE
+kube-system   etcd-cka-control-plane     0/1     Pending   0          12m
+shop          invoice-6784b788b8-fcwlj   0/1     Pending   0          61s
+
+===== BACKEND SERVICE ENDPOINTS =====
+NAME      ENDPOINTS   AGE
+backend   <none>      67m
+{"app":"backend-v2"}
+backend-7c65cc4466-2b8z9         1/1     Running   0          2m37s   app=backend,pod-template-hash=7c65cc4466,tier=api
+backend-7c65cc4466-xvjxm         1/1     Running   0          2m34s   app=backend,pod-template-hash=7c65cc4466,tier=api
+
+===== INVOICE SCHEDULING =====
+  invoice:
+    Image:      nginx:1.27-alpine
+    Port:       <none>
+    Host Port:  <none>
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        50m
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-d4cbd (ro)
+Volumes:
+  kube-api-access-d4cbd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              disktype=ssd
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:                      <none>
+===== FIX 1: START AND ENABLE KUBELET =====
+Created symlink /etc/systemd/system/multi-user.target.wants/kubelet.service → /etc/systemd/system/kubelet.service.
+node/cka-worker condition met
+
+===== VERIFY WORKER =====
+NAME                STATUS   ROLES           AGE   VERSION
+cka-control-plane   Ready    control-plane   78m   v1.30.4
+cka-worker          Ready    <none>          77m   v1.30.4
+cka-worker2         Ready    <none>          77m   v1.30.4
+
+===== FIX 2: REPAIR SCHEDULER MANIFEST =====
+
+===== WAIT FOR SCHEDULER =====
+pod/kube-scheduler-cka-control-plane condition met
+
+===== VERIFY SCHEDULER =====
+NAME                               READY   STATUS    RESTARTS   AGE
+kube-scheduler-cka-control-plane   1/1     Running   0          11s
+===== FIX 3: BACKEND SERVICE SELECTOR =====
+service/backend patched
+
+===== VERIFY BACKEND ENDPOINTS =====
+NAME      ENDPOINTS                                 AGE
+backend   192.168.220.26:5678,192.168.245.16:5678   69m
+
+===== FIX 4: LABEL SSD NODE =====
+node/cka-worker2 labeled
+
+===== VERIFY NODE LABEL =====
+NAME                STATUS   ROLES           AGE   VERSION   DISKTYPE
+cka-control-plane   Ready    control-plane   79m   v1.30.4   
+cka-worker          Ready    <none>          79m   v1.30.4   
+cka-worker2         Ready    <none>          79m   v1.30.4   ssd
+
+===== WAIT FOR INVOICE =====
+Waiting for deployment "invoice" rollout to finish: 0 of 1 updated replicas are available...
+deployment "invoice" successfully rolled out
+
+===== VERIFY INVOICE POD =====
+NAME                       READY   STATUS    RESTARTS   AGE     IP               NODE          NOMINATED NODE   READINESS GATES
+invoice-6784b788b8-fcwlj   1/1     Running   0          2m54s   192.168.245.19   cka-worker2   <none>           <none>
+===== TASK 8 FINAL VERIFICATION =====
+
+===== NODES =====
+NAME                STATUS   ROLES           AGE   VERSION
+cka-control-plane   Ready    control-plane   80m   v1.30.4
+cka-worker          Ready    <none>          79m   v1.30.4
+cka-worker2         Ready    <none>          79m   v1.30.4
+
+===== SCHEDULER =====
+NAME                               READY   STATUS    RESTARTS   AGE
+kube-scheduler-cka-control-plane   1/1     Running   0          104s
+
+===== ETCD HEALTH =====
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 12.322644ms
+
+===== BACKEND ENDPOINTS =====
+NAME      ENDPOINTS                                 AGE
+backend   192.168.220.26:5678,192.168.245.16:5678   70m
+
+===== INVOICE ON SSD NODE =====
+NAME                       READY   STATUS    RESTARTS   AGE     IP               NODE          NOMINATED NODE   READINESS GATES
+invoice-6784b788b8-fcwlj   1/1     Running   0          3m29s   192.168.245.19   cka-worker2   <none>           <none>
+
+===== SHOP API =====
+Hello from the shop backend (served by backend-7c65cc4466-xvjxm)
+
+HTTP_STATUS=200
+
+===== NON-RUNNING PODS =====
+kube-system          etcd-cka-control-plane                      0/1   Pending     0             15m
+===== FINAL TASK 8 ETCD STATUS =====
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+etcd-cka-control-plane   1/1     Running   0          35s   172.18.0.3   cka-control-plane   <none>           <none>
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD
+9c2e1e8c1163f       3861cfcd7c04c       18 minutes ago      Running             etcd                0                   a98a61289ff51       etcd-cka-control-plane
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 19.526037ms
+NOTE: etcd container, endpoint, and Kubernetes mirror Pod are healthy; mirror Pod is 1/1 Running.
