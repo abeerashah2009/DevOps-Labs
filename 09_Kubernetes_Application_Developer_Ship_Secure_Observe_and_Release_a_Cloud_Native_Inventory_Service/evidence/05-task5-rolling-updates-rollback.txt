@@ -1,0 +1,60 @@
+TASK 5: ROLLING UPDATES, FAILED RELEASES AND ROLLBACK
+Date: 2026-12-08T10:55:02+00:00
+
+===== 5.1 INITIAL REVISION =====
+deployment.apps/inventory-api
+REVISION  CHANGE-CAUSE
+1         v1 initial release
+3         upgrade to v3
+4         upgrade to v2
+
+
+===== 5.2 LIVE TRAFFIC RESULTS =====
+Traffic response versions:
+     44 "version":"v1"
+     36 "version":"v2"
+Failed requests:
+0
+
+ReplicaSets after v2 rollout:
+NAME                       DESIRED   CURRENT   READY   AGE
+inventory-api-5446fd4d66   3         3         3       3m24s
+inventory-api-5db7cdccff   0         0         0       2m23s
+inventory-api-6689fd9668   0         0         0       7m51s
+
+===== 5.3 BROKEN V3 RELEASE =====
+v3 image was unavailable; rollout timed out and new Pod reported ErrImagePull.
+NAME                             READY   STATUS    RESTARTS   AGE
+inventory-api-5446fd4d66-p9pfh   2/2     Running   0          3m24s
+inventory-api-5446fd4d66-xbx67   2/2     Running   0          3m18s
+inventory-api-5446fd4d66-zzptw   2/2     Running   0          2m30s
+Service response while v3 was broken:
+{"greeting":"welcome to the shop","pod":"inventory-api-5446fd4d66-p9pfh","service":"inventory-api","version":"v2"}
+
+
+===== 5.4 ROLLBACK AND FINAL STATE =====
+deployment.apps/inventory-api
+REVISION  CHANGE-CAUSE
+1         v1 initial release
+3         upgrade to v3
+4         upgrade to v2
+
+Deployment images:
+app=inventory-api:v2
+log-shipper=busybox:1.36
+Ready replicas:
+3/3
+Final API version:
+"version":"v2"
+
+Declarative manifest image check:
+45:        image: inventory-api:v2
+61:        image: inventory-api:v2
+
+Notes:
+- v2 rolling update completed successfully under live traffic.
+- Observed 44 v1 and 36 v2 responses; zero failed requests.
+- Broken v3 release failed to pull its image; existing v2 Pods continued serving.
+- Rollback completed successfully and restored v2.
+- Final deployment has 3/3 ready replicas.
+- Cluster uses one server node and no worker agents due to VM resource limits.

@@ -1,0 +1,36 @@
+Task 4: Observability and Troubleshooting
+
+1. Readiness versus Liveness
+- Redis scaled to zero successfully.
+- All 3 inventory API Pods changed to 1/2 Ready.
+- API Pod restart counts remained 0.
+- Inventory API endpoints became empty.
+- Client curl returned HTTP 200 during the observed check, despite empty endpoints.
+- Redis scaled back to 1 replica successfully.
+- API Pods became Ready again.
+- Redis persistent data survived: {"widget":1}.
+
+2. Broken Pricing Service
+- Deployed the supplied broken manifest.
+- Bug 1: ConfigMap key PRICE_CURRENCY did not exist; corrected to CURRENCY.
+- Bug 2: Readiness probe used port 8080; corrected to port 80.
+- Bug 3: Service selector app=price-svc did not match Pod label; corrected to app=price-service.
+- Final Deployment: 2/2 available.
+- Final Service endpoints: 10.42.0.21:80 and 10.42.0.22:80.
+- Client request returned the expected prices JSON.
+
+3. Metrics
+- kubectl top pods --containers succeeded.
+- CPU and memory metrics were available for API, Redis and client Pods.
+
+4. Ephemeral Debug Container
+- Debugger attached to the inventory API app container.
+- Gunicorn processes were visible.
+- Health endpoint returned: ok.
+- Ephemeral container name: debugger.
+
+5. Notes
+- Initial broken nginx Deployment produced expected Pod Security warnings.
+- Ephemeral debugger produced Pod Security warnings from its debug profile.
+- Inventory API Pods retained zero restarts.
+- Cluster uses one server node and zero agent nodes.

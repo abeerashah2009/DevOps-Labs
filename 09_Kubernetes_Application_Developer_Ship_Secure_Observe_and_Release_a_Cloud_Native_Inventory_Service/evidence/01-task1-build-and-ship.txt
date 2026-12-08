@@ -1,0 +1,38 @@
+Task 1: Build and Ship the Application Image
+
+1. Created Flask inventory API and requirements.
+2. Built inventory-api:v1 and inventory-api:v2 successfully.
+3. Verified image configured user: 10001.
+4. Verified APP_VERSION=v1 in v1 image.
+5. Docker smoke test:
+   - Redis container started successfully.
+   - Inventory API container started successfully.
+   - /healthz returned ok after an initial transient 502.
+   - /ready returned ready.
+   - API returned version v1.
+   - POST /items/laptop returned count 1.
+   - GET /items returned laptop count 1.
+   - Container process identity: uid=10001, gid=10001.
+
+6. Kubernetes cluster:
+   - Created k3d cluster ckad using Kubernetes v1.30.6.
+   - Cluster has one server node and no agent nodes due to available VM resources.
+   - kubectl connection succeeded after bypassing the configured HTTP/HTTPS proxy and using localhost endpoint.
+   - Node k3d-ckad-server-0 reached Ready status.
+   - CoreDNS, Traefik, Metrics Server and Local Path Provisioner were Running.
+
+7. Image import:
+   - Imported inventory-api:v1 into the ckad cluster.
+   - Imported inventory-api:v2 into the ckad cluster.
+   - Verified both images with crictl on k3d-ckad-server-0.
+
+8. Pod and YAML:
+   - Created inventory-test Pod using inventory-api:v1.
+   - Pod reached Running and Ready (1/1).
+   - Generated manifests/pod-skeleton.yaml using kubectl run --dry-run=client.
+   - Deleted inventory-test successfully.
+   - Verified no Pods remained in the default namespace.
+
+9. Environment limitation:
+   - Only one Kubernetes server node was available; no worker/agent node was created.
+   - Image verification was performed on the available server node.

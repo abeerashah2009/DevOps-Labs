@@ -1,0 +1,43 @@
+Task 3: Multi-Container Workloads with Persistent Storage and Hardened Security
+
+1. Redis
+- PVC: redis-data
+- Storage: 1Gi, ReadWriteOnce, local-path
+- PVC status: Bound
+- Redis Deployment rollout: Successful
+- Redis Pod: Running
+- Redis Service: Created
+
+2. Inventory API
+- ServiceAccount: inventory-api
+- Automatic ServiceAccount token mounting: Disabled
+- Replicas: 3
+- Rolling update: maxSurge 1, maxUnavailable 0
+- Server-side dry-run: Successful
+- Deployment rollout: Successful
+- All 3 Pods: 2/2 Running
+- API Service: ClusterIP, port 80
+
+3. API verification
+- Redis connectivity init container: redis is reachable
+- GET /: Successful
+- GET /config: Successful
+- POST /items/widget: Successful, count 1
+- Service endpoints: 3 API Pod endpoints
+
+4. Security verification
+- Pod runAsNonRoot: true
+- UID/GID: 10001
+- seccompProfile: RuntimeDefault
+- allowPrivilegeEscalation: false
+- readOnlyRootFilesystem: true
+- capabilities.drop: ALL
+- Writing to root filesystem: Denied as expected
+- ServiceAccount token directory: Not mounted as expected
+- API Deployment PodSecurity warning: None
+
+5. Notes
+- Redis Pod generated the expected restricted Pod Security warning.
+- Two log-shipper containers initially reported the log file missing.
+- The log file subsequently appeared and one log-shipper followed it successfully.
+- Cluster currently uses one server node and zero agent nodes due to VM resources.

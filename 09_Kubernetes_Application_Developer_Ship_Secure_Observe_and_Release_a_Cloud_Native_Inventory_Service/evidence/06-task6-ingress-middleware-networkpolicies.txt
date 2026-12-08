@@ -1,0 +1,93 @@
+TASK 6: INGRESS, TRAEFIK MIDDLEWARE AND NETWORK POLICIES
+Date: 2026-12-08T11:00:28+00:00
+
+===== TRAEFIK CRDS AND INGRESS CLASS =====
+ingressroutes.traefik.io                2026-12-08T10:38:35Z
+ingressroutetcps.traefik.io             2026-12-08T10:38:35Z
+ingressrouteudps.traefik.io             2026-12-08T10:38:35Z
+middlewares.traefik.io                  2026-12-08T10:38:35Z
+middlewaretcps.traefik.io               2026-12-08T10:38:35Z
+serverstransports.traefik.io            2026-12-08T10:38:35Z
+serverstransporttcps.traefik.io         2026-12-08T10:38:35Z
+tlsoptions.traefik.io                   2026-12-08T10:38:35Z
+tlsstores.traefik.io                    2026-12-08T10:38:35Z
+traefikservices.traefik.io              2026-12-08T10:38:35Z
+NAME      CONTROLLER                      PARAMETERS   AGE
+traefik   traefik.io/ingress-controller   <none>       21m
+
+===== INGRESS RESOURCE =====
+NAME        CLASS     HOSTS             ADDRESS      PORTS   AGE
+inventory   traefik   inventory.local   172.18.0.2   80      4m
+
+===== INGRESS RESPONSE AND HEADERS =====
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Served-By: inventory-platform
+No Host header:
+404
+
+===== NETWORK POLICIES =====
+NAME                   POD-SELECTOR        AGE
+allow-api-ingress      app=inventory-api   3m28s
+allow-redis-from-api   app=redis           3m28s
+default-deny-ingress   <none>              3m29s
+Name:         allow-api-ingress
+Namespace:    shop
+Created on:   2026-12-08 10:57:01 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=inventory-api
+  Allowing ingress traffic:
+    To Port: 8080/TCP
+    From:
+      NamespaceSelector: kubernetes.io/metadata.name=kube-system
+      PodSelector: app.kubernetes.io/name=traefik
+    From:
+      PodSelector: access=inventory-client
+  Not affecting egress traffic
+  Policy Types: Ingress
+Name:         allow-redis-from-api
+Namespace:    shop
+Created on:   2026-12-08 10:57:01 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=redis
+  Allowing ingress traffic:
+    To Port: 6379/TCP
+    From:
+      PodSelector: app=inventory-api
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+===== CONNECTIVITY TESTS =====
+API to Redis:
+TCP connection successful
+Client to API:
+HTTP 200
+Client to Redis curl exit:
+7
+Unlabelled probe to API was blocked (HTTP 000, curl exit 7).
+
+===== FINAL POD STATUS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+client                           1/1     Running   0          13m
+inventory-api-5446fd4d66-p9pfh   2/2     Running   0          8m51s
+inventory-api-5446fd4d66-xbx67   2/2     Running   0          8m45s
+inventory-api-5446fd4d66-zzptw   2/2     Running   0          7m57s
+price-service-5fbf567c4-6h4kv    1/1     Running   0          10m
+price-service-5fbf567c4-xxkz9    1/1     Running   0          10m
+redis-57d586848d-wwp7d           1/1     Running   0          11m
+
+NOTES:
+- Traefik Middleware adds X-Served-By and X-Content-Type-Options headers.
+- Ingress tested successfully through kubectl port-forward at localhost:8080.
+- Host port 36767 maps to Kubernetes API port 6443, not HTTP.
+- Default deny ingress and explicit API/Redis ingress policies are applied.
+- API can connect to Redis; client cannot connect to Redis.
+- Unlabelled probe cannot reach the API.
+- Client Pod is labelled access=inventory-client.
+- Client Redis curl returned exit 7 (connection refused), not a timeout.
+- API replicas remain 3/3 healthy.
+- Cluster has one server node and no worker agents due to VM resource limits.

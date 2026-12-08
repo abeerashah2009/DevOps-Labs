@@ -1,0 +1,71 @@
+TASK 7: BATCH WORKLOADS AND RBAC
+Date: 2026-12-08
+Cluster: k3d ckad
+Namespace: shop
+
+1. RBAC
+ServiceAccount: reporter
+Role: inventory-reporter
+RoleBinding: reporter-binding
+
+Verified permissions:
+- list pods: YES
+- get configmaps: YES
+- delete pods: NO
+- list secrets: NO
+- create deployments: NO
+- list pods in default namespace: NO
+
+2. INDEXED JOB
+Manifest: manifests/71-seed-job.yaml
+Job: seed-inventory
+Completion mode: Indexed
+Completions: 5
+Parallelism: 2
+Final status: Complete
+Successful completions: 5/5
+
+Seeded inventory items:
+- apples
+- bananas
+- cherries
+- dates
+- figs
+
+Transient connection-refused errors occurred during initial attempts.
+Curl connection retries were added to the Job. All five indexed completions
+then succeeded and returned successful JSON responses.
+
+3. CRONJOB
+Manifest: manifests/72-report-cronjob.yaml
+CronJob: inventory-report
+Schedule: */1 * * * *
+Concurrency policy: Forbid
+Manual verification Job: report-manual
+Final status: Complete (1/1)
+
+Report output:
+inventory: {"apples":3,"bananas":1,"cherries":1,"dates":1,"figs":1,"widget":1}
+pods-list: 200
+secrets-list: 403
+
+Curl connection retries were added to the inventory request because
+transient connection-refused responses initially caused a blank report.
+The final report returned inventory data successfully.
+
+4. API CONNECTIVITY
+Verified inventory-api Service connectivity from a labelled test Pod.
+Repeated Service requests returned HTTP 200.
+Direct requests to all three API Pod endpoints also returned inventory data.
+
+5. LEGACY CRONJOB API VERSION
+The legacy manifest initially used batch/v1beta1.
+The API server rejected that removed API version.
+The manifest was updated to batch/v1 and server-side dry-run succeeded.
+
+6. RESOURCE LIMITATION
+The local k3d cluster uses one server node and zero agent nodes due to
+the available EC2 instance resources.
+
+Evidence records actual verification results. No credentials or secrets
+are included.

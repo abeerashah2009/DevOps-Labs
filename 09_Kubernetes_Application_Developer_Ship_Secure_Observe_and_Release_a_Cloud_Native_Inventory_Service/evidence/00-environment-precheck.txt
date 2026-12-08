@@ -1,0 +1,12 @@
+LAB 09: Kubernetes Application Developer
+Environment prerequisite verification
+
+Hostname: ip-172-31-10-205
+CPU: 2 vCPU - REQUIREMENT NOT MET
+RAM: 3.7 GiB - REQUIREMENT NOT MET
+Free disk: 21 GB - REQUIREMENT MET
+Docker: 29.9.0 installed
+Docker access: Permission denied
+k3d: Not installed
+
+Status: Environment upgrade required before cluster creation.

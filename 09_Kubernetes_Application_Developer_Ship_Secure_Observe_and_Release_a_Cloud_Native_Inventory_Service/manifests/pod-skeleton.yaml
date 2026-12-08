@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: inventory-skeleton
+  name: inventory-skeleton
+spec:
+  containers:
+  - image: inventory-api:v1
+    name: inventory-skeleton
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Never
+status: {}

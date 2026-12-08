@@ -1,0 +1,48 @@
+Challenge Extension: Kustomize Canary Release
+
+- Built inventory-api:v3 and imported it into the k3d cluster.
+- Created a Kustomize base from the Deployment document only.
+- Created a canary overlay with nameSuffix, track=canary labels,
+  image tag v3, and one replica.
+- Render validation confirmed both inventory-api init and app
+  containers use inventory-api:v3.
+- Applied inventory-api-canary successfully; canary pod became Ready.
+- Stable Deployment remained at 3 replicas using inventory-api:v2.
+- Namespace quota while canary was deployed: 8/15 pods,
+  2950m/4 CPU limits, and 1728Mi/4Gi memory limits.
+- Sent 60 requests through the inventory-api Service:
+  45 responses were v2 and 15 responses were v3 (25% v3 observed).
+- Removed only the canary resources with kubectl delete -k.
+- Stable Deployment and Service were retained.
+- Traffic distribution is observed test output, not a guaranteed
+  fixed percentage for every request sample.
+
+Design note:
+The Service intentionally selects app=inventory-api, allowing it
+to send traffic to both stable and canary pods. For a production
+design, use distinct stable and canary track labels and selectors
+from the start, with a deliberate traffic-splitting mechanism.
+Changing an existing Deployment selector is not a routine in-place
+edit because Deployment selectors are immutable.
+
+===== FINAL DEPLOYMENTS =====
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS        IMAGES                          SELECTOR
+inventory-api   3/3     3            3           41m   app,log-shipper   inventory-api:v2,busybox:1.36   app=inventory-api
+price-service   2/2     2            2           39m   nginx             nginx:1.27-alpine               app=price-service
+redis           1/1     1            1           41m   redis             redis:7.2-alpine                app=redis
+
+===== FINAL API PODS =====
+NAME                                    READY   STATUS        RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+inventory-api-5446fd4d66-p9pfh          2/2     Running       0          37m   10.42.0.23   k3d-ckad-server-0   <none>           <none>
+inventory-api-5446fd4d66-xbx67          2/2     Running       0          36m   10.42.0.24   k3d-ckad-server-0   <none>           <none>
+inventory-api-5446fd4d66-zzptw          2/2     Running       0          36m   10.42.0.25   k3d-ckad-server-0   <none>           <none>
+inventory-api-canary-696477d7bf-kbtld   2/2     Terminating   0          97s   10.42.0.79   k3d-ckad-server-0   <none>           <none>
+
+===== FINAL SERVICE ENDPOINTS =====
+NAME            ENDPOINTS                                         AGE
+inventory-api   10.42.0.23:8080,10.42.0.24:8080,10.42.0.25:8080   41m
+
+===== POST-CLEANUP RESPONSE COUNTS =====
+     10 "version":"v2"
+
+===== FINAL CANARY CHECK =====

@@ -1,0 +1,52 @@
+Task 8: Package and Release with Helm
+Date: 2026-12-08
+
+1. Chart created:
+   chart/inventory/Chart.yaml
+   chart/inventory/values.yaml
+   chart/inventory/templates/secret.yaml
+   chart/inventory/templates/configmap.yaml
+   chart/inventory/templates/redis.yaml
+   chart/inventory/templates/app.yaml
+   chart/inventory/templates/NOTES.txt
+
+2. Validation:
+   helm lint chart/inventory
+   Result: 1 chart linted, 0 chart failed.
+   helm template staging chart/inventory --set image.tag=v2
+   Result: templates rendered; inventory-api:v2 and redis:7.2-alpine shown.
+
+3. Installation:
+   Helm release staging was already installed successfully in shop-staging.
+   A second install attempt returned "cannot re-use a name that is still in use".
+   Existing release status was checked and showed STATUS: deployed, REVISION: 1.
+   Both inventory API and Redis Pods were Running and Ready (1/1).
+
+4. Application test:
+   Port-forward to staging-inventory-api succeeded.
+   HTTP/1.1 200 OK
+   Response:
+   {"greeting":"hello from staging","pod":"staging-inventory-api-59994cd874-mmxkx","service":"inventory-api","version":"v1"}
+
+5. Upgrade:
+   helm upgrade staging ./chart/inventory -n shop-staging --set image.tag=v2 --set replicaCount=2 --set greeting="staging v2 preview" --wait --timeout 3m
+   Result: successful, revision 2.
+   helm get values confirmed tag v2, replicaCount 2, greeting staging v2 preview.
+   Deployment check: 2 inventory-api:v2
+
+6. Rollback:
+   helm rollback staging 1 -n shop-staging --wait --timeout 3m
+   Result: Rollback was a success.
+   Helm history:
+   Revision 1: superseded, Install complete
+   Revision 2: superseded, Upgrade complete
+   Revision 3: deployed, Rollback to 1
+
+7. Final verification:
+   STATUS: deployed
+   REVISION: 3
+   Replicas/image: 1 inventory-api:v1
+   ConfigMap GREETING: hello from staging
+
+8. Note:
+   Cluster retained; no cleanup or Git push performed.
