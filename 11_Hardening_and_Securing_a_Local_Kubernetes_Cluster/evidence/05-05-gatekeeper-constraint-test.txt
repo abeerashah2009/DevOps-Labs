@@ -1,0 +1,14 @@
+===== APPLY REQUIRED LABEL CONSTRAINT =====
+k8srequiredlabels.constraints.gatekeeper.sh/require-owner-label created
+===== WAIT FOR CONSTRAINT =====
+NAME                  ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+require-owner-label   deny                 
+===== TEST POD WITHOUT OWNER LABEL (MUST BE DENIED) =====
+Error from server (Forbidden): pods "gatekeeper-test-denied" is forbidden: violates PodSecurity "restricted:v1.30": allowPrivilegeEscalation != false (container "gatekeeper-test-denied" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "gatekeeper-test-denied" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "gatekeeper-test-denied" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "gatekeeper-test-denied" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+===== TEST POD WITH OWNER LABEL (MUST BE ALLOWED) =====
+Error from server (Forbidden): pods "gatekeeper-test-allowed" is forbidden: violates PodSecurity "restricted:v1.30": allowPrivilegeEscalation != false (container "gatekeeper-test-allowed" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "gatekeeper-test-allowed" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "gatekeeper-test-allowed" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "gatekeeper-test-allowed" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+===== GATEKEEPER EVIDENCE =====
+NAME                AGE
+k8srequiredlabels   18s
+NAME                  ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+require-owner-label   deny                 

@@ -5,3 +5,10 @@
 # Local etcd utility binaries - do not commit
 /10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/bin/etcdctl
 /10_Kubernetes_Administrator_Build_Secure_Operate_and_Recover_a_Multi_Node_Cluster/bin/etcdutl
+/11_Hardening_and_Securing_a_Local_Kubernetes_Cluster/cluster/policies/encryption-config.yaml
+
+# Lab 11 private and local evidence
+/11_Hardening_and_Securing_a_Local_Kubernetes_Cluster/audit.log
+/11_Hardening_and_Securing_a_Local_Kubernetes_Cluster/supply-chain/cosign.key
+/11_Hardening_and_Securing_a_Local_Kubernetes_Cluster/certs/dev-alice.key
+/11_Hardening_and_Securing_a_Local_Kubernetes_Cluster/bin/

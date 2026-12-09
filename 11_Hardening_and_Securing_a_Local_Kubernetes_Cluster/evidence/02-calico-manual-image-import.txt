@@ -1,0 +1,41 @@
+===== EXPORT calico/cni:v3.28.0 =====
+===== IMPORT calico/cni:v3.28.0 INTO secure-lab-control-plane =====
+ctr: open /tmp/calico-cni.tar: no such file or directory
+===== HOST ARCHIVE =====
+-rw------- 1 root root 91M Dec  9 02:36 /tmp/calico-cni.tar
+
+===== NODE TEMP DIRECTORY =====
+total 4.0K
+drwxrwxrwt 2 root root   40 Dec  9 02:24 .
+drwxr-xr-x 1 root root 4.0K Dec  9 02:36 ..
+
+===== COPY AND VERIFY =====
+-rw------- 1 root root 91M Dec  9 02:36 /root/calico-cni.tar
+
+===== IMPORT TEST =====
+unpacking docker.io/calico/cni:v3.28.0 (sha256:cef0c907b8f4cadc63701d371e6f24d325795bcf0be84d6a517e33000ff35f70)...done
+===== EXPORT calico/cni:v3.28.0 =====
+===== IMPORT INTO secure-lab-control-plane =====
+unpacking docker.io/calico/cni:v3.28.0 (sha256:cef0c907b8f4cadc63701d371e6f24d325795bcf0be84d6a517e33000ff35f70)...done
+===== IMPORT INTO secure-lab-worker =====
+unpacking docker.io/calico/cni:v3.28.0 (sha256:cef0c907b8f4cadc63701d371e6f24d325795bcf0be84d6a517e33000ff35f70)...done
+===== EXPORT calico/node:v3.28.0 =====
+===== IMPORT INTO secure-lab-control-plane =====
+unpacking docker.io/calico/node:v3.28.0 (sha256:385bf6391fea031649b8575799248762a2caece86e6e3f33ffee19c0c096e6a8)...done
+===== IMPORT INTO secure-lab-worker =====
+unpacking docker.io/calico/node:v3.28.0 (sha256:385bf6391fea031649b8575799248762a2caece86e6e3f33ffee19c0c096e6a8)...done
+===== EXPORT calico/kube-controllers:v3.28.0 =====
+===== IMPORT INTO secure-lab-control-plane =====
+unpacking docker.io/calico/kube-controllers:v3.28.0 (sha256:8f04e4772a2b3fa752bc7fb98cc89c7fa0ab88a341115ee8c5b6faa4180053fd)...done
+===== IMPORT INTO secure-lab-worker =====
+unpacking docker.io/calico/kube-controllers:v3.28.0 (sha256:8f04e4772a2b3fa752bc7fb98cc89c7fa0ab88a341115ee8c5b6faa4180053fd)...done
+
+===== VERIFY CONTROL PLANE =====
+docker.io/calico/cni                            v3.28.0              107014d9f4c89       94.5MB
+docker.io/calico/kube-controllers               v3.28.0              428d92b022539       35MB
+docker.io/calico/node                           v3.28.0              4e42b6f329bc1       115MB
+
+===== VERIFY WORKER =====
+docker.io/calico/cni                            v3.28.0              107014d9f4c89       94.5MB
+docker.io/calico/kube-controllers               v3.28.0              428d92b022539       35MB
+docker.io/calico/node                           v3.28.0              4e42b6f329bc1       115MB

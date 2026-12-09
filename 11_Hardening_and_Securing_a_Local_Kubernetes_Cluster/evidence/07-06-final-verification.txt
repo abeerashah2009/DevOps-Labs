@@ -1,0 +1,26 @@
+===== TASK 7 FINAL VERIFICATION =====
+===== FALCO DAEMONSET =====
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          21m
+===== FALCO PODS =====
+NAME          READY   STATUS    RESTARTS   AGE     IP               NODE                       NOMINATED NODE   READINESS GATES
+falco-qrct9   2/2     Running   0          8m10s   192.168.74.150   secure-lab-worker          <none>           <none>
+falco-qt5zd   2/2     Running   0          8m27s   192.168.49.73    secure-lab-control-plane   <none>           <none>
+===== CUSTOM RULE LOADED =====
+Found 2 pods, using pod/falco-qt5zd
+Wed Dec 09 03:59:22 2026:    /etc/falco/rules.d/shop-rules.yaml | schema validation: ok
+Wed Dec 09 03:59:22 2026: Opening 'syscall' source with modern BPF probe.
+===== PACKAGE MANAGER DETECTION COUNT =====
+0
+===== AUDIT EXEC EVENT COUNT =====
+42
+===== ATTACKER POD =====
+NAME       READY   STATUS    RESTARTS   AGE
+attacker   1/1     Running   0          106s
+===== EVIDENCE FILES =====
+-rw-rw-r-- 1 ubuntu ubuntu  363 Dec  9 03:45 evidence/07-02-falco-install.txt
+-rw-rw-r-- 1 ubuntu ubuntu 1.2K Dec  9 04:06 evidence/07-03-attack-simulation.txt
+-rw-rw-r-- 1 ubuntu ubuntu 1.5K Dec  9 04:07 evidence/07-05-audit-forensics.txt
+-rw-rw-r-- 1 ubuntu ubuntu 1.1K Dec  9 04:07 evidence/07-06-final-verification.txt
+===== AUDIT LOG =====
+11848 audit.log

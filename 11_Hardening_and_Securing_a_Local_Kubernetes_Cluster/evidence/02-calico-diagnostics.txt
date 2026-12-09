@@ -1,0 +1,158 @@
+===== CALICO POD STATUS =====
+NAME                                               READY   STATUS                  RESTARTS   AGE     IP           NODE                       NOMINATED NODE   READINESS GATES
+calico-kube-controllers-564985c589-gp5tg           0/1     Pending                 0          5m25s   <none>       <none>                     <none>           <none>
+calico-node-4prr4                                  0/1     Init:ImagePullBackOff   0          5m25s   172.18.0.3   secure-lab-worker          <none>           <none>
+calico-node-bxp4t                                  0/1     Init:ImagePullBackOff   0          5m25s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+coredns-7db6d8ff4d-76hrx                           0/1     Pending                 0          9m14s   <none>       <none>                     <none>           <none>
+coredns-7db6d8ff4d-8sr2j                           0/1     Pending                 0          9m14s   <none>       <none>                     <none>           <none>
+etcd-secure-lab-control-plane                      1/1     Running                 0          9m30s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-apiserver-secure-lab-control-plane            1/1     Running                 0          9m30s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-controller-manager-secure-lab-control-plane   1/1     Running                 0          9m30s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-proxy-mg25l                                   1/1     Running                 0          9m14s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-proxy-vtx8v                                   1/1     Running                 0          9m10s   172.18.0.3   secure-lab-worker          <none>           <none>
+kube-scheduler-secure-lab-control-plane            1/1     Running                 0          9m30s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+
+===== CALICO NODE POD DETAILS =====
+      FELIX_IPINIPMTU:                    <set to the key 'veth_mtu' of config map 'calico-config'>  Optional: false
+      FELIX_VXLANMTU:                     <set to the key 'veth_mtu' of config map 'calico-config'>  Optional: false
+      FELIX_WIREGUARDMTU:                 <set to the key 'veth_mtu' of config map 'calico-config'>  Optional: false
+      CALICO_DISABLE_FILE_LOGGING:        true
+      FELIX_DEFAULTENDPOINTTOHOSTACTION:  ACCEPT
+      FELIX_IPV6SUPPORT:                  false
+      FELIX_HEALTHENABLED:                true
+    Mounts:
+      /host/etc/cni/net.d from cni-net-dir (rw)
+      /lib/modules from lib-modules (ro)
+      /run/xtables.lock from xtables-lock (rw)
+      /sys/fs/bpf from bpffs (rw)
+      /var/lib/calico from var-lib-calico (rw)
+      /var/log/calico/cni from cni-log-dir (ro)
+      /var/run/calico from var-run-calico (rw)
+      /var/run/nodeagent from policysync (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9j57w (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 False 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  lib-modules:
+    Type:          HostPath (bare host directory volume)
+    Path:          /lib/modules
+    HostPathType:  
+  var-run-calico:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/run/calico
+    HostPathType:  
+  var-lib-calico:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/lib/calico
+    HostPathType:  
+  xtables-lock:
+    Type:          HostPath (bare host directory volume)
+    Path:          /run/xtables.lock
+    HostPathType:  FileOrCreate
+  sys-fs:
+    Type:          HostPath (bare host directory volume)
+    Path:          /sys/fs/
+    HostPathType:  DirectoryOrCreate
+  bpffs:
+    Type:          HostPath (bare host directory volume)
+    Path:          /sys/fs/bpf
+    HostPathType:  Directory
+  nodeproc:
+    Type:          HostPath (bare host directory volume)
+    Path:          /proc
+    HostPathType:  
+  cni-bin-dir:
+    Type:          HostPath (bare host directory volume)
+    Path:          /opt/cni/bin
+    HostPathType:  
+  cni-net-dir:
+    Type:          HostPath (bare host directory volume)
+    Path:          /etc/cni/net.d
+    HostPathType:  
+  cni-log-dir:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/log/calico/cni
+    HostPathType:  
+  host-local-net-dir:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/lib/cni/networks
+    HostPathType:  
+  policysync:
+    Type:          HostPath (bare host directory volume)
+    Path:          /var/run/nodeagent
+    HostPathType:  DirectoryOrCreate
+  kube-api-access-9j57w:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              kubernetes.io/os=linux
+Tolerations:                 :NoSchedule op=Exists
+                             :NoExecute op=Exists
+                             CriticalAddonsOnly op=Exists
+                             node.kubernetes.io/disk-pressure:NoSchedule op=Exists
+                             node.kubernetes.io/memory-pressure:NoSchedule op=Exists
+                             node.kubernetes.io/network-unavailable:NoSchedule op=Exists
+                             node.kubernetes.io/not-ready:NoExecute op=Exists
+                             node.kubernetes.io/pid-pressure:NoSchedule op=Exists
+                             node.kubernetes.io/unreachable:NoExecute op=Exists
+                             node.kubernetes.io/unschedulable:NoSchedule op=Exists
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  5m26s                  default-scheduler  Successfully assigned kube-system/calico-node-bxp4t to secure-lab-control-plane
+  Normal   Pulling    4m7s (x4 over 5m25s)   kubelet            Pulling image "docker.io/calico/cni:v3.28.0"
+  Warning  Failed     4m7s (x4 over 5m25s)   kubelet            Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     4m7s (x4 over 5m25s)   kubelet            Error: ErrImagePull
+  Warning  Failed     3m40s (x6 over 5m25s)  kubelet            Error: ImagePullBackOff
+  Normal   BackOff    15s (x20 over 5m25s)   kubelet            Back-off pulling image "docker.io/calico/cni:v3.28.0"
+
+===== CALICO NODE LOGS =====
+----- pod/calico-node-4prr4 -----
+Error from server (BadRequest): container "install-cni" in pod "calico-node-4prr4" is waiting to start: PodInitializing
+----- pod/calico-node-bxp4t -----
+Error from server (BadRequest): container "calico-node" in pod "calico-node-bxp4t" is waiting to start: PodInitializing
+
+===== CALICO EVENTS =====
+9m15s       Normal    SuccessfulCreate    replicaset/coredns-7db6d8ff4d                          Created pod: coredns-7db6d8ff4d-8sr2j
+9m15s       Normal    Scheduled           pod/kube-proxy-mg25l                                   Successfully assigned kube-system/kube-proxy-mg25l to secure-lab-control-plane
+9m15s       Normal    SuccessfulCreate    replicaset/coredns-7db6d8ff4d                          Created pod: coredns-7db6d8ff4d-76hrx
+9m14s       Normal    Created             pod/kube-proxy-mg25l                                   Created container kube-proxy
+9m13s       Normal    Started             pod/kube-proxy-mg25l                                   Started container kube-proxy
+9m11s       Normal    SuccessfulCreate    daemonset/kube-proxy                                   Created pod: kube-proxy-vtx8v
+9m10s       Normal    Scheduled           pod/kube-proxy-vtx8v                                   Successfully assigned kube-system/kube-proxy-vtx8v to secure-lab-worker
+9m9s        Normal    Pulled              pod/kube-proxy-vtx8v                                   Container image "registry.k8s.io/kube-proxy:v1.30.0" already present on machine
+9m8s        Normal    Started             pod/kube-proxy-vtx8v                                   Started container kube-proxy
+9m8s        Normal    Created             pod/kube-proxy-vtx8v                                   Created container kube-proxy
+5m27s       Normal    NoPods              poddisruptionbudget/calico-kube-controllers            No matching pods found
+5m26s       Warning   FailedScheduling    pod/calico-kube-controllers-564985c589-gp5tg           0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+5m26s       Normal    SuccessfulCreate    replicaset/calico-kube-controllers-564985c589          Created pod: calico-kube-controllers-564985c589-gp5tg
+5m26s       Normal    SuccessfulCreate    daemonset/calico-node                                  Created pod: calico-node-4prr4
+5m26s       Normal    SuccessfulCreate    daemonset/calico-node                                  Created pod: calico-node-bxp4t
+5m26s       Normal    Scheduled           pod/calico-node-4prr4                                  Successfully assigned kube-system/calico-node-4prr4 to secure-lab-worker
+5m26s       Normal    ScalingReplicaSet   deployment/calico-kube-controllers                     Scaled up replica set calico-kube-controllers-564985c589 to 1
+5m26s       Normal    Scheduled           pod/calico-node-bxp4t                                  Successfully assigned kube-system/calico-node-bxp4t to secure-lab-control-plane
+4m9s        Warning   Failed              pod/calico-node-4prr4                                  Error: ErrImagePull
+4m9s        Normal    Pulling             pod/calico-node-4prr4                                  Pulling image "docker.io/calico/cni:v3.28.0"
+4m9s        Warning   Failed              pod/calico-node-4prr4                                  Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+4m7s        Warning   Failed              pod/calico-node-bxp4t                                  Error: ErrImagePull
+4m7s        Warning   Failed              pod/calico-node-bxp4t                                  Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+4m7s        Normal    Pulling             pod/calico-node-bxp4t                                  Pulling image "docker.io/calico/cni:v3.28.0"
+4m          Warning   FailedScheduling    pod/coredns-7db6d8ff4d-8sr2j                           0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+4m          Warning   FailedScheduling    pod/coredns-7db6d8ff4d-76hrx                           0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+3m41s       Warning   Failed              pod/calico-node-4prr4                                  Error: ImagePullBackOff
+3m40s       Warning   Failed              pod/calico-node-bxp4t                                  Error: ImagePullBackOff
+19s         Normal    BackOff             pod/calico-node-4prr4                                  Back-off pulling image "docker.io/calico/cni:v3.28.0"
+15s         Normal    BackOff             pod/calico-node-bxp4t                                  Back-off pulling image "docker.io/calico/cni:v3.28.0"
+
+===== NODE STATUS =====
+NAME                       STATUS     ROLES           AGE     VERSION
+secure-lab-control-plane   NotReady   control-plane   9m33s   v1.30.0
+secure-lab-worker          NotReady   <none>          9m11s   v1.30.0

@@ -1,0 +1,35 @@
+===== LAB 11: ENVIRONMENT PRE-CHECK =====
+Wed Dec  9 02:19:41 UTC 2026
+
+===== HOST =====
+ip-172-31-10-188
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+
+===== RESOURCES =====
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.3Gi       1.5Gi        13Mi       1.2Gi       2.5Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  7.8G   21G  28% /
+
+===== DOCKER =====
+Docker version 29.9.0, build f415da8
+active
+Docker Root Dir: 
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+
+===== EXISTING TOOLS =====
+kind      kubectl   /home/ubuntu/.local/bin/kubectl
+helm      /usr/sbin/helm
+trivy     cosign    kubesec   jq        /usr/bin/jq
+openssl   /usr/bin/openssl
+curl      /usr/bin/curl
+
+===== REPOSITORY =====
+?? 11_Hardening_and_Securing_a_Local_Kubernetes_Cluster/

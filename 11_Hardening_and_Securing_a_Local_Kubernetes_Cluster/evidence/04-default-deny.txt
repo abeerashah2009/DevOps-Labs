@@ -1,0 +1,9 @@
+===== APPLY DEFAULT DENY =====
+networkpolicy.networking.k8s.io/default-deny-all created
+===== WEB TO API AFTER DEFAULT DENY =====
+000
+command terminated with exit code 28
+exit=28
+===== DNS CHECK (EXPECTED TIMEOUT) =====
+
+command terminated with exit code 1

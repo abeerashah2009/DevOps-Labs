@@ -1,0 +1,41 @@
+===== INIT CONTAINER IMAGE =====
+webhook-probe-post  curlimages/curl:7.83.1
+===== POD EVENTS =====
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-bsrrm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 False 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  cert:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  gatekeeper-webhook-server-cert
+    Optional:    false
+  kube-api-access-bsrrm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              kubernetes.io/os=linux
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  5m25s                  default-scheduler  Successfully assigned gatekeeper-system/gatekeeper-update-namespace-label-242xs to secure-lab-worker
+  Warning  Failed     4m8s (x6 over 5m23s)   kubelet            Error: ImagePullBackOff
+  Normal   Pulling    3m53s (x4 over 5m24s)  kubelet            Pulling image "curlimages/curl:7.83.1"
+  Warning  Failed     3m53s (x4 over 5m24s)  kubelet            Failed to pull image "curlimages/curl:7.83.1": failed to pull and unpack image "docker.io/curlimages/curl:7.83.1": failed to resolve reference "docker.io/curlimages/curl:7.83.1": failed to do request: Head "https://registry-1.docker.io/v2/curlimages/curl/manifests/7.83.1": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     3m53s (x4 over 5m24s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    12s (x22 over 5m23s)   kubelet            Back-off pulling image "curlimages/curl:7.83.1"
+===== HELM RELEASE =====
+NAME      	NAMESPACE        	REVISION	UPDATED                                	STATUS	CHART            	APP VERSION
+gatekeeper	gatekeeper-system	1       	2026-12-09 03:28:36.794687371 +0000 UTC	failed	gatekeeper-3.16.3	v3.16.3    

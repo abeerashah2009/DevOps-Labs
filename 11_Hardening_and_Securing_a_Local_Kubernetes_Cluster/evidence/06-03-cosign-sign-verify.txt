@@ -1,0 +1,15 @@
+===== GENERATE COSIGN KEYS =====
+Private key written to cosign.key
+Public key written to cosign.pub
+===== SIGN IMAGE DIGEST =====
+Pushing signature to: localhost:5001/shop-web
+===== VERIFY SIGNATURE =====
+WARNING: Skipping tlog verification is an insecure practice that lacks of transparency and auditability verification for the signature.
+
+Verification for localhost:5001/shop-web@sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+
+[{"critical":{"identity":{"docker-reference":"localhost:5001/shop-web"},"image":{"docker-manifest-digest":"sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a"},"type":"cosign container image signature"},"optional":null}]
+COSIGN_SIGNATURE_VERIFICATION=PASSED

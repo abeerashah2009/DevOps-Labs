@@ -1,0 +1,12 @@
+===== TASK 5.1: INSTALL GATEKEEPER =====
+"gatekeeper" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "gatekeeper" chart repository
+Update Complete. ⎈Happy Helming!⎈
+Error: INSTALLATION FAILED: failed pre-install: 1 error occurred:
+	* timed out waiting for the condition
+
+
+===== GATEKEEPER PODS =====
+NAME                                READY   STATUS             RESTARTS   AGE
+gatekeeper-update-crds-hook-h6htr   0/1     ImagePullBackOff   0          5m

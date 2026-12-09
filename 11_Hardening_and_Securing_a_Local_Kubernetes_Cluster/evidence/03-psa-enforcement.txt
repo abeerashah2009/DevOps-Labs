@@ -1,0 +1,6 @@
+===== TASK 3.1: RESTRICTED POD SECURITY ADMISSION =====
+namespace/shop labeled
+NAME   STATUS   AGE   LABELS
+shop   Active   83s   kubernetes.io/metadata.name=shop,owner=platform-team,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=v1.30,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+===== TASK 3.2: INSECURE POD REJECTION TEST =====
+Error from server (Forbidden): error when creating "manifests/insecure-pod.yaml": pods "insecure" is forbidden: violates PodSecurity "restricted:v1.30": host namespaces (hostNetwork=true), privileged (container "app" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container "app" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "app" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "app" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "app" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")

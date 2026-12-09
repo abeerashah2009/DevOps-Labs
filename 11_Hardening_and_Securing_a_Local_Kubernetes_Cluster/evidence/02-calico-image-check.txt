@@ -1,0 +1,17 @@
+===== HOST PROXY SETTINGS =====
+no_proxy=pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com
+https_proxy=http://127.0.0.1:8097
+NO_PROXY=pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com
+HTTPS_PROXY=http://127.0.0.1:8097
+HTTP_PROXY=http://127.0.0.1:8097
+http_proxy=http://127.0.0.1:8097
+
+===== REQUIRED CALICO IMAGES =====
+INIT: docker.io/calico/cni:v3.28.0
+INIT: docker.io/calico/cni:v3.28.0
+INIT: docker.io/calico/node:v3.28.0
+MAIN: docker.io/calico/node:v3.28.0
+CONTROLLER: docker.io/calico/kube-controllers:v3.28.0
+
+===== DOCKER IMAGE PULL TEST =====
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock

@@ -1,0 +1,11 @@
+===== INSTALL PINNED LAB TOOLS =====
+
+===== VERSION VERIFICATION =====
+kind v0.23.0 go1.21.10 linux/amd64
+Client Version: v1.36.2
+v3.15.2+g1a500d5
+Version: 0.69.3
+GitVersion:    v2.2.4
+version 2.14.0
+git commit edd68f6ffde5651c1c1460a8b6d83c7f62e4f5aa
+build date 2023-11-21T15:48:03Z

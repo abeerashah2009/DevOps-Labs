@@ -1,0 +1,21 @@
+===== VERIFY COSIGN SIGNATURE =====
+WARNING: Skipping tlog verification is an insecure practice that lacks of transparency and auditability verification for the signature.
+
+Verification for localhost:5001/shop-web@sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+
+[{"critical":{"identity":{"docker-reference":"localhost:5001/shop-web"},"image":{"docker-manifest-digest":"sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a"},"type":"cosign container image signature"},"optional":null}]
+===== VERIFY DEPLOYED IMAGE =====
+localhost:5001/shop-web:1.0.0
+===== VERIFY POD SECURITY =====
+{"runAsNonRoot":true,"runAsUser":101,"seccompProfile":{"type":"RuntimeDefault"}}
+{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}
+===== VERIFY STOREFRONT HTTP RESPONSE =====
+E1209 03:44:19.333554  265101 websocket.go:296] Unknown stream id 1, discarding message
+<html><body><h1>ShopFast Storefront v1.0.0</h1></body></html>
+
+===== VERIFY OWNER LABEL =====
+NAME                          READY   STATUS    RESTARTS   AGE   LABELS
+storefront-544b7fcd8b-ln8k9   1/1     Running   0          26s   app=storefront,owner=platform-team,pod-template-hash=544b7fcd8b

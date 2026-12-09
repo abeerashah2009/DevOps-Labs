@@ -1,0 +1,149 @@
+===== PRE-PULL REQUIRED IMAGES =====
+
+===== kindest/node:v1.30.0 =====
+v1.30.0: Pulling from kindest/node
+ed30103f792f: Pulling fs layer
+11fdf21a1da7: Pulling fs layer
+11fdf21a1da7: Download complete
+ed30103f792f: Download complete
+11fdf21a1da7: Pull complete
+ed30103f792f: Pull complete
+Digest: sha256:047357ac0cfea04663786a612ba1eaba9702bef25227a794b52890dd8bcd692e
+Status: Downloaded newer image for kindest/node:v1.30.0
+docker.io/kindest/node:v1.30.0
+
+===== registry:2.8.3 =====
+2.8.3: Pulling from library/registry
+6d464ea18732: Pulling fs layer
+bbbdd6c6894b: Pulling fs layer
+44cf07d57ee4: Pulling fs layer
+8e82f80af0de: Pulling fs layer
+3493bf46cdec: Pulling fs layer
+3493bf46cdec: Download complete
+bbbdd6c6894b: Download complete
+6d464ea18732: Download complete
+44cf07d57ee4: Download complete
+32a76c78501f: Download complete
+8e82f80af0de: Download complete
+b537bf6d1146: Download complete
+44cf07d57ee4: Pull complete
+bbbdd6c6894b: Pull complete
+8e82f80af0de: Pull complete
+3493bf46cdec: Pull complete
+6d464ea18732: Pull complete
+Digest: sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+Status: Downloaded newer image for registry:2.8.3
+docker.io/library/registry:2.8.3
+
+===== nginxinc/nginx-unprivileged:1.27-alpine =====
+1.27-alpine: Pulling from nginxinc/nginx-unprivileged
+400c1de759f4: Pulling fs layer
+f18232174bc9: Pulling fs layer
+048c29a61317: Pulling fs layer
+8f7ead5f2dc0: Pulling fs layer
+b16687ec2b7b: Pulling fs layer
+f79056b7935e: Pulling fs layer
+513bae533eb2: Pulling fs layer
+576fe098e846: Pulling fs layer
+945f5aaec3d7: Pulling fs layer
+b16687ec2b7b: Download complete
+048c29a61317: Download complete
+8f7ead5f2dc0: Download complete
+513bae533eb2: Download complete
+576fe098e846: Download complete
+945f5aaec3d7: Download complete
+400c1de759f4: Download complete
+f79056b7935e: Download complete
+f18232174bc9: Download complete
+ebcecd269748: Download complete
+f18232174bc9: Pull complete
+513bae533eb2: Pull complete
+576fe098e846: Pull complete
+945f5aaec3d7: Pull complete
+b16687ec2b7b: Pull complete
+048c29a61317: Pull complete
+8f7ead5f2dc0: Pull complete
+f79056b7935e: Pull complete
+400c1de759f4: Pull complete
+Digest: sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+Status: Downloaded newer image for nginxinc/nginx-unprivileged:1.27-alpine
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+
+===== curlimages/curl:8.8.0 =====
+8.8.0: Pulling from curlimages/curl
+4ca545ee6d5d: Pulling fs layer
+4abcf2066143: Pulling fs layer
+e52d86b3391d: Pulling fs layer
+4ca545ee6d5d: Download complete
+4abcf2066143: Download complete
+e52d86b3391d: Download complete
+4abcf2066143: Pull complete
+4ca545ee6d5d: Pull complete
+e52d86b3391d: Pull complete
+Digest: sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+Status: Downloaded newer image for curlimages/curl:8.8.0
+docker.io/curlimages/curl:8.8.0
+
+===== alpine:3.20 =====
+3.20: Pulling from library/alpine
+25f1d6b1951a: Pulling fs layer
+25f1d6b1951a: Download complete
+3a030ca3f633: Download complete
+d4050d56ebf2: Download complete
+25f1d6b1951a: Pull complete
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Downloaded newer image for alpine:3.20
+docker.io/library/alpine:3.20
+
+===== aquasec/kube-bench:v0.8.0 =====
+v0.8.0: Pulling from aquasec/kube-bench
+c7af654c960b: Pulling fs layer
+d25f557d7f31: Pulling fs layer
+b69297cb5bee: Pulling fs layer
+da2dc4c7d0c3: Pulling fs layer
+1efb9e6c793b: Pulling fs layer
+769d4bde4d90: Pulling fs layer
+17577cd3e9f0: Pulling fs layer
+aea1675ed4f9: Pulling fs layer
+9ba649a6ce29: Pulling fs layer
+123ede8dd08b: Pulling fs layer
+0014b6ffff88: Pulling fs layer
+58e71ca168ad: Pulling fs layer
+769d4bde4d90: Download complete
+aea1675ed4f9: Download complete
+1efb9e6c793b: Download complete
+17577cd3e9f0: Download complete
+123ede8dd08b: Download complete
+b69297cb5bee: Download complete
+c7af654c960b: Download complete
+58e71ca168ad: Download complete
+d25f557d7f31: Download complete
+da2dc4c7d0c3: Download complete
+8c3219df1331: Download complete
+9ba649a6ce29: Download complete
+d25f557d7f31: Pull complete
+da2dc4c7d0c3: Pull complete
+0014b6ffff88: Download complete
+1efb9e6c793b: Pull complete
+769d4bde4d90: Pull complete
+aea1675ed4f9: Pull complete
+17577cd3e9f0: Pull complete
+123ede8dd08b: Pull complete
+b69297cb5bee: Pull complete
+0014b6ffff88: Pull complete
+58e71ca168ad: Pull complete
+9ba649a6ce29: Pull complete
+c7af654c960b: Pull complete
+Digest: sha256:ea3e33bc3c4e6613f0a772ee229d5226387af6d048c0ff454aaea81658cb53b9
+Status: Downloaded newer image for aquasec/kube-bench:v0.8.0
+docker.io/aquasec/kube-bench:v0.8.0
+
+===== AVAILABLE IMAGES =====
+REPOSITORY:TAG                            SIZE
+alpine:3.20                               12.2MB
+hello-world:latest                        25.9kB
+nginxinc/nginx-unprivileged:1.27-alpine   73.7MB
+aquasec/kube-bench:v0.8.0                 194MB
+curlimages/curl:8.8.0                     35.2MB
+kindest/node:v1.30.0                      1.41GB
+registry:2.8.3                            37.4MB

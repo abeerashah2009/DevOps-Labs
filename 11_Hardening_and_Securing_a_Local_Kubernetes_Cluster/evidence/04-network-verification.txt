@@ -1,0 +1,16 @@
+===== NETWORK POLICY LIST =====
+NAME                 POD-SELECTOR   AGE
+allow-dns-egress     <none>         18s
+api-allow-from-web   app=api        18s
+default-deny-all     <none>         29s
+web-allow-to-api     app=web        18s
+===== WEB -> API (EXPECTED 200) =====
+200
+===== ROGUE -> API (EXPECTED 000) =====
+000
+command terminated with exit code 28
+===== WEB -> INTERNET (EXPECTED 000) =====
+000
+command terminated with exit code 28
+===== ROGUE DNS (EXPECTED OK) =====
+ok

@@ -1,0 +1,29 @@
+===== TASK 7.5: AUDIT LOG FORENSICS =====
+===== COPY AUDIT LOG =====
+===== AUDIT LOG SIZE =====
+11806 audit.log
+===== Q1: WHO OPENED EXEC INTO SANDBOX? =====
+jq: parse error: Invalid numeric literal at line 1, column 11
+===== Q2: DENIED REQUESTS BY dev-alice =====
+jq: parse error: Invalid numeric literal at line 1, column 11
+===== Q3: CREATE AND DELETE TEMP SECRET =====
+secret/temp-token created
+secret "temp-token" deleted
+===== SECRET DELETE AUDIT EVENT =====
+{"user":"kubernetes-admin","namespace":"shop","name":"temp-token","code":200}
+===== CHECK SECRET VALUE NOT IN AUDIT LOG =====
+Sample secret string not found in audit log
+===== REFRESH CLEAN AUDIT LOG =====
+===== VERIFY JSON FORMAT =====
+{"kind":"Event","apiVersion":"audit.k8s.io/v1","level":"Metadata"}
+===== Q1: WHO OPENED EXEC INTO SANDBOX? =====
+{"time":"2026-12-09T04:05:58.471596Z","user":"kubernetes-admin","pod":"attacker","code":101}
+{"time":"2026-12-09T04:05:58.760604Z","user":"kubernetes-admin","pod":"attacker","code":101}
+{"time":"2026-12-09T04:05:58.760604Z","user":"kubernetes-admin","pod":"attacker","code":101}
+{"time":"2026-12-09T04:06:24.409666Z","user":"kubernetes-admin","pod":"attacker","code":101}
+{"time":"2026-12-09T04:06:24.409666Z","user":"kubernetes-admin","pod":"attacker","code":101}
+===== Q2: DENIED REQUESTS BY dev-alice =====
+===== Q3: SECRET DELETE EVENT =====
+{"user":"kubernetes-admin","namespace":"shop","name":"temp-token","code":200}
+===== ACTUAL SECRET VALUE CHECK =====
+Literal abc not found in audit log

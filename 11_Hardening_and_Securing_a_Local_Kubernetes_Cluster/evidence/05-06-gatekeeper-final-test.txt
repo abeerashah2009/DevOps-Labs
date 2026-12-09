@@ -1,0 +1,11 @@
+===== MISSING OWNER LABEL: EXPECTED GATEKEEPER DENIAL =====
+Error from server (Forbidden): error when creating "/tmp/gk-denied.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [require-owner-label] Missing required label: owner
+===== OWNER LABEL PRESENT: EXPECTED ADMISSION =====
+pod/gatekeeper-test-allowed created (server dry run)
+===== GATEKEEPER STATUS =====
+NAME                                             READY   STATUS      RESTARTS   AGE
+gatekeeper-audit-78cdfcc9f9-hg554                1/1     Running     0          8m2s
+gatekeeper-controller-manager-54657846d8-hw5kc   1/1     Running     0          8m2s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed   0          2m11s
+NAME                  ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+require-owner-label   deny                 

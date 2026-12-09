@@ -1,0 +1,97 @@
+===== PULL MISSING CURL IMAGE ON WORKER =====
+docker.io/curlimages/curl:7.83.1: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                    total:   0.0 B (0.0 B/s)                                         
+docker.io/curlimages/curl:7.83.1:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b: waiting        |[32m[0m--------------------------------------| 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/curlimages/curl:7.83.1:                                              resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b: downloading    |[32m[0m--------------------------------------|    0.0 B/2.0 KiB 
+elapsed: 0.3 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/curlimages/curl:7.83.1:                                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:44f9a5ebb0b998f33a6e1a83ca41adebdc4d6abfaa0705094e755d7f67ab3839: downloading    |[32m[0m--------------------------------------|    0.0 B/2.8 KiB 
+elapsed: 0.4 s                                                                    total:  2.0 Ki (4.9 KiB/s)                                       
+docker.io/curlimages/curl:7.83.1:                                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:44f9a5ebb0b998f33a6e1a83ca41adebdc4d6abfaa0705094e755d7f67ab3839: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b518d4c718b94db79a928f7ae4e7a53e57b22a1d9a5f2f89de664d5306c88a63:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  290.0 B/290.0 B   
+config-sha256:0e88798890db40bbf98a855d740869178056b769690c2d59e0bc42b8fd23e49e:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  6.5 KiB/6.5 KiB   
+layer-sha256:df9b9388f04ad6279a7410b85cedfdcb2208c0a003da7ab5613af71079148139:    downloading    |[32m[0m--------------------------------------|    0.0 B/2.7 MiB   
+layer-sha256:f4b0e2339b58c02b24ea42f563f3360341afcdac61ad4e3d51ee6ed4692567ba:    downloading    |[32m[0m--------------------------------------|    0.0 B/2.2 MiB   
+layer-sha256:abcaf1b9afaa5adcc12bc55f873f1a0ada5a7fbea0f8df9ed9dc20d3462bcbf4:    downloading    |[32m[0m--------------------------------------|    0.0 B/60.5 KiB  
+layer-sha256:dbd5e2768f7ee27c44edb890db23cd278a25a9785b060c52932ec093e54c41e7:    downloading    |[32m[0m--------------------------------------|    0.0 B/594.6 KiB 
+layer-sha256:0ad295d0a688385a3e84c3eb40c62f289a40a9807d282cec2d95effa33b9457f:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.2 KiB   
+layer-sha256:31db9550aab737b3f6aeffdd26340c9a46fb91aae5235c058fd3881ac17725d0:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:8dcd09f68f52b546b45e8c6da771299411ed6e73cf4f002d0f7d525f5054bc95:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:d965edbd7efdfa645c06d1f00e5a35f262e8ccf23b14d679f622088e1688a329:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:0237885c34f4be676437a8cc8538bb7683b307863186adf1204e21357140b631:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:38ca795575a6afd7a3e54940b0e00433da28ffd0e7fc1e4cb7c06838847c6ff0:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:1408954269f7797d046638d090130264ec5b8fa34fd69d21672a3360efe9f4c0:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  160.0 B/160.0 B 
+elapsed: 0.5 s                                                                    total:  11.7 K (21.7 KiB/s)                                      
+docker.io/curlimages/curl:7.83.1:                                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:44f9a5ebb0b998f33a6e1a83ca41adebdc4d6abfaa0705094e755d7f67ab3839: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b518d4c718b94db79a928f7ae4e7a53e57b22a1d9a5f2f89de664d5306c88a63:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:0e88798890db40bbf98a855d740869178056b769690c2d59e0bc42b8fd23e49e:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  6.5 KiB/6.5 KiB   
+layer-sha256:df9b9388f04ad6279a7410b85cedfdcb2208c0a003da7ab5613af71079148139:    downloading    |[32m++++++++++++++++++++++++++++[0m----------|  2.0 MiB/2.7 MiB   
+layer-sha256:f4b0e2339b58c02b24ea42f563f3360341afcdac61ad4e3d51ee6ed4692567ba:    downloading    |[32m++++++++++++++++++++++++++++++++++[0m----|  2.0 MiB/2.2 MiB   
+layer-sha256:abcaf1b9afaa5adcc12bc55f873f1a0ada5a7fbea0f8df9ed9dc20d3462bcbf4:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 60.5 KiB/60.5 KiB  
+layer-sha256:dbd5e2768f7ee27c44edb890db23cd278a25a9785b060c52932ec093e54c41e7:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 594.6 Ki/594.6 KiB 
+layer-sha256:0ad295d0a688385a3e84c3eb40c62f289a40a9807d282cec2d95effa33b9457f:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  1.2 KiB/1.2 KiB   
+layer-sha256:31db9550aab737b3f6aeffdd26340c9a46fb91aae5235c058fd3881ac17725d0:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 119.6 Ki/119.6 KiB 
+layer-sha256:8dcd09f68f52b546b45e8c6da771299411ed6e73cf4f002d0f7d525f5054bc95:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 317.1 Ki/317.1 KiB 
+layer-sha256:d965edbd7efdfa645c06d1f00e5a35f262e8ccf23b14d679f622088e1688a329:    downloading    |[32m[0m--------------------------------------|    0.0 B/150.3 KiB 
+layer-sha256:0237885c34f4be676437a8cc8538bb7683b307863186adf1204e21357140b631:    downloading    |[32m[0m--------------------------------------|    0.0 B/49.2 KiB  
+layer-sha256:38ca795575a6afd7a3e54940b0e00433da28ffd0e7fc1e4cb7c06838847c6ff0:    downloading    |[32m[0m--------------------------------------|    0.0 B/162.0 B   
+layer-sha256:1408954269f7797d046638d090130264ec5b8fa34fd69d21672a3360efe9f4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  5.1 Mi (8.2 MiB/s)                                       
+docker.io/curlimages/curl:7.83.1:                                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:44f9a5ebb0b998f33a6e1a83ca41adebdc4d6abfaa0705094e755d7f67ab3839: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b518d4c718b94db79a928f7ae4e7a53e57b22a1d9a5f2f89de664d5306c88a63:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:0e88798890db40bbf98a855d740869178056b769690c2d59e0bc42b8fd23e49e:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:df9b9388f04ad6279a7410b85cedfdcb2208c0a003da7ab5613af71079148139:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f4b0e2339b58c02b24ea42f563f3360341afcdac61ad4e3d51ee6ed4692567ba:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:abcaf1b9afaa5adcc12bc55f873f1a0ada5a7fbea0f8df9ed9dc20d3462bcbf4:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dbd5e2768f7ee27c44edb890db23cd278a25a9785b060c52932ec093e54c41e7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0ad295d0a688385a3e84c3eb40c62f289a40a9807d282cec2d95effa33b9457f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:31db9550aab737b3f6aeffdd26340c9a46fb91aae5235c058fd3881ac17725d0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8dcd09f68f52b546b45e8c6da771299411ed6e73cf4f002d0f7d525f5054bc95:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d965edbd7efdfa645c06d1f00e5a35f262e8ccf23b14d679f622088e1688a329:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0237885c34f4be676437a8cc8538bb7683b307863186adf1204e21357140b631:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:38ca795575a6afd7a3e54940b0e00433da28ffd0e7fc1e4cb7c06838847c6ff0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1408954269f7797d046638d090130264ec5b8fa34fd69d21672a3360efe9f4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  6.1 Mi (8.7 MiB/s)                                       
+docker.io/curlimages/curl:7.83.1:                                                 resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:44f9a5ebb0b998f33a6e1a83ca41adebdc4d6abfaa0705094e755d7f67ab3839: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b518d4c718b94db79a928f7ae4e7a53e57b22a1d9a5f2f89de664d5306c88a63:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:0e88798890db40bbf98a855d740869178056b769690c2d59e0bc42b8fd23e49e:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:df9b9388f04ad6279a7410b85cedfdcb2208c0a003da7ab5613af71079148139:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f4b0e2339b58c02b24ea42f563f3360341afcdac61ad4e3d51ee6ed4692567ba:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:abcaf1b9afaa5adcc12bc55f873f1a0ada5a7fbea0f8df9ed9dc20d3462bcbf4:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dbd5e2768f7ee27c44edb890db23cd278a25a9785b060c52932ec093e54c41e7:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0ad295d0a688385a3e84c3eb40c62f289a40a9807d282cec2d95effa33b9457f:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:31db9550aab737b3f6aeffdd26340c9a46fb91aae5235c058fd3881ac17725d0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8dcd09f68f52b546b45e8c6da771299411ed6e73cf4f002d0f7d525f5054bc95:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:d965edbd7efdfa645c06d1f00e5a35f262e8ccf23b14d679f622088e1688a329:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:0237885c34f4be676437a8cc8538bb7683b307863186adf1204e21357140b631:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:38ca795575a6afd7a3e54940b0e00433da28ffd0e7fc1e4cb7c06838847c6ff0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:1408954269f7797d046638d090130264ec5b8fa34fd69d21672a3360efe9f4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  6.1 Mi (7.7 MiB/s)                                       
+unpacking linux/amd64 sha256:e83fef2d5a036d40df4ded829141e8c0ec41871490d252fb8c81cb4580ebb35b...
+done: 435.983463ms	
+===== RESTART FAILED HOOK POD =====
+pod "gatekeeper-update-namespace-label-242xs" deleted
+===== WAIT FOR HOOK JOB =====
+NAME                                             READY   STATUS     RESTARTS   AGE
+gatekeeper-audit-78cdfcc9f9-hg554                1/1     Running    0          5m51s
+gatekeeper-controller-manager-54657846d8-hw5kc   1/1     Running    0          5m51s
+gatekeeper-update-namespace-label-dkc8n          0/1     Init:0/1   0          0s
+gatekeeper-update-namespace-label-dkc8n          0/1     Init:0/1   0          1s
+gatekeeper-update-namespace-label-dkc8n          0/1     PodInitializing   0          3s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed         0          4s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed         0          5s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed         0          5s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed         0          6s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed         0          6s

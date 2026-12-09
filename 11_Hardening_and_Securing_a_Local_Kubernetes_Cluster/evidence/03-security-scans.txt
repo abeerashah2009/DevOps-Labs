@@ -1,0 +1,667 @@
+===== KUBESEC INSECURE =====
+[
+  {
+    "object": "Pod/insecure.shop",
+    "valid": true,
+    "fileName": "manifests/insecure-pod.yaml",
+    "message": "Failed with a score of -39 points",
+    "score": -39,
+    "scoring": {
+      "critical": [
+        {
+          "id": "Privileged",
+          "selector": "containers[] .securityContext .privileged == true",
+          "reason": "Privileged containers can allow almost completely unrestricted host access",
+          "points": -30
+        },
+        {
+          "id": "HostNetwork",
+          "selector": ".spec .hostNetwork == true",
+          "reason": "Sharing the host's network namespace permits processes in the pod to communicate with processes bound to the host's loopback adapter",
+          "points": -9
+        }
+      ],
+      "advise": [
+        {
+          "id": "ApparmorAny",
+          "selector": ".metadata .annotations .\"container.apparmor.security.beta.kubernetes.io/nginx\"",
+          "reason": "Well defined AppArmor policies may provide greater protection from unknown threats. WARNING: NOT PRODUCTION READY",
+          "points": 3
+        },
+        {
+          "id": "ServiceAccountName",
+          "selector": ".spec .serviceAccountName",
+          "reason": "Service accounts restrict Kubernetes API access and should be configured with least privilege",
+          "points": 3
+        },
+        {
+          "id": "SeccompAny",
+          "selector": ".metadata .annotations .\"container.seccomp.security.alpha.kubernetes.io/pod\"",
+          "reason": "Seccomp profiles set minimum privilege and secure against unknown threats",
+          "points": 1
+        },
+        {
+          "id": "AutomountServiceAccountToken",
+          "selector": ".spec .automountServiceAccountToken == false",
+          "reason": "Disabling the automounting of Service Account Token reduces the attack surface of the API server",
+          "points": 1
+        },
+        {
+          "id": "RunAsGroup",
+          "selector": ".spec, .spec.containers[] | .securityContext .runAsGroup -gt 10000",
+          "reason": "Run as a high-UID group to avoid conflicts with the host's groups",
+          "points": 1
+        },
+        {
+          "id": "RunAsNonRoot",
+          "selector": ".spec, .spec.containers[] | .securityContext .runAsNonRoot == true",
+          "reason": "Force the running image to run as a non-root user to ensure least privilege",
+          "points": 1
+        },
+        {
+          "id": "RunAsUser",
+          "selector": ".spec, .spec.containers[] | .securityContext .runAsUser -gt 10000",
+          "reason": "Run as a high-UID user to avoid conflicts with the host's users",
+          "points": 1
+        },
+        {
+          "id": "LimitsCPU",
+          "selector": "containers[] .resources .limits .cpu",
+          "reason": "Enforcing CPU limits prevents DOS via resource exhaustion",
+          "points": 1
+        },
+        {
+          "id": "LimitsMemory",
+          "selector": "containers[] .resources .limits .memory",
+          "reason": "Enforcing memory limits prevents DOS via resource exhaustion",
+          "points": 1
+        },
+        {
+          "id": "RequestsCPU",
+          "selector": "containers[] .resources .requests .cpu",
+          "reason": "Enforcing CPU requests aids a fair balancing of resources across the cluster",
+          "points": 1
+        },
+        {
+          "id": "RequestsMemory",
+          "selector": "containers[] .resources .requests .memory",
+          "reason": "Enforcing memory requests aids a fair balancing of resources across the cluster",
+          "points": 1
+        },
+        {
+          "id": "CapDropAny",
+          "selector": "containers[] .securityContext .capabilities .drop",
+          "reason": "Reducing kernel capabilities available to a container limits its attack surface",
+          "points": 1
+        },
+        {
+          "id": "CapDropAll",
+          "selector": "containers[] .securityContext .capabilities .drop | index(\"ALL\")",
+          "reason": "Drop all capabilities and add only those required to reduce syscall attack surface",
+          "points": 1
+        },
+        {
+          "id": "ReadOnlyRootFilesystem",
+          "selector": "containers[] .securityContext .readOnlyRootFilesystem == true",
+          "reason": "An immutable root filesystem can prevent malicious binaries being added to PATH and increase attack cost",
+          "points": 1
+        }
+      ]
+    }
+  }
+]
+===== KUBESEC HARDENED API =====
+[
+  {
+    "object": "Deployment/api.shop",
+    "valid": true,
+    "fileName": "manifests/api-deploy.yaml",
+    "message": "Passed with a score of 9 points",
+    "score": 9,
+    "scoring": {
+      "passed": [
+        {
+          "id": "AutomountServiceAccountToken",
+          "selector": ".spec .automountServiceAccountToken == false",
+          "reason": "Disabling the automounting of Service Account Token reduces the attack surface of the API server",
+          "points": 1
+        },
+        {
+          "id": "RunAsNonRoot",
+          "selector": ".spec, .spec.containers[] | .securityContext .runAsNonRoot == true",
+          "reason": "Force the running image to run as a non-root user to ensure least privilege",
+          "points": 1
+        },
+        {
+          "id": "LimitsCPU",
+          "selector": "containers[] .resources .limits .cpu",
+          "reason": "Enforcing CPU limits prevents DOS via resource exhaustion",
+          "points": 1
+        },
+        {
+          "id": "LimitsMemory",
+          "selector": "containers[] .resources .limits .memory",
+          "reason": "Enforcing memory limits prevents DOS via resource exhaustion",
+          "points": 1
+        },
+        {
+          "id": "RequestsCPU",
+          "selector": "containers[] .resources .requests .cpu",
+          "reason": "Enforcing CPU requests aids a fair balancing of resources across the cluster",
+          "points": 1
+        },
+        {
+          "id": "RequestsMemory",
+          "selector": "containers[] .resources .requests .memory",
+          "reason": "Enforcing memory requests aids a fair balancing of resources across the cluster",
+          "points": 1
+        },
+        {
+          "id": "CapDropAny",
+          "selector": "containers[] .securityContext .capabilities .drop",
+          "reason": "Reducing kernel capabilities available to a container limits its attack surface",
+          "points": 1
+        },
+        {
+          "id": "CapDropAll",
+          "selector": "containers[] .securityContext .capabilities .drop | index(\"ALL\")",
+          "reason": "Drop all capabilities and add only those required to reduce syscall attack surface",
+          "points": 1
+        },
+        {
+          "id": "ReadOnlyRootFilesystem",
+          "selector": "containers[] .securityContext .readOnlyRootFilesystem == true",
+          "reason": "An immutable root filesystem can prevent malicious binaries being added to PATH and increase attack cost",
+          "points": 1
+        }
+      ],
+      "advise": [
+        {
+          "id": "ApparmorAny",
+          "selector": ".metadata .annotations .\"container.apparmor.security.beta.kubernetes.io/nginx\"",
+          "reason": "Well defined AppArmor policies may provide greater protection from unknown threats. WARNING: NOT PRODUCTION READY",
+          "points": 3
+        },
+        {
+          "id": "ServiceAccountName",
+          "selector": ".spec .serviceAccountName",
+          "reason": "Service accounts restrict Kubernetes API access and should be configured with least privilege",
+          "points": 3
+        },
+        {
+          "id": "SeccompAny",
+          "selector": ".metadata .annotations .\"container.seccomp.security.alpha.kubernetes.io/pod\"",
+          "reason": "Seccomp profiles set minimum privilege and secure against unknown threats",
+          "points": 1
+        },
+        {
+          "id": "RunAsGroup",
+          "selector": ".spec, .spec.containers[] | .securityContext .runAsGroup -gt 10000",
+          "reason": "Run as a high-UID group to avoid conflicts with the host's groups",
+          "points": 1
+        },
+        {
+          "id": "RunAsUser",
+          "selector": ".spec, .spec.containers[] | .securityContext .runAsUser -gt 10000",
+          "reason": "Run as a high-UID user to avoid conflicts with the host's users",
+          "points": 1
+        }
+      ]
+    }
+  }
+]
+===== TRIVY INSECURE =====
+2026-12-09T03:13:31Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-09T03:13:31Z	INFO	[checks-client] Using existing checks from cache	path="/home/ubuntu/.cache/trivy/policy/content"
+2026-12-09T03:13:34Z	WARN	[rego] Module will be skipped as current version of Trivy is older than minimum trivy version required - please update Trivy to use this module	file_path="home/ubuntu/.cache/trivy/policy/content/policies/cloud/policies/aws/cloudfront/enable_logging.rego" minimum_trivy_version="0.72.0"
+2026-12-09T03:13:34Z	INFO	Detected config files	num=1
+
+Report Summary
+
+┌───────────────────┬────────────┬───────────────────┐
+│      Target       │    Type    │ Misconfigurations │
+├───────────────────┼────────────┼───────────────────┤
+│ insecure-pod.yaml │ kubernetes │        17         │
+└───────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+insecure-pod.yaml (kubernetes)
+==============================
+Tests: 98 (SUCCESSES: 81, FAILURES: 17)
+Failures: 17 (UNKNOWN: 0, LOW: 10, MEDIUM: 3, HIGH: 4, CRITICAL: 0)
+
+KSV-0001 (MEDIUM): Container 'app' of Pod 'insecure' should set 'securityContext.allowPrivilegeEscalation' to false
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can elevate its own privileges and run as root, which might give the program control over the container and node.
+
+See https://avd.aquasec.com/misconfig/ksv-0001
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0003 (LOW): Container 'app' of Pod 'insecure' should add 'ALL' to 'securityContext.capabilities.drop'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+The container should drop all default capabilities and add only those that are needed for its execution.
+
+See https://avd.aquasec.com/misconfig/ksv-0003
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0004 (LOW): Container 'app' of 'pod' 'insecure' in 'shop' namespace should set securityContext.capabilities.drop
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security best practices require containers to run with minimal required capabilities.
+
+See https://avd.aquasec.com/misconfig/ksv-0004
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0009 (HIGH): Pod 'insecure' should not set 'spec.template.spec.hostNetwork' to true
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Sharing the host’s network namespace permits processes in the pod to communicate with processes bound to the host’s loopback adapter.
+
+See https://avd.aquasec.com/misconfig/ksv-0009
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:6-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   6 ┌ spec:
+   7 │   hostNetwork: true
+   8 │   containers:
+   9 │     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0011 (LOW): Container 'app' of Pod 'insecure' should set 'resources.limits.cpu'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing CPU limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0011
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0012 (MEDIUM): Container 'app' of Pod 'insecure' should set 'securityContext.runAsNonRoot' to true
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the running image to run as a non-root user to ensure least privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0012
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0014 (HIGH): Container 'app' of Pod 'insecure' should set 'securityContext.readOnlyRootFilesystem' to true
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+An immutable root file system prevents applications from writing to their local disk. This can limit intrusions, as attackers will not be able to tamper with the file system or write foreign executables to disk.
+
+See https://avd.aquasec.com/misconfig/ksv-0014
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0015 (LOW): Container 'app' of Pod 'insecure' should set 'resources.requests.cpu'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have resource requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0015
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0016 (LOW): Container 'app' of Pod 'insecure' should set 'resources.requests.memory'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+When containers have memory requests specified, the scheduler can make better decisions about which nodes to place pods on, and how to deal with resource contention.
+
+See https://avd.aquasec.com/misconfig/ksv-0016
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0017 (HIGH): Container 'app' of Pod 'insecure' should set 'securityContext.privileged' to false
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Privileged containers share namespaces with the host system and do not offer any security. They should be used exclusively for system containers that require high privileges.
+
+See https://avd.aquasec.com/misconfig/ksv-0017
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0018 (LOW): Container 'app' of Pod 'insecure' should set 'resources.limits.memory'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Enforcing memory limits prevents DoS via resource exhaustion.
+
+See https://avd.aquasec.com/misconfig/ksv-0018
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0020 (LOW): Container 'app' of Pod 'insecure' should set 'securityContext.runAsUser' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'app' of Pod 'insecure' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0030 (LOW): Either Pod or Container should set 'securityContext.seccompProfile.type' to 'RuntimeDefault'
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+According to pod security standard 'Seccomp', the RuntimeDefault seccomp profile must be required, or allow specific additional profiles.
+
+See https://avd.aquasec.com/misconfig/ksv-0030
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0104 (MEDIUM): container "app" of pod "insecure" in "shop" namespace should specify a seccomp profile
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+A program inside the container can bypass Seccomp protection policies.
+
+See https://avd.aquasec.com/misconfig/ksv-0104
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0106 (LOW): container should drop all
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Containers must drop ALL capabilities, and are only permitted to add back the NET_BIND_SERVICE capability.
+
+See https://avd.aquasec.com/misconfig/ksv-0106
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:9-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   9 ┌     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0118 (HIGH): pod insecure in shop namespace is using the default security context, which allows root privileges
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Security context controls the allocation of security parameters for the pod/container/volume, ensuring the appropriate level of protection. Relying on default security context may expose vulnerabilities to potential attacks that rely on privileged access.
+
+See https://avd.aquasec.com/misconfig/ksv-0118
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ insecure-pod.yaml:6-12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   6 ┌ spec:
+   7 │   hostNetwork: true
+   8 │   containers:
+   9 │     - name: app
+  10 │       image: nginx:1.21
+  11 │       securityContext:
+  12 └         privileged: true
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+===== TRIVY HARDENED API =====
+2026-12-09T03:13:35Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-09T03:13:35Z	INFO	[checks-client] Using existing checks from cache	path="/home/ubuntu/.cache/trivy/policy/content"
+2026-12-09T03:13:37Z	WARN	[rego] Module will be skipped as current version of Trivy is older than minimum trivy version required - please update Trivy to use this module	file_path="home/ubuntu/.cache/trivy/policy/content/policies/cloud/policies/aws/cloudfront/enable_logging.rego" minimum_trivy_version="0.72.0"
+2026-12-09T03:13:37Z	INFO	Detected config files	num=1
+
+Report Summary
+
+┌─────────────────┬────────────┬───────────────────┐
+│     Target      │    Type    │ Misconfigurations │
+├─────────────────┼────────────┼───────────────────┤
+│ api-deploy.yaml │ kubernetes │         3         │
+└─────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+api-deploy.yaml (kubernetes)
+============================
+Tests: 98 (SUCCESSES: 95, FAILURES: 3)
+Failures: 3 (UNKNOWN: 0, LOW: 2, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+KSV-0020 (LOW): Container 'nginx' of Deployment 'api' should set 'securityContext.runAsUser' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ api-deploy.yaml:20-31
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  20 ┌         - name: nginx
+  21 │           image: nginxinc/nginx-unprivileged:1.27-alpine
+  22 │           ports: [{ containerPort: 8080 }]
+  23 │           securityContext:
+  24 │             allowPrivilegeEscalation: false
+  25 │             readOnlyRootFilesystem: true
+  26 │             capabilities: { drop: ["ALL"] }
+  27 │           resources:
+  28 └             requests: { cpu: 10m, memory: 32Mi }
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'nginx' of Deployment 'api' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ api-deploy.yaml:20-31
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  20 ┌         - name: nginx
+  21 │           image: nginxinc/nginx-unprivileged:1.27-alpine
+  22 │           ports: [{ containerPort: 8080 }]
+  23 │           securityContext:
+  24 │             allowPrivilegeEscalation: false
+  25 │             readOnlyRootFilesystem: true
+  26 │             capabilities: { drop: ["ALL"] }
+  27 │           resources:
+  28 └             requests: { cpu: 10m, memory: 32Mi }
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container nginx in deployment api (namespace: shop) uses an image from an untrusted registry.
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ api-deploy.yaml:20-31
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  20 ┌         - name: nginx
+  21 │           image: nginxinc/nginx-unprivileged:1.27-alpine
+  22 │           ports: [{ containerPort: 8080 }]
+  23 │           securityContext:
+  24 │             allowPrivilegeEscalation: false
+  25 │             readOnlyRootFilesystem: true
+  26 │             capabilities: { drop: ["ALL"] }
+  27 │           resources:
+  28 └             requests: { cpu: 10m, memory: 32Mi }
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+2026-12-09T03:14:17Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-09T03:14:17Z	INFO	[checks-client] Using existing checks from cache	path="/home/ubuntu/.cache/trivy/policy/content"
+2026-12-09T03:14:20Z	WARN	[rego] Module will be skipped as current version of Trivy is older than minimum trivy version required - please update Trivy to use this module	file_path="home/ubuntu/.cache/trivy/policy/content/policies/cloud/policies/aws/cloudfront/enable_logging.rego" minimum_trivy_version="0.72.0"
+2026-12-09T03:14:20Z	INFO	Detected config files	num=1
+
+Report Summary
+
+┌─────────────────┬────────────┬───────────────────┐
+│     Target      │    Type    │ Misconfigurations │
+├─────────────────┼────────────┼───────────────────┤
+│ api-deploy.yaml │ kubernetes │         3         │
+└─────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+api-deploy.yaml (kubernetes)
+============================
+Tests: 98 (SUCCESSES: 95, FAILURES: 3)
+Failures: 3 (UNKNOWN: 0, LOW: 2, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+KSV-0020 (LOW): Container 'nginx' of Deployment 'api' should set 'securityContext.runAsUser' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ api-deploy.yaml:20-31
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  20 ┌         - name: nginx
+  21 │           image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+  22 │           ports: [{ containerPort: 8080 }]
+  23 │           securityContext:
+  24 │             allowPrivilegeEscalation: false
+  25 │             readOnlyRootFilesystem: true
+  26 │             capabilities: { drop: ["ALL"] }
+  27 │           resources:
+  28 └             requests: { cpu: 10m, memory: 32Mi }
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'nginx' of Deployment 'api' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ api-deploy.yaml:20-31
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  20 ┌         - name: nginx
+  21 │           image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+  22 │           ports: [{ containerPort: 8080 }]
+  23 │           securityContext:
+  24 │             allowPrivilegeEscalation: false
+  25 │             readOnlyRootFilesystem: true
+  26 │             capabilities: { drop: ["ALL"] }
+  27 │           resources:
+  28 └             requests: { cpu: 10m, memory: 32Mi }
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container nginx in deployment api (namespace: shop) uses an image from an untrusted registry.
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ api-deploy.yaml:20-31
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  20 ┌         - name: nginx
+  21 │           image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+  22 │           ports: [{ containerPort: 8080 }]
+  23 │           securityContext:
+  24 │             allowPrivilegeEscalation: false
+  25 │             readOnlyRootFilesystem: true
+  26 │             capabilities: { drop: ["ALL"] }
+  27 │           resources:
+  28 └             requests: { cpu: 10m, memory: 32Mi }
+  ..   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+

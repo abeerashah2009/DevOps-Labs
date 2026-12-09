@@ -1,0 +1,16 @@
+===== CALICO STATUS =====
+No resources found in calico-system namespace.
+calico-kube-controllers-564985c589-gp5tg           1/1     Running     0          46m
+calico-node-7kwx6                                  1/1     Running     0          36m
+calico-node-rnsrr                                  1/1     Running     0          36m
+===== SHOP POD LABELS =====
+NAME                          READY   STATUS    RESTARTS   AGE     LABELS
+api-694b6775bf-rznjb          1/1     Running   0          83s     app=api,pod-template-hash=694b6775bf
+rogue-59fb9fd55-bzh7v         1/1     Running   0          2m43s   app=rogue,pod-template-hash=59fb9fd55
+web-client-5c5cd4478c-vf8qd   1/1     Running   0          2m43s   app=web,pod-template-hash=5c5cd4478c
+===== BASELINE WEB TO API =====
+200
+===== BASELINE ROGUE TO API =====
+200
+===== BASELINE ROGUE TO INTERNET =====
+200

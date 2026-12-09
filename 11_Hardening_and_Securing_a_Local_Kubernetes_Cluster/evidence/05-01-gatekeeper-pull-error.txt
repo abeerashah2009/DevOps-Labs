@@ -1,0 +1,45 @@
+===== HOOK IMAGE =====
+openpolicyagent/gatekeeper-crds:v3.16.3
+===== PULL ERROR =====
+      crds/
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-hll44 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-hll44:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              kubernetes.io/os=linux
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  5m28s                  default-scheduler  Successfully assigned gatekeeper-system/gatekeeper-update-crds-hook-h6htr to secure-lab-worker
+  Warning  Failed     4m13s (x6 over 5m27s)  kubelet            Error: ImagePullBackOff
+  Normal   Pulling    4m2s (x4 over 5m27s)   kubelet            Pulling image "openpolicyagent/gatekeeper-crds:v3.16.3"
+  Warning  Failed     4m2s (x4 over 5m27s)   kubelet            Failed to pull image "openpolicyagent/gatekeeper-crds:v3.16.3": failed to pull and unpack image "docker.io/openpolicyagent/gatekeeper-crds:v3.16.3": failed to resolve reference "docker.io/openpolicyagent/gatekeeper-crds:v3.16.3": failed to do request: Head "https://registry-1.docker.io/v2/openpolicyagent/gatekeeper-crds/manifests/v3.16.3": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     4m2s (x4 over 5m27s)   kubelet            Error: ErrImagePull
+  Normal   BackOff    16s (x22 over 5m27s)   kubelet            Back-off pulling image "openpolicyagent/gatekeeper-crds:v3.16.3"
+===== HELM STATUS =====
+NAME: gatekeeper
+LAST DEPLOYED: Wed Dec  9 03:16:39 2026
+NAMESPACE: gatekeeper-system
+STATUS: failed
+REVISION: 1
+TEST SUITE: None

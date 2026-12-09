@@ -1,0 +1,10 @@
+===== APPLY ALLOW-LIST POLICIES =====
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/api-allow-from-web created
+networkpolicy.networking.k8s.io/web-allow-to-api created
+===== NETWORK POLICIES =====
+NAME                 POD-SELECTOR   AGE
+allow-dns-egress     <none>         0s
+api-allow-from-web   app=api        0s
+default-deny-all     <none>         11s
+web-allow-to-api     app=web        0s

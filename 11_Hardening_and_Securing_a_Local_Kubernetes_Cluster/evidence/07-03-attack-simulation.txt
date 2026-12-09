@@ -1,0 +1,11 @@
+===== TASK 7.3: SUCCESSFUL ATTACK SIMULATION =====
+NAME       READY   STATUS    RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+attacker   1/1     Running   0          28s   192.168.74.153   secure-lab-worker   <none>           <none>
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+Sensitive file access attempted: /etc/shadow
+Package manager execution attempted: apk add nmap
+===== FALCO DETECTION LOGS =====
+--- pod/falco-qrct9 ---
+04:05:58.810104981: Warning Package manager launched in container (user=<NA> cmd=apk add --no-cache nmap ns=sandbox pod=attacker container=attacker image=docker.io/nginxinc/nginx-unprivileged) container_id=2b8f877a9860 container_name=attacker container_image_repository=docker.io/nginxinc/nginx-unprivileged container_image_tag=1.27-alpine k8s_pod_name=attacker k8s_ns_name=sandbox
+--- pod/falco-qt5zd ---
+04:05:58.810095576: Warning Package manager launched in container (user=<NA> cmd=apk add --no-cache nmap ns=<NA> pod=<NA> container=<NA> image=<NA>) container_id=2b8f877a9860 container_name=<NA> container_image_repository=<NA> container_image_tag=<NA> k8s_pod_name=<NA> k8s_ns_name=<NA>

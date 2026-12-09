@@ -1,0 +1,434 @@
+===== TASK 3.3: CREATE HARDENED APPLICATION MANIFEST =====
+===== APPLY HARDENED MANIFEST =====
+deployment.apps/api created
+service/api created
+deployment.apps/web-client created
+deployment.apps/rogue created
+===== DEPLOYMENT ROLLOUTS =====
+Waiting for deployment "api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+Waiting for deployment "web-client" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+Waiting for deployment "rogue" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+===== POD STATUS =====
+NAME                          READY   STATUS         RESTARTS   AGE    IP               NODE                NOMINATED NODE   READINESS GATES
+api-86c8bbff7d-tww8p          0/1     ErrImagePull   0          6m1s   192.168.74.131   secure-lab-worker   <none>           <none>
+rogue-67485c777-tzwnv         0/1     ErrImagePull   0          6m1s   192.168.74.130   secure-lab-worker   <none>           <none>
+web-client-57745475fc-bb6kn   0/1     ErrImagePull   0          6m1s   192.168.74.129   secure-lab-worker   <none>           <none>
+===== FAILED CREATE EVENTS (IF ANY) =====
+No resources found in shop namespace.
+===== IMAGE PULL ERROR DETAILS =====
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        10m
+      memory:     32Mi
+--
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  6m22s                  default-scheduler  Successfully assigned shop/api-86c8bbff7d-tww8p to secure-lab-worker
+  Normal   Pulling    5m2s (x4 over 6m20s)   kubelet            Pulling image "nginxinc/nginx-unprivileged:1.27-alpine"
+  Warning  Failed     5m2s (x4 over 6m20s)   kubelet            Failed to pull image "nginxinc/nginx-unprivileged:1.27-alpine": failed to pull and unpack image "docker.io/nginxinc/nginx-unprivileged:1.27-alpine": failed to resolve reference "docker.io/nginxinc/nginx-unprivileged:1.27-alpine": failed to do request: Head "https://registry-1.docker.io/v2/nginxinc/nginx-unprivileged/manifests/1.27-alpine": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     5m2s (x4 over 6m20s)   kubelet            Error: ErrImagePull
+  Warning  Failed     4m49s (x6 over 6m20s)  kubelet            Error: ImagePullBackOff
+  Normal   BackOff    68s (x22 over 6m20s)   kubelet            Back-off pulling image "nginxinc/nginx-unprivileged:1.27-alpine"
+
+
+Name:             rogue-67485c777-tzwnv
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             secure-lab-worker/172.18.0.3
+--
+      sleep
+      1000000
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     100m
+      memory:  64Mi
+    Requests:
+      cpu:        10m
+      memory:     16Mi
+--
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  6m22s                  default-scheduler  Successfully assigned shop/rogue-67485c777-tzwnv to secure-lab-worker
+  Warning  Failed     5m5s (x6 over 6m20s)   kubelet            Error: ImagePullBackOff
+  Normal   Pulling    4m53s (x4 over 6m20s)  kubelet            Pulling image "curlimages/curl:8.8.0"
+  Warning  Failed     4m53s (x4 over 6m20s)  kubelet            Failed to pull image "curlimages/curl:8.8.0": failed to pull and unpack image "docker.io/curlimages/curl:8.8.0": failed to resolve reference "docker.io/curlimages/curl:8.8.0": failed to do request: Head "https://registry-1.docker.io/v2/curlimages/curl/manifests/8.8.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     4m53s (x4 over 6m20s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    69s (x23 over 6m20s)   kubelet            Back-off pulling image "curlimages/curl:8.8.0"
+
+
+Name:             web-client-57745475fc-bb6kn
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             secure-lab-worker/172.18.0.3
+--
+      sleep
+      1000000
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     100m
+      memory:  64Mi
+    Requests:
+      cpu:        10m
+      memory:     16Mi
+--
+  Type     Reason     Age                    From               Message
+  ----     ------     ----                   ----               -------
+  Normal   Scheduled  6m22s                  default-scheduler  Successfully assigned shop/web-client-57745475fc-bb6kn to secure-lab-worker
+  Warning  Failed     5m6s (x6 over 6m20s)   kubelet            Error: ImagePullBackOff
+  Normal   Pulling    4m53s (x4 over 6m20s)  kubelet            Pulling image "curlimages/curl:8.8.0"
+  Warning  Failed     4m53s (x4 over 6m20s)  kubelet            Failed to pull image "curlimages/curl:8.8.0": failed to pull and unpack image "docker.io/curlimages/curl:8.8.0": failed to resolve reference "docker.io/curlimages/curl:8.8.0": failed to do request: Head "https://registry-1.docker.io/v2/curlimages/curl/manifests/8.8.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     4m53s (x4 over 6m20s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    72s (x22 over 6m20s)   kubelet            Back-off pulling image "curlimages/curl:8.8.0"
+===== NODE IMAGE STATUS =====
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/aquasec/kube-bench                    v0.8.0               07fb05cfeb13c       54.5MB
+docker.io/calico/cni                            v3.28.0              107014d9f4c89       94.5MB
+docker.io/calico/kube-controllers               v3.28.0              428d92b022539       35MB
+docker.io/calico/node                           v3.28.0              4e42b6f329bc1       115MB
+docker.io/kindest/kindnetd                      v20240202-8f1494ea   4950bb10b3f87       27.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240202-8f1494ea   0500518ebaa68       19.4MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-proxy                      v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-scheduler-amd64            v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/kube-scheduler                  v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/pause                           3.7                  221177c6082a8       311kB
+===== PULL IMAGES WITHOUT PROXY =====
+1.27-alpine: Pulling from nginxinc/nginx-unprivileged
+Digest: sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+Status: Image is up to date for nginxinc/nginx-unprivileged:1.27-alpine
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+8.8.0: Pulling from curlimages/curl
+Digest: sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+Status: Image is up to date for curlimages/curl:8.8.0
+docker.io/curlimages/curl:8.8.0
+===== LOAD IMAGES INTO KIND =====
+Image: "nginxinc/nginx-unprivileged:1.27-alpine" with ID "sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0" not yet present on node "secure-lab-worker", loading...
+Image: "nginxinc/nginx-unprivileged:1.27-alpine" with ID "sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0" not yet present on node "secure-lab-control-plane", loading...
+ERROR: failed to load image: command "docker exec --privileged -i secure-lab-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:c845dbb6cc5389ab1bc5aa9af14edb460108dcf72090e3ee14c120c983b98625: not found
+Image: "curlimages/curl:8.8.0" with ID "sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd" not yet present on node "secure-lab-worker", loading...
+Image: "curlimages/curl:8.8.0" with ID "sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd" not yet present on node "secure-lab-control-plane", loading...
+ERROR: failed to load image: command "docker exec --privileged -i secure-lab-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:c3fc89c3e5958256eeade006bb52f862f70b4d69daaf0ca5bf9b99c4a23261ad: not found
+===== WAIT FOR DEPLOYMENTS =====
+Waiting for deployment "api" rollout to finish: 0 of 1 updated replicas are available...
+error: timed out waiting for the condition
+Waiting for deployment "web-client" rollout to finish: 0 of 1 updated replicas are available...
+error: deployment "web-client" exceeded its progress deadline
+error: deployment "rogue" exceeded its progress deadline
+===== POD STATUS =====
+NAME                          READY   STATUS             RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+api-86c8bbff7d-tww8p          0/1     ImagePullBackOff   0          10m   192.168.74.131   secure-lab-worker   <none>           <none>
+rogue-67485c777-tzwnv         0/1     ImagePullBackOff   0          10m   192.168.74.130   secure-lab-worker   <none>           <none>
+web-client-57745475fc-bb6kn   0/1     ImagePullBackOff   0          10m   192.168.74.129   secure-lab-worker   <none>           <none>
+===== DIRECT IMAGE IMPORT TO WORKER =====
+ctr: content digest sha256:cdb016ae00b41734af6fea1d05bda932944cf4d04e167c45cf42512bf2ff93fb: not found
+ctr: content digest sha256:c3fc89c3e5958256eeade006bb52f862f70b4d69daaf0ca5bf9b99c4a23261ad: not found
+===== VERIFY WORKER IMAGES =====
+===== RESTART DEPLOYMENTS =====
+deployment.apps/api restarted
+deployment.apps/web-client restarted
+deployment.apps/rogue restarted
+NAME                          READY   STATUS              RESTARTS   AGE
+api-555c965ccd-mjphg          0/1     Pending             0          0s
+api-86c8bbff7d-tww8p          0/1     ImagePullBackOff    0          10m
+rogue-67485c777-tzwnv         0/1     ImagePullBackOff    0          10m
+rogue-dc449cf9c-vlhf5         0/1     Pending             0          0s
+web-client-57745475fc-bb6kn   0/1     ImagePullBackOff    0          10m
+web-client-fc8b7f5d5-5mc2p    0/1     ContainerCreating   0          0s
+api-555c965ccd-mjphg          0/1     ContainerCreating   0          0s
+rogue-dc449cf9c-vlhf5         0/1     ContainerCreating   0          0s
+web-client-fc8b7f5d5-5mc2p    0/1     ContainerCreating   0          1s
+rogue-dc449cf9c-vlhf5         0/1     ContainerCreating   0          1s
+api-555c965ccd-mjphg          0/1     ContainerCreating   0          1s
+rogue-dc449cf9c-vlhf5         0/1     ErrImagePull        0          2s
+web-client-fc8b7f5d5-5mc2p    0/1     ErrImagePull        0          2s
+api-555c965ccd-mjphg          0/1     ErrImagePull        0          2s
+web-client-fc8b7f5d5-5mc2p    0/1     ImagePullBackOff    0          3s
+api-555c965ccd-mjphg          0/1     ImagePullBackOff    0          3s
+rogue-dc449cf9c-vlhf5         0/1     ImagePullBackOff    0          3s
+web-client-fc8b7f5d5-5mc2p    0/1     ErrImagePull        0          25s
+api-86c8bbff7d-tww8p          0/1     ErrImagePull        0          10m
+api-555c965ccd-mjphg          0/1     ErrImagePull        0          29s
+rogue-dc449cf9c-vlhf5         0/1     ErrImagePull        0          29s
+web-client-57745475fc-bb6kn   0/1     ErrImagePull        0          11m
+rogue-67485c777-tzwnv         0/1     ErrImagePull        0          11m
+api-86c8bbff7d-tww8p          0/1     ImagePullBackOff    0          11m
+web-client-fc8b7f5d5-5mc2p    0/1     ImagePullBackOff    0          37s
+api-555c965ccd-mjphg          0/1     ImagePullBackOff    0          42s
+rogue-dc449cf9c-vlhf5         0/1     ImagePullBackOff    0          44s
+web-client-57745475fc-bb6kn   0/1     ImagePullBackOff    0          11m
+rogue-67485c777-tzwnv         0/1     ImagePullBackOff    0          11m
+web-client-fc8b7f5d5-5mc2p    0/1     ErrImagePull        0          50s
+api-555c965ccd-mjphg          0/1     ErrImagePull        0          53s
+rogue-dc449cf9c-vlhf5         0/1     ErrImagePull        0          58s
+===== SAVE IMAGES AS TAR =====
+===== COPY TAR FILES TO WORKER =====
+===== IMPORT AMD64 IMAGES =====
+ctr: open /tmp/shop-nginx.tar: no such file or directory
+ctr: open /tmp/shop-curl.tar: no such file or directory
+===== VERIFY =====
+===== VERIFY HOST TAR FILES =====
+-rw------- 1 root root 11M Dec  9 03:09 /tmp/shop-curl.tar
+-rw------- 1 root root 21M Dec  9 03:09 /tmp/shop-nginx.tar
+===== COPY TO WORKER =====
+===== VERIFY COPIED FILES =====
+ls: cannot access '/tmp/shop-nginx.tar': No such file or directory
+ls: cannot access '/tmp/shop-curl.tar': No such file or directory
+===== IMPORT IMAGES =====
+ctr: open /tmp/shop-nginx.tar: no such file or directory
+ctr: open /tmp/shop-curl.tar: no such file or directory
+===== VERIFY RUNTIME IMAGES =====
+===== COPY IMAGES TO WORKER ROOT =====
+===== VERIFY =====
+-rw------- 1 root root 11M Dec  9 03:09 /root/shop-curl.tar
+-rw------- 1 root root 21M Dec  9 03:09 /root/shop-nginx.tar
+===== IMPORT =====
+ctr: content digest sha256:cdb016ae00b41734af6fea1d05bda932944cf4d04e167c45cf42512bf2ff93fb: not found
+ctr: content digest sha256:c3fc89c3e5958256eeade006bb52f862f70b4d69daaf0ca5bf9b99c4a23261ad: not found
+===== IMAGE CHECK =====
+===== DOCKER IMAGE METADATA =====
+NGINX: linux/amd64 sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+CURL: linux/amd64 sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+===== NGINX ARCHIVE MANIFEST =====
+[{"Config":"blobs/sha256/47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997","RepoTags":["nginxinc/nginx-unprivileged:1.27-alpine"],"Layers":["blobs/sha256/f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870","blobs/sha256/576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d","blobs/sha256/945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871","blobs/sha256/513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773","blobs/sha256/048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc","blobs/sha256/8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451","blobs/sha256/b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12","blobs/sha256/f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054","blobs/sha256/400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81"]}]===== CURL ARCHIVE MANIFEST =====
+[{"Config":"blobs/sha256/bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213","RepoTags":["curlimages/curl:8.8.0"],"Layers":["blobs/sha256/4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8","blobs/sha256/e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc","blobs/sha256/4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3"]}]===== ARCHIVE CONTENT CHECK =====
+blobs/
+blobs/sha256/
+blobs/sha256/048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc
+blobs/sha256/25bd5820aca090ae0e7d4a0ac958f97908500a08dde95ea306e08de08b13f87a
+blobs/sha256/28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48
+blobs/sha256/400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81
+blobs/sha256/47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997
+blobs/sha256/513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773
+blobs/sha256/576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d
+blobs/sha256/5f5c0bb70fb6b9aea50c473344eb3560495e355cf11f4eac4e45138e0f3569c3
+blobs/
+blobs/sha256/
+blobs/sha256/4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8
+blobs/sha256/4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3
+blobs/sha256/73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+blobs/sha256/bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213
+blobs/sha256/cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463
+blobs/sha256/e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc
+index.json
+manifest.json
+===== WORKER PROXY SETTINGS =====
+HTTPS_PROXY=http://127.0.0.1:8097
+no_proxy=fc00:f853:ccd:e793::/64,172.18.0.0/16,pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com,10.96.0.0/16,192.168.0.0/16,secure-lab-control-plane,secure-lab-worker,.svc,.svc.cluster,.svc.cluster.local
+NO_PROXY=fc00:f853:ccd:e793::/64,172.18.0.0/16,pypi.org,files.pythonhosted.org,169.254.169.254,cloudwatch.us-east-1.amazonaws.com,ec2.us-east-1.amazonaws.com,logs.us-east-1.amazonaws.com,sts.amazonaws.com,s3.amazonaws.com,s3.us-east-1.amazonaws.com,al-nafi-lab-screenshots.s3.amazonaws.com,al-nafi-lab-screenshots.s3.us-east-1.amazonaws.com,10.96.0.0/16,192.168.0.0/16,secure-lab-control-plane,secure-lab-worker,.svc,.svc.cluster,.svc.cluster.local
+https_proxy=http://127.0.0.1:8097
+http_proxy=http://127.0.0.1:8097
+HTTP_PROXY=http://127.0.0.1:8097
+===== WORKER CONTAINERD VERSION =====
+Client:
+  Version:  v1.7.15
+  Revision: 926c9586fe4a6236699318391cd44976a98e31f1
+  Go version: go1.21.6
+
+Server:
+  Version:  v1.7.15
+  Revision: 926c9586fe4a6236699318391cd44976a98e31f1
+  UUID: ad73bdb9-acc0-41ae-850e-3b062fa583af
+===== ARCHIVE INDEX =====
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.index.v1+json","manifests":[{"mediaType":"application/vnd.oci.image.index.v1+json","digest":"sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0","size":6791,"annotations":{"containerd.io/distribution.source.docker.io":"nginxinc/nginx-unprivileged","io.containerd.image.name":"docker.io/nginxinc/nginx-unprivileged:1.27-alpine","org.opencontainers.image.ref.name":"1.27-alpine"}}]}
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.index.v1+json","manifests":[{"mediaType":"application/vnd.docker.distribution.manifest.list.v2+json","digest":"sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd","size":953,"annotations":{"containerd.io/distribution.source.docker.io":"curlimages/curl","io.containerd.image.name":"docker.io/curlimages/curl:8.8.0","org.opencontainers.image.ref.name":"8.8.0"}}]}
+===== KIND NODE NETWORK =====
+map[kind:0xc536dc399e0]
+===== DIRECT PULL FROM WORKER =====
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                     total:   0.0 B (0.0 B/s)                                         
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.2 s                                     total:   0.0 B (0.0 B/s)                                         
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.3 s                                     total:   0.0 B (0.0 B/s)                                         
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0: downloading    |[32m[0m--------------------------------------|    0.0 B/6.6 KiB 
+elapsed: 0.4 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48: downloading    |[32m[0m--------------------------------------|    0.0 B/2.6 KiB 
+elapsed: 0.5 s                                                                    total:  6.6 Ki (13.2 KiB/s)                                      
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81:    downloading    |[32m[0m--------------------------------------|    0.0 B/14.8 MiB 
+config-sha256:47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.5 MiB 
+layer-sha256:048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  403.0 B/403.0 B 
+layer-sha256:f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.4 KiB 
+layer-sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.7 MiB 
+elapsed: 0.6 s                                                                    total:  9.6 Ki (15.8 KiB/s)                                      
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81:    downloading    |[32m+++++[0m---------------------------------|  2.0 MiB/14.8 MiB 
+config-sha256:47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    downloading    |[32m+++++++++++++++++++++[0m-----------------|  2.0 MiB/3.5 MiB 
+layer-sha256:048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  956.0 B/956.0 B 
+layer-sha256:945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  2.7 KiB/2.7 KiB 
+layer-sha256:513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773:    downloading    |[32m[0m--------------------------------------|    0.0 B/627.0 B 
+layer-sha256:b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12:    downloading    |[32m[0m--------------------------------------|    0.0 B/1.2 KiB 
+layer-sha256:8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  5.7 Mi (8.0 MiB/s)                                       
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81:    downloading    |[32m++++++++++++++++++++[0m------------------|  8.0 MiB/14.8 MiB 
+config-sha256:47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  13.2 M (16.3 MiB/s)                                      
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 14.8 MiB/14.8 MiB 
+config-sha256:47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  20.0 M (22.2 MiB/s)                                      
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:47ce8258a10e28ce4b4498588c25ef77ae328f4c56cbe3e8d5dcf4f6d8019997:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  20.0 M (20.0 MiB/s)                                      
+unpacking linux/amd64 sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0...
+done: 1.293476229s	
+docker.io/curlimages/curl:8.8.0: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                   total:   0.0 B (0.0 B/s)                                         
+docker.io/curlimages/curl:8.8.0:                                               resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd: downloading    |[32m[0m--------------------------------------|    0.0 B/953.0 B 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/curlimages/curl:8.8.0:                                               resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.3 s                                                                 total:  953.0  (3.1 KiB/s)                                       
+docker.io/curlimages/curl:8.8.0:                                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.4 s                                                                    total:  1.7 Ki (4.1 KiB/s)                                       
+docker.io/curlimages/curl:8.8.0:                                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|   42.0 B/42.0 B 
+config-sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.3 MiB 
+layer-sha256:e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc:    downloading    |[32m[0m--------------------------------------|    0.0 B/6.8 MiB 
+elapsed: 0.7 s                                                                    total:  3.1 Ki (4.4 KiB/s)                                       
+docker.io/curlimages/curl:8.8.0:                                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8:    downloading    |[32m[0m--------------------------------------|    0.0 B/3.3 MiB 
+layer-sha256:e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc:    downloading    |[32m[0m--------------------------------------|    0.0 B/6.8 MiB 
+elapsed: 0.7 s                                                                    total:  3.1 Ki (4.4 KiB/s)                                       
+docker.io/curlimages/curl:8.8.0:                                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8:    downloading    |[32m+++++++++++++++++++++++[0m---------------|  2.0 MiB/3.3 MiB 
+layer-sha256:e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc:    downloading    |[32m+++++++++++[0m---------------------------|  2.0 MiB/6.8 MiB 
+elapsed: 0.8 s                                                                    total:  4.0 Mi (4.9 MiB/s)                                       
+docker.io/curlimages/curl:8.8.0:                                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8:    downloading    |[32m+++++++++++++++++++++++++++++++++++[0m---|  3.0 MiB/3.3 MiB 
+layer-sha256:e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc:    downloading    |[32m++++++++++++++++[0m----------------------|  3.0 MiB/6.8 MiB 
+elapsed: 0.9 s                                                                    total:  6.0 Mi (6.5 MiB/s)                                       
+docker.io/curlimages/curl:8.8.0:                                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4abcf20661432fb2d719aaf90656f55c287f8ca915dc1c92ec14ff61e67fbaf8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e52d86b3391d8231f994cf45487aadf47c814457305cac15b055a0d5e23d51bc:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  6.0 Mi (6.0 MiB/s)                                       
+unpacking linux/amd64 sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd...
+done: 607.400348ms	
+===== VERIFY =====
+docker.io/curlimages/curl                       8.8.0                bef568b8a706b       10.5MB
+docker.io/nginxinc/nginx-unprivileged           1.27-alpine          47ce8258a10e2       21MB
+===== RESTART WORKLOADS =====
+deployment.apps/api restarted
+deployment.apps/web-client restarted
+deployment.apps/rogue restarted
+===== WAIT FOR READY =====
+Waiting for deployment "api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+Waiting for deployment "web-client" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "web-client" rollout to finish: 1 old replicas are pending termination...
+deployment "web-client" successfully rolled out
+Waiting for deployment "rogue" rollout to finish: 1 old replicas are pending termination...
+deployment "rogue" successfully rolled out
+===== PODS =====
+NAME                          READY   STATUS        RESTARTS   AGE
+api-6868c7fcf6-m8qxd          1/1     Running       0          4s
+rogue-59fb9fd55-bzh7v         1/1     Running       0          4s
+rogue-dc449cf9c-vlhf5         1/1     Terminating   0          3m34s
+web-client-5c5cd4478c-vf8qd   1/1     Running       0          4s
+web-client-fc8b7f5d5-5mc2p    1/1     Terminating   0          3m34s
+===== SECURITY CHECKS =====
+uid=100(curl_user) gid=101(curl_group) groups=101(curl_group)
+touch: /test: Read-only file system
+command terminated with exit code 1

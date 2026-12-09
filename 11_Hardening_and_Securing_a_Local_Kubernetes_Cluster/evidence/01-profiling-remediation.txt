@@ -1,0 +1,10 @@
+===== VERIFY PROFILING SETTINGS =====
+--- kube-apiserver ---
+    - --profiling=false
+--- kube-controller-manager ---
+    - --profiling=false
+--- kube-scheduler ---
+    - --profiling=false
+
+===== API SERVER HEALTH =====
+Get "https://127.0.0.1:41253/api/v1/nodes?limit=500": EOF - error from a previous attempt: read tcp 127.0.0.1:49514->127.0.0.1:41253: read: connection reset by peer

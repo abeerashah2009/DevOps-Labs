@@ -1,0 +1,77 @@
+===== HOST DOCKER IMAGES =====
+calico/cni:v3.28.0                        cef0c907b8f4        304MB         94.5MB        
+calico/kube-controllers:v3.28.0           8f04e4772a2b        114MB           35MB        
+calico/node:v3.28.0                       385bf6391fea        474MB          115MB        
+
+===== DOCKER IMAGE INSPECT =====
+CNI: sha256:cef0c907b8f4cadc63701d371e6f24d325795bcf0be84d6a517e33000ff35f70 | linux/amd64
+NODE: sha256:385bf6391fea031649b8575799248762a2caece86e6e3f33ffee19c0c096e6a8 | linux/amd64
+CONTROLLER: sha256:8f04e4772a2b3fa752bc7fb98cc89c7fa0ab88a341115ee8c5b6faa4180053fd | linux/amd64
+
+===== DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   13G   16G  45% /
+
+===== NODE CONTAINERD STATUS =====
+{
+  "status": {
+    "conditions": [
+      {
+        "type": "RuntimeReady",
+        "status": true,
+        "reason": "",
+        "message": ""
+      },
+      {
+        "type": "NetworkReady",
+        "status": false,
+        "reason": "NetworkPluginNotReady",
+        "message": "Network plugin returns error: cni plugin not initialized"
+      },
+      {
+        "type": "ContainerdHasNoDeprecationWarnings",
+        "status": true,
+        "reason": "",
+        "message": ""
+      }
+    ]
+  },
+  "cniconfig": {
+    "PluginDirs": [
+      "/opt/cni/bin"
+    ],
+    "PluginConfDir": "/etc/cni/net.d",
+    "PluginMaxConfNum": 1,
+    "Prefix": "eth",
+{
+  "status": {
+    "conditions": [
+      {
+        "type": "RuntimeReady",
+        "status": true,
+        "reason": "",
+        "message": ""
+      },
+      {
+        "type": "NetworkReady",
+        "status": false,
+        "reason": "NetworkPluginNotReady",
+        "message": "Network plugin returns error: cni plugin not initialized"
+      },
+      {
+        "type": "ContainerdHasNoDeprecationWarnings",
+        "status": true,
+        "reason": "",
+        "message": ""
+      }
+    ]
+  },
+  "cniconfig": {
+    "PluginDirs": [
+      "/opt/cni/bin"
+    ],
+    "PluginConfDir": "/etc/cni/net.d",
+    "PluginMaxConfNum": 1,
+    "Prefix": "eth",
+
+===== NODE IMAGE LIST =====

@@ -1,0 +1,34 @@
+===== PULL CALICO CNI =====
+v3.28.0: Pulling from calico/cni
+4f4fb700ef54: Pulling fs layer
+968ce8ad9b3c: Pulling fs layer
+c1c522aaa659: Pulling fs layer
+4f4fb700ef54: Download complete
+968ce8ad9b3c: Download complete
+968ce8ad9b3c: Pull complete
+c1c522aaa659: Download complete
+4f4fb700ef54: Pull complete
+c1c522aaa659: Pull complete
+Digest: sha256:cef0c907b8f4cadc63701d371e6f24d325795bcf0be84d6a517e33000ff35f70
+Status: Downloaded newer image for calico/cni:v3.28.0
+docker.io/calico/cni:v3.28.0
+
+===== PULL CALICO NODE =====
+v3.28.0: Pulling from calico/node
+d291c496c2f2: Pulling fs layer
+d291c496c2f2: Download complete
+d291c496c2f2: Pull complete
+Digest: sha256:385bf6391fea031649b8575799248762a2caece86e6e3f33ffee19c0c096e6a8
+Status: Downloaded newer image for calico/node:v3.28.0
+docker.io/calico/node:v3.28.0
+
+===== PULL CALICO CONTROLLERS =====
+v3.28.0: Pulling from calico/kube-controllers
+a74d75f92f07: Pulling fs layer
+968ce8ad9b3c: Pulling fs layer
+968ce8ad9b3c: Already exists
+a74d75f92f07: Download complete
+a74d75f92f07: Pull complete
+Digest: sha256:8f04e4772a2b3fa752bc7fb98cc89c7fa0ab88a341115ee8c5b6faa4180053fd
+Status: Downloaded newer image for calico/kube-controllers:v3.28.0
+docker.io/calico/kube-controllers:v3.28.0

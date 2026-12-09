@@ -1,0 +1,34 @@
+===== TASK 1 FINAL SECURITY CHECK =====
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   29m   v1.30.0
+secure-lab-worker          Ready    <none>          29m   v1.30.0
+Warning: resource 'nodes' is not namespace scoped
+
+yes
+yes
+
+===== STATIC POD SECURITY FLAGS =====
+--- kube-apiserver ---
+    - --profiling=false
+    - --authorization-mode=Node,RBAC
+--- kube-controller-manager ---
+    - --profiling=false
+    - --bind-address=127.0.0.1
+--- kube-scheduler ---
+    - --profiling=false
+    - --bind-address=127.0.0.1
+
+===== SYSTEM POD HEALTH =====
+NAME                                               READY   STATUS      RESTARTS   AGE
+calico-kube-controllers-564985c589-gp5tg           1/1     Running     0          25m
+calico-node-7kwx6                                  1/1     Running     0          16m
+calico-node-rnsrr                                  1/1     Running     0          16m
+coredns-7db6d8ff4d-76hrx                           1/1     Running     0          29m
+coredns-7db6d8ff4d-8sr2j                           1/1     Running     0          29m
+etcd-secure-lab-control-plane                      1/1     Running     0          29m
+kube-apiserver-secure-lab-control-plane            1/1     Running     0          46s
+kube-bench-master-84qln                            0/1     Completed   0          4m54s
+kube-controller-manager-secure-lab-control-plane   1/1     Running     0          29m
+kube-proxy-mg25l                                   1/1     Running     0          29m
+kube-proxy-vtx8v                                   1/1     Running     0          29m
+kube-scheduler-secure-lab-control-plane            1/1     Running     0          29m

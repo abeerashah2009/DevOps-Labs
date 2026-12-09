@@ -1,0 +1,471 @@
+===== REMOVE FAILED RELEASE =====
+release "gatekeeper" uninstalled
+namespace "gatekeeper-system" deleted
+===== PULL IMAGES DIRECTLY INTO KIND NODES =====
+--- secure-lab-control-plane: Gatekeeper CRDs ---
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                     total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612: downloading    |[32m[0m--------------------------------------|    0.0 B/1.6 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612: downloading    |[32m[0m--------------------------------------|    0.0 B/1.6 KiB 
+elapsed: 0.3 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  671.0 B/671.0 B 
+elapsed: 0.4 s                                                                    total:  2.2 Ki (5.5 KiB/s)                                       
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m[0m--------------------------------------|    0.0 B/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  15.7 K (31.2 KiB/s)                                      
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m[0m--------------------------------------|    0.0 B/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  15.7 K (26.1 KiB/s)                                      
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m++++++++++++[0m--------------------------|  5.0 MiB/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  5.0 Mi (7.2 MiB/s)                                       
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m+++++++++++++++++++++++++++++++++++[0m---| 14.0 MiB/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  14.0 M (17.4 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  14.0 M (15.6 MiB/s)                                      
+unpacking linux/amd64 sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612...
+done: 531.703969ms	
+--- secure-lab-control-plane: Gatekeeper ---
+docker.io/openpolicyagent/gatekeeper:v3.16.3: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd: downloading    |[32m[0m--------------------------------------|    0.0 B/2.3 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: downloading    |[32m[0m--------------------------------------|    0.0 B/2.5 KiB 
+elapsed: 0.3 s                                                                    total:  2.3 Ki (7.7 KiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    waiting        |[32m[0m--------------------------------------| 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   waiting        |[32m[0m--------------------------------------| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    downloading    |[32m[0m--------------------------------------|    0.0 B/67.0 B 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    downloading    |[32m[0m--------------------------------------|    0.0 B/127.4 KiB 
+elapsed: 0.4 s                                                                    total:  4.8 Ki (10.8 KiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m[0m--------------------------------------|    0.0 B/38.9 MiB  
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   downloading    |[32m[0m--------------------------------------|    0.0 B/2.1 KiB   
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    downloading    |[32m[0m--------------------------------------|    0.0 B/101.7 KiB 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    downloading    |[32m[0m--------------------------------------|    0.0 B/13.1 KiB  
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    downloading    |[32m[0m--------------------------------------|    0.0 B/525.1 KiB 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|   67.0 B/67.0 B    
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    downloading    |[32m[0m--------------------------------------|    0.0 B/188.0 B   
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    downloading    |[32m[0m--------------------------------------|    0.0 B/122.0 B   
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    downloading    |[32m[0m--------------------------------------|    0.0 B/93.0 B 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    downloading    |[32m[0m--------------------------------------|    0.0 B/321.0 B   
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 127.4 Ki/127.4 KiB 
+elapsed: 0.5 s                                                                    total:  132.3  (262.1 KiB/s)                                     
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m[0m--------------------------------------|  1.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  2.1 KiB/2.1 KiB  
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m| 525.1 Ki/525.1 KiB 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  1.8 Mi (2.8 MiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++[0m----------------------------------|  5.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  5.8 Mi (8.1 MiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m+++++++++[0m-----------------------------| 10.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  10.8 M (13.4 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++[0m------------------------| 15.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  15.8 M (17.5 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++++++[0m--------------------| 19.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  19.8 M (19.7 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++++++++++[0m----------------| 23.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.1 s                                                                    total:  23.8 M (21.6 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++++++++++++++++[0m----------| 29.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.2 s                                                                    total:  29.8 M (24.8 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m+++++++++++++++++++++++++++++++++[0m-----| 34.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.3 s                                                                    total:  34.8 M (26.6 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++++++++++++++++++++++++[0m--| 37.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.4 s                                                                    total:  37.8 M (26.6 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.5 s                                                                    total:  37.8 M (25.2 MiB/s)                                      
+unpacking linux/amd64 sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd...
+done: 1.319956309s	
+--- secure-lab-worker: Gatekeeper CRDs ---
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                     total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                             resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612: downloading    |[32m[0m--------------------------------------|    0.0 B/1.6 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: downloading    |[32m[0m--------------------------------------|    0.0 B/671.0 B 
+elapsed: 0.3 s                                                                    total:  1.6 Ki (5.2 KiB/s)                                       
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m[0m--------------------------------------|    0.0 B/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   downloading    |[32m[0m--------------------------------------|    0.0 B/975.0 B  
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.4 s                                                                    total:  14.7 K (36.6 KiB/s)                                      
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m+++++++[0m-------------------------------|  3.0 MiB/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.5 s                                                                    total:  3.0 Mi (6.0 MiB/s)                                       
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    downloading    |[32m+++++++++++++++++++++++++[0m-------------| 10.0 MiB/15.2 MiB 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  10.0 M (16.6 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper-crds:v3.16.3:                                resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:fe253433da0ed3525b96343f93803b4cbd082ebf0a5d5e7f8906110633b9f7b2: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:dc90f147946d66ddc341c26744244f8fa05bfd9ec2ecd37799e71296098af208:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:02f512b9a96f95fad149cff4bd343997c6d220bd3ae7e9a881bf860f1d608122:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:f5d7bc133f1a339ee1ee61ff7387240cfbe3ea1ee0c6faee08876dff61ceafa8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  10.0 M (14.3 MiB/s)                                      
+unpacking linux/amd64 sha256:8da11bd4e27d3901b2e4dd84032ac1c170d51ef2a01deda7380eb3faca8ab612...
+done: 605.281099ms	
+--- secure-lab-worker: Gatekeeper ---
+docker.io/openpolicyagent/gatekeeper:v3.16.3: resolving      |[32m[0m--------------------------------------| 
+elapsed: 0.1 s                                total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd: downloading    |[32m[0m--------------------------------------|    0.0 B/2.3 KiB 
+elapsed: 0.2 s                                                                 total:   0.0 B (0.0 B/s)                                         
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                  resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd: downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  2.3 KiB/2.3 KiB 
+elapsed: 0.3 s                                                                 total:  2.3 Ki (7.7 KiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: downloading    |[32m[0m--------------------------------------|    0.0 B/2.5 KiB 
+elapsed: 0.4 s                                                                    total:  2.3 Ki (5.8 KiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m[0m--------------------------------------|    0.0 B/38.9 MiB  
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   downloading    |[32m[0m--------------------------------------|    0.0 B/2.1 KiB   
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    downloading    |[32m[0m--------------------------------------|    0.0 B/101.7 KiB 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    downloading    |[32m[0m--------------------------------------|    0.0 B/13.1 KiB  
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    downloading    |[32m[0m--------------------------------------|    0.0 B/525.1 KiB 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    downloading    |[32m[0m--------------------------------------|    0.0 B/67.0 B    
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    downloading    |[32m[0m--------------------------------------|    0.0 B/127.4 KiB 
+elapsed: 0.5 s                                                                    total:  4.8 Ki (9.5 KiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m[0m--------------------------------------|    0.0 B/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|   93.0 B/93.0 B 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    downloading    |[32m++++++++++++++++++++++++++++++++++++++[0m|  321.0 B/321.0 B 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.6 s                                                                    total:  774.8  (1.3 MiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++[0m----------------------------------|  5.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.7 s                                                                    total:  5.8 Mi (8.1 MiB/s)                                       
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++[0m--------------------------| 13.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.8 s                                                                    total:  13.8 M (17.1 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++++++++[0m------------------| 21.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 0.9 s                                                                    total:  21.8 M (24.1 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m++++++++++++++++++++++++++++[0m----------| 29.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.0 s                                                                    total:  29.8 M (29.5 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    downloading    |[32m+++++++++++++++++++++++++++++++++++++[0m-| 38.0 MiB/38.9 MiB 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    waiting        |[32m[0m--------------------------------------| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.1 s                                                                    total:  38.8 M (34.9 MiB/s)                                      
+docker.io/openpolicyagent/gatekeeper:v3.16.3:                                     resolved       |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+index-sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+manifest-sha256:6e01d0eba0b3e4bcec8e64d75393539c7e62522e232bb182f693857f274ea1f1: done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:10c11b5fb78392bec21ea682731a6900f365551e7defedcc6da2c09d749d40f4:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+config-sha256:ce93ca176f8fc8ab1188eb13e422acb918ca921920e960681796ff90723feb9c:   done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b2ce0e0660777651a7a188ae1128acc61d01aca10a035a8b1faa2cdd8bbf0785:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:e8d9a567199d7a318c875f2558a679ba8a924f817afacbb428afc3ffe6be6828:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:058cf3d8c2ba04ad7c064698c08c5e886a8623c0ad6171b8d72684253534417d:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:b6824ed73363f94b3b2b44084c51c31bc32af77a96861d49e16f91e3ab6bed71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:33e068de264953dfdc9f9ada207e76b61159721fd64a4820b320d05133a55fb8:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:5664b15f108bf9436ce3312090a767300800edbbfd4511aa1a6d64357024d5dd:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:27be814a09ebd97fac6fb7b82d19f117185e90601009df3fbab6f442f85cd6b3:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:4aa0ea1413d37a58615488592a0b827ea4b2e48fa5a77cf707d0e35f025e613f:    exists         |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:da7816fa955ea24533c388143c78804c28682eef99b4ee3723b548c70148bba6:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+layer-sha256:9aee425378d2c16cd44177dc54a274b312897f5860a8e78fdfda555a0d79dd71:    done           |[32m++++++++++++++++++++++++++++++++++++++[0m| 
+elapsed: 1.2 s                                                                    total:  38.8 M (32.3 MiB/s)                                      
+unpacking linux/amd64 sha256:c10d55af3a9fa865ca0a3f48495f7b3bfa8087796049a96f2a6a880568e2d5cd...
+done: 1.657584612s	
+===== INSTALL GATEKEEPER =====
+Error: INSTALLATION FAILED: failed post-install: 1 error occurred:
+	* timed out waiting for the condition
+
+
+===== VERIFY PODS =====
+NAME                                             READY   STATUS                  RESTARTS   AGE
+gatekeeper-audit-78cdfcc9f9-hg554                1/1     Running                 0          5m5s
+gatekeeper-controller-manager-54657846d8-hw5kc   1/1     Running                 0          5m5s
+gatekeeper-update-namespace-label-242xs          0/1     Init:ImagePullBackOff   0          5m1s

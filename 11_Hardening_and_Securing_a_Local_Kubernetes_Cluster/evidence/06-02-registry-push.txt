@@ -1,0 +1,31 @@
+===== START LOCAL OCI REGISTRY =====
+81cda7caec0381b0a1330f4923ddfacc99db1e27995f3ac3f329d1c8a1040ff6
+===== PUSH SCANNED IMAGE =====
+The push refers to repository [localhost:5001/shop-web]
+f18232174bc9: Waiting
+44136fa355b3: Waiting
+576fe098e846: Waiting
+531fa9ae7d2d: Waiting
+531fa9ae7d2d: Pushed
+44136fa355b3: Pushed
+945f5aaec3d7: Pushed
+513bae533eb2: Pushed
+048c29a61317: Pushed
+f79056b7935e: Waiting
+8f7ead5f2dc0: Waiting
+b16687ec2b7b: Waiting
+f79056b7935e: Pushed
+576fe098e846: Pushed
+f18232174bc9: Pushed
+8f7ead5f2dc0: Pushed
+b16687ec2b7b: Pushed
+87f5cafdccfc: Pushed
+037f48cd68bb: Pushed
+400c1de759f4: Pushed
+1.0.0: digest: sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a size: 856
+===== CAPTURE IMAGE DIGEST =====
+localhost:5001/shop-web@sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a
+===== REGISTRY TAGS =====
+{"name":"shop-web","tags":["1.0.0"]}
+===== REGISTRY EVIDENCE =====
+localhost:5001/shop-web@sha256:40cfd4a47ad92c1a5a679c513d37188e05dc392467fdd7381c7199a63d29739a

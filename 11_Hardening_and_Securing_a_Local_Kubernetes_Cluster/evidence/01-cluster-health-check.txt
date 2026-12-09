@@ -1,0 +1,148 @@
+===== SYSTEM PODS =====
+NAMESPACE            NAME                                               READY   STATUS    RESTARTS   AGE     IP           NODE                       NOMINATED NODE   READINESS GATES
+kube-system          coredns-7db6d8ff4d-76hrx                           0/1     Pending   0          3m25s   <none>       <none>                     <none>           <none>
+kube-system          coredns-7db6d8ff4d-8sr2j                           0/1     Pending   0          3m25s   <none>       <none>                     <none>           <none>
+kube-system          etcd-secure-lab-control-plane                      1/1     Running   0          3m41s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-system          kube-apiserver-secure-lab-control-plane            1/1     Running   0          3m41s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-system          kube-controller-manager-secure-lab-control-plane   1/1     Running   0          3m41s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-system          kube-proxy-mg25l                                   1/1     Running   0          3m25s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-system          kube-proxy-vtx8v                                   1/1     Running   0          3m21s   172.18.0.3   secure-lab-worker          <none>           <none>
+kube-system          kube-scheduler-secure-lab-control-plane            1/1     Running   0          3m41s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-988d74bc-dwqc2              0/1     Pending   0          3m25s   <none>       <none>                     <none>           <none>
+
+===== NODE CONDITIONS =====
+Taints:             node.kubernetes.io/not-ready:NoSchedule
+Unschedulable:      false
+Lease:
+  HolderIdentity:  secure-lab-worker
+  AcquireTime:     <unset>
+  RenewTime:       Wed, 09 Dec 2026 02:28:18 +0000
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Wed, 09 Dec 2026 02:25:15 +0000   Wed, 09 Dec 2026 02:25:04 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Wed, 09 Dec 2026 02:25:15 +0000   Wed, 09 Dec 2026 02:25:04 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Wed, 09 Dec 2026 02:25:15 +0000   Wed, 09 Dec 2026 02:25:04 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            False   Wed, 09 Dec 2026 02:25:15 +0000   Wed, 09 Dec 2026 02:25:04 +0000   KubeletNotReady              container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+Addresses:
+  InternalIP:  172.18.0.3
+  Hostname:    secure-lab-worker
+Capacity:
+  cpu:                2
+  ephemeral-storage:  29378688Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             3924208Ki
+  pods:               110
+Allocatable:
+  cpu:                2
+  ephemeral-storage:  29378688Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             3924208Ki
+  pods:               110
+System Info:
+  Machine ID:                 6bdfa37e754b4b14b8fda5818bcbe9d8
+  System UUID:                1e790a28-7084-4c3e-a17e-0aec6b3feaec
+  Boot ID:                    f0eaef71-3b11-46ab-ae53-ab790802750c
+  Kernel Version:             7.0.0-1014-aws
+  OS Image:                   Debian GNU/Linux 12 (bookworm)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://1.7.15
+  Kubelet Version:            v1.30.0
+  Kube-Proxy Version:         v1.30.0
+PodCIDR:                      192.168.1.0/24
+PodCIDRs:                     192.168.1.0/24
+ProviderID:                   kind://docker/secure-lab/secure-lab-worker
+Non-terminated Pods:          (1 in total)
+  Namespace                   Name                CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                ------------  ----------  ---------------  -------------  ---
+  kube-system                 kube-proxy-vtx8v    0 (0%)        0 (0%)      0 (0%)           0 (0%)         3m22s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests  Limits
+  --------           --------  ------
+  cpu                0 (0%)    0 (0%)
+  memory             0 (0%)    0 (0%)
+  ephemeral-storage  0 (0%)    0 (0%)
+  hugepages-1Gi      0 (0%)    0 (0%)
+  hugepages-2Mi      0 (0%)    0 (0%)
+Events:
+  Type    Reason                   Age                    From             Message
+  ----    ------                   ----                   ----             -------
+  Normal  Starting                 3m18s                  kube-proxy       
+  Normal  NodeHasSufficientMemory  3m23s                  kubelet          Node secure-lab-worker status is now: NodeHasSufficientMemory
+  Normal  NodeHasNoDiskPressure    3m23s                  kubelet          Node secure-lab-worker status is now: NodeHasNoDiskPressure
+  Normal  NodeHasSufficientPID     3m23s                  kubelet          Node secure-lab-worker status is now: NodeHasSufficientPID
+  Normal  Starting                 3m22s                  kubelet          Starting kubelet.
+  Normal  NodeHasSufficientMemory  3m22s (x2 over 3m22s)  kubelet          Node secure-lab-worker status is now: NodeHasSufficientMemory
+  Normal  NodeHasNoDiskPressure    3m22s (x2 over 3m22s)  kubelet          Node secure-lab-worker status is now: NodeHasNoDiskPressure
+  Normal  NodeHasSufficientPID     3m22s (x2 over 3m22s)  kubelet          Node secure-lab-worker status is now: NodeHasSufficientPID
+  Normal  NodeAllocatableEnforced  3m22s                  kubelet          Updated Node Allocatable limit across pods
+  Normal  RegisteredNode           3m21s                  node-controller  Node secure-lab-worker event: Registered Node secure-lab-worker in Controller
+
+===== CONTROL PLANE CONTAINERS =====
+CONTAINER           IMAGE               CREATED             STATE               NAME                      ATTEMPT             POD ID              POD
+16fe6720df337       c4e12eee82f28       3 minutes ago       Running             kube-proxy                0                   48fa99a8eff5a       kube-proxy-mg25l
+f48aa3aeac4d8       3861cfcd7c04c       3 minutes ago       Running             etcd                      0                   0dbd4fbc6909c       etcd-secure-lab-control-plane
+9ce848777eb96       6abc94235f022       3 minutes ago       Running             kube-controller-manager   0                   066122496c2d2       kube-controller-manager-secure-lab-control-plane
+4719311a0de70       7f6c51674d5ef       3 minutes ago       Running             kube-apiserver            0                   bb1187359e856       kube-apiserver-secure-lab-control-plane
+189da15ea22d5       6c97f001b028e       3 minutes ago       Running             kube-scheduler            0                   0bc1f62846908       kube-scheduler-secure-lab-control-plane
+
+===== API SERVER LOGS =====
+I1209 02:24:41.700057       1 customresource_discovery_controller.go:289] Starting DiscoveryController
+I1209 02:24:41.700137       1 apf_controller.go:374] Starting API Priority and Fairness config controller
+I1209 02:24:41.700399       1 apiservice_controller.go:97] Starting APIServiceRegistrationController
+I1209 02:24:41.700408       1 cache.go:32] Waiting for caches to sync for APIServiceRegistrationController controller
+I1209 02:24:41.700460       1 dynamic_cafile_content.go:157] "Starting controller" name="client-ca-bundle::/etc/kubernetes/pki/ca.crt"
+I1209 02:24:41.700546       1 dynamic_cafile_content.go:157] "Starting controller" name="request-header::/etc/kubernetes/pki/front-proxy-ca.crt"
+I1209 02:24:41.709777       1 controller.go:139] Starting OpenAPI controller
+I1209 02:24:41.709866       1 controller.go:87] Starting OpenAPI V3 controller
+I1209 02:24:41.709888       1 naming_controller.go:291] Starting NamingConditionController
+I1209 02:24:41.709905       1 establishing_controller.go:76] Starting EstablishingController
+I1209 02:24:41.709940       1 nonstructuralschema_controller.go:192] Starting NonStructuralSchemaConditionController
+I1209 02:24:41.709957       1 apiapproval_controller.go:186] Starting KubernetesAPIApprovalPolicyConformantConditionController
+I1209 02:24:41.709972       1 crd_finalizer.go:266] Starting CRDFinalizer
+I1209 02:24:41.748586       1 crdregistration_controller.go:111] Starting crd-autoregister controller
+I1209 02:24:41.748611       1 shared_informer.go:313] Waiting for caches to sync for crd-autoregister
+I1209 02:24:41.848664       1 shared_informer.go:320] Caches are synced for crd-autoregister
+I1209 02:24:41.848773       1 aggregator.go:165] initial CRD sync complete...
+I1209 02:24:41.848784       1 autoregister_controller.go:141] Starting autoregister controller
+I1209 02:24:41.848791       1 cache.go:32] Waiting for caches to sync for autoregister controller
+I1209 02:24:41.848798       1 cache.go:39] Caches are synced for autoregister controller
+E1209 02:24:41.879272       1 controller.go:145] "Failed to ensure lease exists, will retry" err="namespaces \"kube-system\" not found" interval="200ms"
+I1209 02:24:41.884595       1 shared_informer.go:320] Caches are synced for cluster_authentication_trust_controller
+I1209 02:24:41.884639       1 shared_informer.go:320] Caches are synced for configmaps
+I1209 02:24:41.893857       1 shared_informer.go:320] Caches are synced for node_authorizer
+I1209 02:24:41.900082       1 cache.go:39] Caches are synced for AvailableConditionController controller
+I1209 02:24:41.901156       1 cache.go:39] Caches are synced for APIServiceRegistrationController controller
+I1209 02:24:41.901186       1 apf_controller.go:379] Running API Priority and Fairness config worker
+I1209 02:24:41.901193       1 apf_controller.go:382] Running API Priority and Fairness periodic rebalancing process
+I1209 02:24:41.901315       1 handler_discovery.go:447] Starting ResourceDiscoveryManager
+I1209 02:24:41.907940       1 shared_informer.go:320] Caches are synced for *generic.policySource[*k8s.io/api/admissionregistration/v1.ValidatingAdmissionPolicy,*k8s.io/api/admissionregistration/v1.ValidatingAdmissionPolicyBinding,k8s.io/apiserver/pkg/admission/plugin/policy/validating.Validator]
+I1209 02:24:41.907962       1 policy_source.go:224] refreshing policies
+E1209 02:24:41.943899       1 controller.go:145] while syncing ConfigMap "kube-system/kube-apiserver-legacy-service-account-token-tracking", err: namespaces "kube-system" not found
+I1209 02:24:41.988879       1 controller.go:615] quota admission added evaluator for: namespaces
+E1209 02:24:42.226226       1 controller.go:145] while syncing ConfigMap "kube-system/kube-apiserver-legacy-service-account-token-tracking", err: namespaces "kube-system" not found
+I1209 02:24:42.335613       1 controller.go:615] quota admission added evaluator for: leases.coordination.k8s.io
+I1209 02:24:42.722962       1 storage_scheduling.go:95] created PriorityClass system-node-critical with value 2000001000
+I1209 02:24:42.777677       1 storage_scheduling.go:95] created PriorityClass system-cluster-critical with value 2000000000
+I1209 02:24:42.777701       1 storage_scheduling.go:111] all system priority classes are created successfully or already exist.
+I1209 02:24:43.406463       1 controller.go:615] quota admission added evaluator for: roles.rbac.authorization.k8s.io
+I1209 02:24:43.456256       1 controller.go:615] quota admission added evaluator for: rolebindings.rbac.authorization.k8s.io
+I1209 02:24:43.614005       1 alloc.go:330] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.96.0.1"}
+W1209 02:24:43.633792       1 lease.go:265] Resetting endpoints for master service "kubernetes" to [172.18.0.2]
+I1209 02:24:43.637102       1 controller.go:615] quota admission added evaluator for: endpoints
+I1209 02:24:43.647972       1 controller.go:615] quota admission added evaluator for: endpointslices.discovery.k8s.io
+I1209 02:24:44.421034       1 controller.go:615] quota admission added evaluator for: serviceaccounts
+I1209 02:24:44.431762       1 controller.go:615] quota admission added evaluator for: deployments.apps
+I1209 02:24:44.444207       1 alloc.go:330] "allocated clusterIPs" service="kube-system/kube-dns" clusterIPs={"IPv4":"10.96.0.10"}
+I1209 02:24:44.460498       1 controller.go:615] quota admission added evaluator for: daemonsets.apps
+I1209 02:25:00.315042       1 controller.go:615] quota admission added evaluator for: replicasets.apps
+I1209 02:25:00.439130       1 controller.go:615] quota admission added evaluator for: controllerrevisions.apps
+
+===== MEMORY =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       191Mi        30Mi       2.1Gi       1.9Gi
+Swap:             0B          0B          0B

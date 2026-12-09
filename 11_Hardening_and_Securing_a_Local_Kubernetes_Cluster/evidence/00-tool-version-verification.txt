@@ -1,0 +1,18 @@
+===== KUBECTL PATH =====
+/usr/local/bin/kubectl
+Client Version: v1.30.2
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+
+===== ALL PINNED TOOL VERSIONS =====
+kind v0.23.0 go1.21.10 linux/amd64
+v3.15.2+g1a500d5
+Version: 0.69.3
+GitVersion:    v2.2.4
+version 2.14.0
+git commit edd68f6ffde5651c1c1460a8b6d83c7f62e4f5aa
+build date 2023-11-21T15:48:03Z
+
+===== DOCKER AND KERNEL =====
+Docker: 29.9.0
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 512

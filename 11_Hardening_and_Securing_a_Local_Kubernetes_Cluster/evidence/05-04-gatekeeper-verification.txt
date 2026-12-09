@@ -1,0 +1,37 @@
+===== RETRY GATEKEEPER HELM INSTALL =====
+Release "gatekeeper" has been upgraded. Happy Helming!
+NAME: gatekeeper
+LAST DEPLOYED: Wed Dec  9 03:35:17 2026
+NAMESPACE: gatekeeper-system
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+===== HELM STATUS =====
+NAME: gatekeeper
+LAST DEPLOYED: Wed Dec  9 03:35:17 2026
+NAMESPACE: gatekeeper-system
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+===== GATEKEEPER PODS =====
+NAME                                             READY   STATUS      RESTARTS   AGE
+gatekeeper-audit-78cdfcc9f9-hg554                1/1     Running     0          6m41s
+gatekeeper-controller-manager-54657846d8-hw5kc   1/1     Running     0          6m41s
+gatekeeper-update-namespace-label-dkc8n          0/1     Completed   0          50s
+===== GATEKEEPER CRDS =====
+assign.mutations.gatekeeper.sh                        2026-12-09T03:16:38Z
+assignimage.mutations.gatekeeper.sh                   2026-12-09T03:16:38Z
+assignmetadata.mutations.gatekeeper.sh                2026-12-09T03:16:38Z
+configs.config.gatekeeper.sh                          2026-12-09T03:16:38Z
+constraintpodstatuses.status.gatekeeper.sh            2026-12-09T03:16:38Z
+constrainttemplatepodstatuses.status.gatekeeper.sh    2026-12-09T03:16:38Z
+constrainttemplates.templates.gatekeeper.sh           2026-12-09T03:16:38Z
+expansiontemplate.expansion.gatekeeper.sh             2026-12-09T03:16:38Z
+expansiontemplatepodstatuses.status.gatekeeper.sh     2026-12-09T03:16:38Z
+modifyset.mutations.gatekeeper.sh                     2026-12-09T03:16:38Z
+mutatorpodstatuses.status.gatekeeper.sh               2026-12-09T03:16:38Z
+providers.externaldata.gatekeeper.sh                  2026-12-09T03:16:39Z
+syncsets.syncset.gatekeeper.sh                        2026-12-09T03:16:39Z
+===== GATEKEEPER WEBHOOK =====
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+gatekeeper-webhook-service   ClusterIP   10.96.211.140   <none>        443/TCP   6m42s

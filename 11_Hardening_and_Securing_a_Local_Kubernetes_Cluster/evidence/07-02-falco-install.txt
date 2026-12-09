@@ -1,0 +1,7 @@
+===== ADD FALCO HELM REPOSITORY =====
+"falcosecurity" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "gatekeeper" chart repository
+...Successfully got an update from the "falcosecurity" chart repository
+Update Complete. ⎈Happy Helming!⎈
+===== INSTALL FALCO =====

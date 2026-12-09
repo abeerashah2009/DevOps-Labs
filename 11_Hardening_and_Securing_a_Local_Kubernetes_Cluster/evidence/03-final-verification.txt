@@ -1,0 +1,17 @@
+NAME   STATUS   AGE   LABELS
+shop   Active   18m   kubernetes.io/metadata.name=shop,owner=platform-team,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=v1.30,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           16m
+rogue        1/1     1            1           16m
+web-client   1/1     1            1           16m
+NAME                          READY   STATUS    RESTARTS   AGE
+api-694b6775bf-rznjb          1/1     Running   0          51s
+rogue-59fb9fd55-bzh7v         1/1     Running   0          2m11s
+web-client-5c5cd4478c-vf8qd   1/1     Running   0          2m11s
+===== NON-ROOT USER =====
+uid=100(curl_user) gid=101(curl_group) groups=101(curl_group)
+===== READ-ONLY FILESYSTEM (EXPECTED DENIAL) =====
+touch: /test: Read-only file system
+command terminated with exit code 1
+===== INSECURE POD (EXPECTED PSA REJECTION) =====
+Error from server (Forbidden): error when creating "manifests/insecure-pod.yaml": pods "insecure" is forbidden: violates PodSecurity "restricted:v1.30": host namespaces (hostNetwork=true), privileged (container "app" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container "app" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "app" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "app" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "app" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
